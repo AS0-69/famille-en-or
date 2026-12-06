@@ -1,0 +1,246 @@
+{
+  "id": "culture-generale-demo",
+  "title": "Culture générale",
+  "description": "Quiz de démonstration, sans contenu religieux, pour tester la plateforme.",
+  "mode": "classic",
+  "religious": false,
+  "questions": [
+    {
+      "id": "cg-01",
+      "type": "mcq",
+      "prompt": "Quelle est la capitale du Maroc ?",
+      "choices": [
+        "Casablanca",
+        "Rabat",
+        "Marrakech",
+        "Fès"
+      ],
+      "correct": 1,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "cg-02",
+      "type": "mcq",
+      "prompt": "Quel est le plus grand océan du monde ?",
+      "choices": [
+        "Atlantique",
+        "Indien",
+        "Pacifique",
+        "Arctique"
+      ],
+      "correct": 2,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "cg-03",
+      "type": "mcq",
+      "prompt": "Combien de côtés a un hexagone ?",
+      "choices": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correct": 1,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "cg-04",
+      "type": "mcq",
+      "prompt": "Quelle planète surnomme-t-on la planète rouge ?",
+      "choices": [
+        "Vénus",
+        "Jupiter",
+        "Mars",
+        "Mercure"
+      ],
+      "correct": 2,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "cg-05",
+      "type": "mcq",
+      "prompt": "Dans quelle ville se trouve la mosquée Sultan Ahmet, dite « Mosquée bleue » ?",
+      "choices": [
+        "Istanbul",
+        "Ankara",
+        "Le Caire",
+        "Damas"
+      ],
+      "correct": 0,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "cg-06",
+      "type": "mcq",
+      "prompt": "Quel savant a écrit le « Canon de la médecine », utilisé en Europe pendant des siècles ?",
+      "choices": [
+        "Ibn Khaldoun",
+        "Ibn Sina (Avicenne)",
+        "Ibn Battuta",
+        "Al-Idrissi"
+      ],
+      "correct": 1,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "cg-07",
+      "type": "mcq",
+      "prompt": "Le mot « algorithme » vient du nom de quel savant ?",
+      "choices": [
+        "Al-Biruni",
+        "Ibn al-Haytham",
+        "Al-Khwarizmi",
+        "Al-Farabi"
+      ],
+      "correct": 2,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "cg-08",
+      "type": "mcq",
+      "prompt": "Quel est l’animal terrestre le plus rapide ?",
+      "choices": [
+        "Le lion",
+        "Le guépard",
+        "L’antilope",
+        "Le cheval"
+      ],
+      "correct": 1,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "cg-09",
+      "type": "mcq",
+      "prompt": "Combien de minutes compte une journée ?",
+      "choices": [
+        "1 240",
+        "1 440",
+        "1 600",
+        "3 600"
+      ],
+      "correct": 1,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "cg-10",
+      "type": "mcq",
+      "prompt": "Quelle langue parle-t-on principalement au Brésil ?",
+      "choices": [
+        "Espagnol",
+        "Portugais",
+        "Anglais",
+        "Français"
+      ],
+      "correct": 1,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "cg-11",
+      "type": "true_false",
+      "prompt": "Vrai ou faux : la Seine traverse Lyon.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      },
+      "explanation": "Lyon est traversée par le Rhône et la Saône."
+    },
+    {
+      "id": "cg-12",
+      "type": "mcq",
+      "prompt": "Quel fleuve traverse Le Caire ?",
+      "choices": [
+        "L’Euphrate",
+        "Le Tigre",
+        "Le Nil",
+        "Le Jourdain"
+      ],
+      "correct": 2,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "cg-13",
+      "type": "mcq",
+      "prompt": "Dans quel département se trouve Villefranche-sur-Saône ?",
+      "choices": [
+        "Ain",
+        "Rhône",
+        "Loire",
+        "Saône-et-Loire"
+      ],
+      "correct": 1,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "cg-14",
+      "type": "mcq",
+      "prompt": "Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?",
+      "choices": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "correct": 2,
+      "timeLimit": 20,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    }
+  ]
+}
