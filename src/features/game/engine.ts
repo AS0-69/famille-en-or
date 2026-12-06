@@ -87,6 +87,7 @@ export function createFamilyState(o: CreateOptions & { questions: SurveyQuestion
     buzzWinner: null,
     faceoffTried: [],
     stealTeam: null,
+    buzzOpen: false,
     lastGuess: null,
     roundWinner: null,
     roundPoints: 0,
@@ -144,7 +145,7 @@ function reduceInner(state: GameState, e: GameEvent, now: number): GameState {
       const avatar = isAllowedAvatar(e.avatar) ? e.avatar : (existing?.avatar ?? '🌙');
       const player: Player = existing
         ? { ...existing, nickname: check.nickname, avatar }
-        : { id: e.playerId, nickname: check.nickname, avatar, team: smallestTeam(state), score: 0, streak: 0, joinedAt: e.at ?? now, kicked: false, eliminated: false };
+        : { id: e.playerId, nickname: check.nickname, avatar, team: smallestTeam(state), score: 0, joinedAt: e.at ?? now, kicked: false, eliminated: false };
       return { ...state, players: { ...state.players, [player.id]: player } };
     }
     case 'kick': {
@@ -238,25 +239,15 @@ function goOpen(state: ClassicState, now: number): ClassicState {
 
 function goReveal(state: ClassicState, now: number): ClassicState {
   const players = { ...state.players };
-  const answers = { ...state.answers };
-  const step = Math.round(basePoints(state) / 10);
   const contenders = Object.values(players).filter(p => !p.kicked && !p.eliminated);
-  const anyCorrect = contenders.some(p => answers[p.id]?.correct);
+  const anyCorrect = contenders.some(p => state.answers[p.id]?.correct);
   for (const p of contenders) {
-    const a = answers[p.id];
-    if (a?.correct) {
-      const streak = p.streak + 1;
-      const bonus = Math.min((streak - 1) * step, step * 5);
-      const points = a.points + bonus;
-      answers[p.id] = { ...a, points };
-      players[p.id] = { ...p, streak, score: p.score + points };
-    } else {
-      // Mort subite : on élimine les mauvaises réponses, sauf si personne n'a trouvé.
-      const out = state.settings.format === 'mort-subite' && anyCorrect;
-      players[p.id] = { ...p, streak: 0, eliminated: p.eliminated || out };
-    }
+    const a = state.answers[p.id];
+    if (a?.correct) players[p.id] = { ...p, score: p.score + a.points };
+    // Mort subite : on élimine les mauvaises réponses, sauf si personne n'a trouvé.
+    else if (state.settings.format === 'mort-subite' && anyCorrect) players[p.id] = { ...p, eliminated: true };
   }
-  return { ...state, phase: 'reveal', players, answers, buzz: { ...state.buzz, current: null, deadline: null }, phaseStartedAt: now, phaseEndsAt: null, pausedRemaining: null, pausedAt: null };
+  return { ...state, phase: 'reveal', players, buzz: { ...state.buzz, current: null, deadline: null }, phaseStartedAt: now, phaseEndsAt: null, pausedRemaining: null, pausedAt: null };
 }
 
 function survivors(state: ClassicState): Player[] {
@@ -308,13 +299,13 @@ function reduceClassic(state: ClassicState, e: GameEvent, now: number): ClassicS
       const correct = e.choice === q.correct;
       if (variant === 'buzzer') {
         if (state.buzz.current !== p.id) return state;
-        const answers = { ...state.answers, [p.id]: { choice: e.choice, at, correct, points: correct ? pointsFor(state, at) : 0 } };
+        const answers = { ...state.answers, [p.id]: { choice: e.choice, at, ms: Math.max(0, at - state.phaseStartedAt), correct, points: correct ? pointsFor(state, at) : 0 } };
         if (correct) return goReveal({ ...state, answers }, now);
         const s = { ...state, answers, buzz: { current: null, deadline: null, locked: [...state.buzz.locked, p.id] } };
         return everyoneDone(s) ? goReveal(s, now) : s;
       }
       if (state.answers[p.id] || at > state.phaseEndsAt + GRACE_MS) return state;
-      const answered = { ...state, answers: { ...state.answers, [p.id]: { choice: e.choice, at, correct, points: correct ? pointsFor(state, at) : 0 } } };
+      const answered = { ...state, answers: { ...state.answers, [p.id]: { choice: e.choice, at, ms: Math.max(0, at - state.phaseStartedAt), correct, points: correct ? pointsFor(state, at) : 0 } } };
       return everyoneDone(answered) ? goReveal(answered, now) : answered;
     }
     case 'reveal':
@@ -339,7 +330,7 @@ function reduceClassic(state: ClassicState, e: GameEvent, now: number): ClassicS
 
 export function roundMultiplier(state: FamilyState, index = state.index): number {
   const last = index === state.questions.length - 1 && state.questions.length > 1;
-  return DIFFICULTY_RULES[state.settings.difficulty].ffMultiplier * (state.settings.finalDouble && last ? 2 : 1);
+  return state.settings.finalDouble && last ? 2 : 1;
 }
 
 function startRound(state: FamilyState, index: number, now: number): FamilyState {
@@ -355,6 +346,7 @@ function startRound(state: FamilyState, index: number, now: number): FamilyState
     buzzWinner: null,
     faceoffTried: [],
     stealTeam: null,
+    buzzOpen: false,
     lastGuess: null,
     roundWinner: null,
     roundPoints: 0,
@@ -369,39 +361,34 @@ function winRound(state: FamilyState, team: number, now: number): FamilyState {
   const roundPoints = raw * roundMultiplier(state);
   const teamScores = [...state.teamScores];
   teamScores[team] += roundPoints;
-  return { ...state, phase: 'ff-round-end', roundWinner: team, roundPoints, teamScores, revealed: state.revealed.map(() => true), buzzWinner: null, phaseStartedAt: now };
+  return { ...state, phase: 'ff-round-end', roundWinner: team, roundPoints, teamScores, revealed: state.revealed.map(() => true), buzzWinner: null, buzzOpen: false, phaseStartedAt: now };
 }
 
 /** Fin du face-à-face sans bonne réponse : la main va à la seule équipe restante, sinon les buzzers se rouvrent. */
 function afterFaceoffMiss(state: FamilyState, team: number, now: number): FamilyState {
   const tried = state.faceoffTried.includes(team) ? state.faceoffTried : [...state.faceoffTried, team];
   const remaining = activeTeams(state).filter(t => !tried.includes(t));
-  if (remaining.length === 1) return { ...state, faceoffTried: tried, buzzWinner: null, control: remaining[0], phase: 'ff-play', phaseStartedAt: now };
-  if (remaining.length === 0) return { ...state, faceoffTried: tried, buzzWinner: null, control: tried[0], phase: 'ff-play', phaseStartedAt: now };
-  return { ...state, faceoffTried: tried, buzzWinner: null };
+  if (remaining.length === 1) return { ...state, faceoffTried: tried, buzzWinner: null, buzzOpen: false, control: remaining[0], phase: 'ff-play', phaseStartedAt: now };
+  if (remaining.length === 0) return { ...state, faceoffTried: tried, buzzWinner: null, buzzOpen: false, control: tried[0], phase: 'ff-play', phaseStartedAt: now };
+  return { ...state, faceoffTried: tried, buzzWinner: null, buzzOpen: true };
 }
 
 function enterSteal(state: FamilyState, now: number): FamilyState {
   const others = activeTeams(state).filter(t => t !== state.control);
   // Deux équipes : l'autre vole directement. Plus de deux : la première qui buzze tente le vol.
-  return { ...state, phase: 'ff-steal', stealTeam: others.length === 1 ? others[0] : null, buzzWinner: null, phaseStartedAt: now };
+  return { ...state, phase: 'ff-steal', stealTeam: others.length === 1 ? others[0] : null, buzzWinner: null, buzzOpen: others.length > 1, phaseStartedAt: now };
 }
 
 function hit(state: FamilyState, index: number, playerId: string | null, text: string, now: number): FamilyState {
-  const q = state.questions[state.index];
   const revealed = [...state.revealed];
   const earned = [...state.earned];
   revealed[index] = true;
   earned[index] = true;
-  let players = state.players;
-  if (playerId && players[playerId]) {
-    const p = players[playerId];
-    players = { ...players, [playerId]: { ...p, score: p.score + q.answers[index].points } };
-  }
-  const s: FamilyState = { ...state, revealed, earned, players, lastGuess: { playerId: playerId ?? '', text, result: 'hit', index } };
+  const players = state.players;
+  const s: FamilyState = { ...state, revealed, earned, lastGuess: { playerId: playerId ?? '', text, result: 'hit', index } };
   if (state.phase === 'ff-faceoff') {
     const team = (playerId ? players[playerId]?.team : null) ?? (state.buzzWinner ? state.players[state.buzzWinner]?.team : null) ?? 0;
-    const played = { ...s, control: team, buzzWinner: null, phase: 'ff-play' as const, phaseStartedAt: now };
+    const played = { ...s, control: team, buzzWinner: null, buzzOpen: false, phase: 'ff-play' as const, phaseStartedAt: now };
     return revealed.every(Boolean) ? winRound(played, team, now) : played;
   }
   if (state.phase === 'ff-play' && state.control !== null) return revealed.every(Boolean) ? winRound(s, state.control, now) : s;
@@ -443,11 +430,14 @@ function reduceFamily(state: FamilyState, e: GameEvent, now: number): FamilyStat
       return startRound(state, 0, now);
     case 'buzz': {
       const p = state.players[e.playerId];
-      if (!p || p.kicked || p.team === null || state.buzzWinner) return state;
-      if (state.phase === 'ff-faceoff' && !state.faceoffTried.includes(p.team)) return { ...state, buzzWinner: p.id };
-      if (state.phase === 'ff-steal' && state.stealTeam === null && p.team !== state.control) return { ...state, buzzWinner: p.id, stealTeam: p.team };
+      if (!p || p.kicked || p.team === null || state.buzzWinner || !state.buzzOpen) return state;
+      if (state.phase === 'ff-faceoff' && !state.faceoffTried.includes(p.team)) return { ...state, buzzWinner: p.id, buzzOpen: false };
+      if (state.phase === 'ff-steal' && state.stealTeam === null && p.team !== state.control) return { ...state, buzzWinner: p.id, stealTeam: p.team, buzzOpen: false };
       return state;
     }
+    case 'ff-open-buzzers':
+      if (state.phase !== 'ff-faceoff' || state.buzzOpen || state.buzzWinner) return state;
+      return { ...state, buzzOpen: true };
     case 'guess': {
       const p = state.players[e.playerId];
       const text = e.text.trim().slice(0, 60);
@@ -472,7 +462,7 @@ function reduceFamily(state: FamilyState, e: GameEvent, now: number): FamilyStat
       return miss(state, null, '', now);
     case 'ff-give-control':
       if ((state.phase !== 'ff-faceoff' && state.phase !== 'ff-play') || e.team < 0 || e.team >= state.settings.teamCount) return state;
-      return { ...state, control: e.team, buzzWinner: null, phase: 'ff-play', phaseStartedAt: now };
+      return { ...state, control: e.team, buzzWinner: null, buzzOpen: false, phase: 'ff-play', phaseStartedAt: now };
     case 'next':
       if (state.phase !== 'ff-round-end') return state;
       return state.index + 1 < state.questions.length ? startRound(state, state.index + 1, now) : { ...state, phase: 'podium', phaseStartedAt: now };
@@ -484,9 +474,15 @@ function reduceFamily(state: FamilyState, e: GameEvent, now: number): FamilyStat
 
 export function teamTotals(state: GameState): number[] {
   if (state.mode === 'family-feud') return state.teamScores;
-  const totals = Array(state.settings.teamCount).fill(0);
-  for (const p of activePlayers(state)) if (p.team !== null && p.team < totals.length) totals[p.team] += p.score;
-  return totals;
+  // Quiz : moyenne par joueur, pour qu'une équipe nombreuse ne soit pas avantagée.
+  const sums = Array(state.settings.teamCount).fill(0);
+  const counts = Array(state.settings.teamCount).fill(0);
+  for (const p of activePlayers(state)) {
+    if (p.team === null || p.team >= sums.length) continue;
+    sums[p.team] += p.score;
+    counts[p.team] += 1;
+  }
+  return sums.map((sum, i) => (counts[i] ? Math.round(sum / counts[i]) : 0));
 }
 
 export function toPublic(state: GameState): PublicState {
@@ -537,7 +533,7 @@ export function toPublic(state: GameState): PublicState {
                 explanation: q.explanation,
                 source: q.source,
                 hadith: q.hadith ? { textFr: q.hadith.textFr, textAr: q.hadith.textAr, translation: q.hadith.translation } : undefined,
-                results: Object.fromEntries(Object.entries(state.answers).map(([id, a]) => [id, { correct: a.correct, points: a.points, choice: a.choice }])),
+                results: Object.fromEntries(Object.entries(state.answers).map(([id, a]) => [id, { correct: a.correct, points: a.points, choice: a.choice, ms: a.ms ?? 0 }])),
                 eliminated: Object.values(state.players).filter(p => p.eliminated).map(p => p.id),
               }
             : null,
@@ -560,6 +556,8 @@ export function toPublic(state: GameState): PublicState {
       buzzWinner: state.buzzWinner,
       faceoffTried: state.faceoffTried,
       stealTeam: state.stealTeam,
+      buzzOpen: state.buzzOpen,
+      pot: q && inRound ? q.answers.reduce((sum, a, i) => sum + (state.earned[i] ? a.points : 0), 0) * roundMultiplier(state) : 0,
       lastGuess: state.lastGuess ? { playerId: state.lastGuess.playerId, text: state.lastGuess.text, result: state.lastGuess.result } : null,
       roundWinner: state.roundWinner,
       roundPoints: state.roundPoints,

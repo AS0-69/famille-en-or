@@ -1,7 +1,7 @@
 import type { CatalogEntry } from '@/features/content/types';
 import type { ContentSelection } from '@/features/content/catalog';
 import type { JoinCheck } from '@/features/game/engine';
-import type { GameState, PlayerAction, PublicState, Settings } from '@/features/game/types';
+import type { GameState, HostCommand, PlayerAction, PublicState, Settings } from '@/features/game/types';
 
 export type Unsubscribe = () => void;
 
@@ -14,6 +14,8 @@ export interface HostSession {
   /** Horloge du serveur (ms). */
   now(): number;
   onAction(cb: (action: ReceivedAction) => void): Unsubscribe;
+  /** Commandes envoyées par la télécommande de l'animateur. */
+  onCommand(cb: (command: HostCommand) => void): Unsubscribe;
   /** Mode démo : répond immédiatement au téléphone qui demande à entrer. */
   setJoinValidator(fn: (playerId: string, nickname: string) => JoinCheck): void;
   /** Diffuse l'état public ; `snapshot` (état complet) sert à reprendre la partie après un rechargement. */
@@ -50,6 +52,14 @@ export interface HostAccess {
   allowed: boolean;
 }
 
+/** Télécommande : lit l'état en direct, connaît les réponses, envoie des commandes à l'écran de la salle. */
+export interface RemoteSession {
+  readonly snapshot: GameState;
+  onState(cb: (state: PublicState) => void): Unsubscribe;
+  send(command: HostCommand): Promise<void>;
+  close(): void;
+}
+
 export interface Backend {
   readonly kind: 'demo' | 'online';
   /* Animateur */
@@ -57,10 +67,9 @@ export interface Backend {
   unlockHost(code: string): Promise<{ ok: true } | { ok: false; reason: string }>;
   getCatalog(): Promise<CatalogEntry[]>;
   createRoom(input: CreateRoomInput): Promise<{ roomId: string; pin: string }>;
-  /** Lecture seule de l'état complet (fiche animateur). */
-  readSnapshot(roomId: string, secret?: string): Promise<GameState>;
-  /** Lien de la fiche animateur, ouvrable sur un autre appareil (contient le secret de l'écran). */
-  sheetUrl(roomId: string): string;
+  /** Lien de la télécommande, ouvrable sur un autre appareil (contient le secret de l'écran). */
+  remoteUrl(roomId: string): string;
+  openRemote(roomId: string, secret?: string): Promise<RemoteSession>;
   openHost(roomId: string): Promise<{ session: HostSession; snapshot: GameState; pendingJoins?: ReceivedAction[] }>;
   /* Joueur */
   join(pin: string, nickname: string, avatar: string): Promise<JoinResult>;

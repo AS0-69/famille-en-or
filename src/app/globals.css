@@ -1,65 +1,58 @@
 @import "tailwindcss";
 
 @theme {
-  --color-nuit: #0e1638;
-  --color-nuit-2: #0b1230;
-  --color-plateau: #17265a;
-  --color-plateau-2: #1f326e;
-  --color-plateau-3: #2a3f84;
-  --color-lanterne: #f5b83d;
-  --color-lanterne-2: #ffd27a;
-  --color-vert: #03a77f;
-  --color-vert-2: #2fd3a6;
-  --color-ivoire: #fff6e3;
-  --color-corail: #ff6b57;
-  --color-encre: #0b1230;
+  /* Fond clair et sobre, encre vert profond, vert de la mosquée en couleur principale, or en touche rare. */
+  --color-fond: #f3f4ef;
+  --color-surface: #ffffff;
+  --color-encre: #14231d;
+  --color-encre-2: #4e5c55;
+  --color-encre-3: #7b8780;
+  --color-ligne: #dde1d9;
+  --color-vert: #0e7c5b;
+  --color-vert-fonce: #0a5c44;
+  --color-vert-nuit: #0c3d2f;
+  --color-vert-pale: #e2f0ea;
+  --color-or: #b8862a;
+  --color-or-clair: #e9c77b;
+  --color-or-pale: #f7eedb;
+  --color-rouge: #c93c3c;
+  --color-rouge-pale: #f9e4e2;
 
-  /* Réponses : couleur + forme */
-  --color-rep-0: #12b886;
-  --color-rep-1: #f5b83d;
-  --color-rep-2: #3d8bfd;
-  --color-rep-3: #ff6b57;
+  /* Réponses du quiz : couleur + forme, texte blanc (contraste AA). */
+  --color-rep-0: #0e7c5b;
+  --color-rep-1: #a35f00;
+  --color-rep-2: #2459c9;
+  --color-rep-3: #c93c3c;
 
-  /* Équipes (8) : texte foncé sur chacune, contraste AA */
-  --color-eq-0: #12b886;
-  --color-eq-1: #f5b83d;
-  --color-eq-2: #3d8bfd;
-  --color-eq-3: #ff6b57;
-  --color-eq-4: #a78bfa;
-  --color-eq-5: #2ec4d6;
-  --color-eq-6: #f06fae;
-  --color-eq-7: #9bd94a;
+  /* Équipes : couleurs foncées, texte blanc. */
+  --color-eq-0: #0e7c5b;
+  --color-eq-1: #a35f00;
+  --color-eq-2: #2459c9;
+  --color-eq-3: #c93c3c;
+  --color-eq-4: #6d45c2;
+  --color-eq-5: #0b7486;
+  --color-eq-6: #b0366f;
+  --color-eq-7: #557a16;
 
-  --font-display: "Bricolage Grotesque Variable", "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
-  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-sans: "Lexend Variable", system-ui, sans-serif;
   --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
 
-  --animate-pop: pop 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.35) both;
-  --animate-rise: rise 0.45s ease-out both;
-  --animate-flip: flip 0.55s cubic-bezier(0.3, 0.8, 0.3, 1.1) both;
-  --animate-shake: shake 0.45s ease-in-out both;
-  --animate-glow: glow 1.6s ease-in-out infinite;
+  --animate-in: enter 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-flip: flip 0.5s cubic-bezier(0.3, 0.8, 0.3, 1.05) both;
+  --animate-shake: shake 0.4s ease-in-out both;
 
-  @keyframes pop {
-    from { transform: scale(0.6); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-  }
-  @keyframes rise {
-    from { transform: translateY(14px); opacity: 0; }
+  @keyframes enter {
+    from { transform: translateY(8px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
   }
   @keyframes flip {
-    from { transform: rotateX(-95deg); opacity: 0.3; }
-    to { transform: rotateX(0); opacity: 1; }
+    from { transform: rotateX(-90deg); }
+    to { transform: rotateX(0); }
   }
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-10px); }
-    40%, 80% { transform: translateX(10px); }
-  }
-  @keyframes glow {
-    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-lanterne) 55%, transparent); }
-    50% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--color-lanterne) 0%, transparent); }
+    25%, 75% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
   }
 }
 
@@ -67,43 +60,27 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Fond : nuit profonde et deux halos de projecteurs. Aucun motif. */
 body {
   font-family: var(--font-sans);
-  color: var(--color-ivoire);
-  background:
-    radial-gradient(60rem 40rem at 12% -12%, color-mix(in srgb, var(--color-lanterne) 22%, transparent), transparent 62%),
-    radial-gradient(52rem 36rem at 92% -6%, color-mix(in srgb, var(--color-vert) 20%, transparent), transparent 60%),
-    radial-gradient(80rem 50rem at 50% 120%, #10335a, transparent 70%),
-    linear-gradient(180deg, var(--color-nuit) 0%, var(--color-nuit-2) 70%);
-  background-attachment: fixed;
-  background-color: var(--color-nuit-2);
-}
-
-.font-display {
-  font-family: var(--font-display);
-  font-stretch: 90%;
-  letter-spacing: -0.01em;
+  color: var(--color-encre);
+  background: var(--color-fond);
+  font-feature-settings: "tnum" 0;
 }
 
 .font-arabic {
   font-family: var(--font-arabic);
 }
 
-/* Pièce de jeu en relief : s'enfonce quand on appuie. */
-.piece {
-  box-shadow: 0 6px 0 0 var(--edge, rgb(0 0 0 / 0.4)), 0 14px 24px -10px rgb(0 0 0 / 0.6);
-  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
-}
-.piece:not(:disabled):active {
-  transform: translateY(5px);
-  box-shadow: 0 1px 0 0 var(--edge, rgb(0 0 0 / 0.4)), 0 6px 12px -8px rgb(0 0 0 / 0.6);
+:focus-visible {
+  outline: 3px solid var(--color-or);
+  outline-offset: 3px;
 }
 
-/* Plaque de plateau : surface légèrement bombée. */
-.plaque {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--color-plateau-2) 92%, white) 0%, var(--color-plateau) 100%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 18px 40px -22px rgb(0 0 0 / 0.75);
+/* Les champs ont leur propre anneau de focus. */
+input:focus-visible,
+select:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-vert);
 }
 
 @media (prefers-reduced-motion: reduce) {

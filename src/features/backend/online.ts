@@ -5,10 +5,10 @@
  */
 import { createClient, type RealtimeChannel, type SupabaseClient } from '@supabase/supabase-js';
 import type { CatalogEntry } from '@/features/content/types';
-import type { GameState, PublicState } from '@/features/game/types';
+import type { GameState, HostCommand, PublicState } from '@/features/game/types';
 import { fetchContent, initialState, readJson, writeJson } from './bootstrap';
 import { SUPABASE_KEY, SUPABASE_URL } from './config';
-import type { Backend, CreateRoomInput, HostSession, JoinResult, PlayerSession, ReceivedAction } from './types';
+import type { Backend, CreateRoomInput, HostSession, JoinResult, PlayerSession, ReceivedAction, RemoteSession } from './types';
 
 let client: SupabaseClient | null = null;
 function realtime(): SupabaseClient {
@@ -86,12 +86,23 @@ function waitSubscribed(channel: RealtimeChannel): Promise<void> {
 
 class OnlineHostSession implements HostSession {
   private listeners = new Set<(a: ReceivedAction) => void>();
+  private commands = new Set<(c: HostCommand) => void>();
 
   constructor(readonly roomId: string, readonly pin: string, private secret: string, private channel: RealtimeChannel) {
     channel.on('broadcast', { event: 'action' }, ({ payload }) => {
       const a = payload as ReceivedAction;
       this.listeners.forEach(l => l(a));
     });
+    // Commandes de la télécommande : le canal n'est connu que par qui détient le secret de la partie.
+    channel.on('broadcast', { event: 'command' }, ({ payload }) => {
+      const c = (payload as { command?: HostCommand })?.command;
+      if (c) this.commands.forEach(l => l(c));
+    });
+  }
+
+  onCommand(cb: (c: HostCommand) => void) {
+    this.commands.add(cb);
+    return () => this.commands.delete(cb);
   }
 
   now() {
@@ -110,6 +121,46 @@ class OnlineHostSession implements HostSession {
   async kick(playerId: string) {
     await api(`/api/rooms/${this.roomId}/kick`, { secret: this.secret, playerId }).catch(() => {});
   }
+  close() {
+    this.listeners.clear();
+    this.commands.clear();
+    void realtime().removeChannel(this.channel);
+  }
+}
+
+/* -------------------------------- Télécommande -------------------------------- */
+
+class OnlineRemoteSession implements RemoteSession {
+  private listeners = new Set<(s: PublicState) => void>();
+  private seq = -1;
+  private latest: PublicState | null = null;
+
+  constructor(readonly snapshot: GameState, private roomId: string, private secret: string, private key: CryptoKey, private channel: RealtimeChannel) {
+    channel.on('broadcast', { event: 'state' }, ({ payload }) => void verified(this.key, payload).then(st => this.accept(st)));
+  }
+
+  private accept(state: PublicState | null) {
+    if (!state || state.roomId !== this.roomId || state.seq <= this.seq) return;
+    this.seq = state.seq;
+    this.latest = state;
+    this.listeners.forEach(l => l(state));
+  }
+
+  async refresh() {
+    const msg = await api<{ d: string; s: string } | null>(`/api/rooms/${this.roomId}/state`).catch(() => null);
+    this.accept(await verified(this.key, msg));
+  }
+
+  onState(cb: (s: PublicState) => void) {
+    this.listeners.add(cb);
+    if (this.latest) cb(this.latest);
+    return () => this.listeners.delete(cb);
+  }
+
+  async send(command: HostCommand) {
+    await api(`/api/rooms/${this.roomId}/command`, { secret: this.secret, command });
+  }
+
   close() {
     this.listeners.clear();
     void realtime().removeChannel(this.channel);
@@ -233,16 +284,21 @@ export function createOnlineBackend(): Backend {
       await api(`/api/rooms/${room.roomId}/publish`, { secret: room.hostSecret, state: toPublic(state), snapshot: state });
       return { roomId: room.roomId, pin: room.pin };
     },
-    sheetUrl(roomId: string) {
+    remoteUrl(roomId: string) {
       const secret = localStorage.getItem(hostSecretKey(roomId)) ?? '';
-      return `/animer/salon/${roomId}/fiche#k=${secret}`;
+      return `/animer/salon/${roomId}/telecommande#k=${secret}`;
     },
-    async readSnapshot(roomId: string, secret?: string) {
+    async openRemote(roomId: string, secret?: string) {
       const key = secret || localStorage.getItem(hostSecretKey(roomId));
-      if (!key) throw new Error('Ouvre la fiche depuis l’écran animateur (lien ou QR code).');
+      if (!key) throw new Error('Ouvre la télécommande en scannant le QR code affiché sur l’écran de la salle.');
       const data = await api<{ snapshot: GameState | null }>(`/api/rooms/${roomId}/host`, { secret: key });
       if (!data.snapshot) throw new Error('Partie introuvable.');
-      return data.snapshot;
+      const publicKey = await importKey(await api<JsonWebKey>('/api/key'));
+      const channel = realtime().channel(`quiz-${roomId}`);
+      const session = new OnlineRemoteSession(data.snapshot, roomId, key, publicKey, channel);
+      await waitSubscribed(channel);
+      await session.refresh();
+      return session;
     },
     async openHost(roomId: string) {
       await syncClock();

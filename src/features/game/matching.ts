@@ -7,9 +7,11 @@ import type { SurveyAnswer } from '@/features/content/types';
 
 const STOP_WORDS = new Set(['le', 'la', 'les', 'l', 'un', 'une', 'des', 'du', 'de', 'd', 'au', 'aux', 'en']);
 
-/** Minuscules, sans accents ni ponctuation, sans articles initiaux. */
+/** Minuscules, sans accents ni ponctuation, sans articles initiaux ni formules de respect (« (AS) », « ﷺ »). */
 export function normalizeText(text: string): string {
   const words = text
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/ﷺ/g, ' ')
     .toLowerCase()
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')

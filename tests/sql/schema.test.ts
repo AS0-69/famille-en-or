@@ -116,3 +116,15 @@ describe('cohérence SQL / TypeScript', () => {
     expect(key).toBe(normalizeText(name));
   });
 });
+
+describe('télécommande', () => {
+  it('relaie une commande sur le canal secret de l’écran, avec le bon secret seulement', async () => {
+    const db2 = new PGlite();
+    await db2.exec(REALTIME_STUB);
+    await db2.exec(SCHEMA_SQL);
+    const [r] = (await db2.query<{ room_id: string; host_secret: string }>(`select * from quiz.create_room('classic', 'T', 10)`)).rows;
+    const [row] = (await db2.query<{ host_topic: string; broadcast: boolean }>('select * from quiz.command($1::uuid, $2, $3)', [r.room_id, r.host_secret, JSON.stringify({ type: 'next' })])).rows;
+    expect(row).toEqual({ host_topic: `quiz-host-${r.room_id}-${r.host_secret}`, payload: { command: { type: 'next' } }, broadcast: true });
+    await expect(db2.query('select * from quiz.command($1::uuid, $2, $3)', [r.room_id, 'faux', '{}'])).rejects.toThrow('quiz:not_host');
+  });
+});

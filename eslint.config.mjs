@@ -13,7 +13,6 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     // Version 2 conservée telle quelle (un seul écran).
-    "public/legacy/**",
   ]),
 ]);
 

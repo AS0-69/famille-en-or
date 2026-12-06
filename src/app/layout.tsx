@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/bricolage-grotesque/standard.css';
-import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource-variable/lexend';
 import '@fontsource/amiri/400.css';
 import '@fontsource/amiri/700.css';
 import './globals.css';
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0e1638',
+  themeColor: '#f3f4ef',
   width: 'device-width',
   initialScale: 1,
 };

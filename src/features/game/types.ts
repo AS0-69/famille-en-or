@@ -19,7 +19,6 @@ export interface Player {
   avatar: string;
   team: number | null;
   score: number;
-  streak: number;
   joinedAt: number;
   kicked: boolean;
   /** Mort subite : éliminé après une mauvaise réponse. */
@@ -41,12 +40,19 @@ export interface Settings {
   maxPlayers: number;
 }
 
-export const DEFAULT_TEAM_NAMES = ['Émeraude', 'Soleil', 'Océan', 'Corail', 'Lilas', 'Lagon', 'Grenade', 'Pistache'];
+export const DEFAULT_TEAM_NAMES = ['Équipe Verte', 'Équipe Or', 'Équipe Bleue', 'Équipe Rouge', 'Équipe Violette', 'Équipe Turquoise', 'Équipe Rose', 'Équipe Olive'];
 
-export const DIFFICULTY_RULES: Record<Difficulty, { label: string; seconds: number; base: number; strikes: number; ffMultiplier: number; hint: string }> = {
-  facile: { label: 'Facile', seconds: 30, base: 500, strikes: 4, ffMultiplier: 1, hint: '30 secondes, 500 points par bonne réponse, 4 erreurs avant le vol' },
-  moyen: { label: 'Moyen', seconds: 20, base: 1000, strikes: 3, ffMultiplier: 1, hint: '20 secondes, 1 000 points par bonne réponse, 3 erreurs avant le vol' },
-  difficile: { label: 'Difficile', seconds: 15, base: 1500, strikes: 2, ffMultiplier: 2, hint: '15 secondes, 1 500 points, 2 erreurs avant le vol, manches doublées' },
+/**
+ * Barème, identique pour tous et affiché aux joueurs :
+ * - Quiz : une bonne réponse vaut `base` si elle est immédiate, puis baisse régulièrement jusqu'à la moitié
+ *   à la dernière seconde. Manche rapide : × 1,5. Indices : 3/3, 2/3 ou 1/3 du barème selon l'indice affiché.
+ *   Duel de buzzers : le barème entier. Mauvaise réponse ou pas de réponse : 0. Aucun bonus caché.
+ * - Une famille en or : l'équipe qui gagne la manche marque la somme des réponses trouvées (dernière manche × 2 si activé).
+ */
+export const DIFFICULTY_RULES: Record<Difficulty, { label: string; seconds: number; base: number; strikes: number }> = {
+  facile: { label: 'Facile', seconds: 30, base: 500, strikes: 4 },
+  moyen: { label: 'Moyen', seconds: 20, base: 1000, strikes: 3 },
+  difficile: { label: 'Difficile', seconds: 15, base: 1500, strikes: 2 },
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -63,6 +69,8 @@ export const DEFAULT_SETTINGS: Settings = {
 export interface ClassicAnswer {
   choice: number;
   at: number;
+  /** Temps de réponse depuis l'ouverture de la question. */
+  ms?: number;
   correct: boolean;
   points: number;
 }
@@ -121,6 +129,8 @@ export interface FamilyState extends BaseState {
   faceoffTried: number[];
   /** Équipe qui tente le vol. */
   stealTeam: number | null;
+  /** Les buzzers des téléphones ne répondent qu'une fois ouverts par l'animateur (après la lecture de la question). */
+  buzzOpen: boolean;
   lastGuess: Guess | null;
   roundWinner: number | null;
   roundPoints: number;
@@ -148,6 +158,7 @@ export type HostCommand =
   | { type: 'set-team'; playerId: string; team: number }
   | { type: 'ff-reveal'; index: number }
   | { type: 'ff-strike' }
+  | { type: 'ff-open-buzzers' }
   | { type: 'ff-give-control'; team: number };
 
 export type GameEvent = (PlayerAction | HostCommand) & { at?: number };
@@ -184,7 +195,7 @@ export interface PublicClassic {
     explanation?: string;
     source?: SourceRef;
     hadith?: Pick<HadithRef, 'textFr' | 'textAr' | 'translation'>;
-    results: Record<string, { correct: boolean; points: number; choice: number }>;
+    results: Record<string, { correct: boolean; points: number; choice: number; ms: number }>;
     eliminated: string[];
   } | null;
 }
@@ -200,6 +211,9 @@ export interface PublicFamily {
   buzzWinner: string | null;
   faceoffTried: number[];
   stealTeam: number | null;
+  buzzOpen: boolean;
+  /** Cagnotte de la manche : somme des réponses trouvées (× multiplicateur). */
+  pot: number;
   lastGuess: { playerId: string; text: string; result: 'hit' | 'miss' } | null;
   roundWinner: number | null;
   roundPoints: number;

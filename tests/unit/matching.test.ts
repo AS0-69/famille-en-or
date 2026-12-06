@@ -14,6 +14,15 @@ describe('normalizeText', () => {
   });
 });
 
+describe('formules de respect', () => {
+  it('ignore (AS), (RA) et ﷺ dans la comparaison', () => {
+    expect(normalizeText('Musa (AS)')).toBe('musa');
+    expect(normalizeText('Muhammad ﷺ')).toBe('muhammad');
+    expect(textsMatch('musa', 'Musa (AS)')).toBe(true);
+    expect(textsMatch('abou bakr', 'Abu Bakr (RA)', ['Abou Bakr'])).toBe(true);
+  });
+});
+
 describe('textsMatch', () => {
   it('accepte variantes et petites fautes', () => {
     expect(textsMatch('pompiers', 'Pompier')).toBe(true);

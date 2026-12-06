@@ -69,7 +69,12 @@ export function useHostGame(roomId: string) {
         session.setJoinValidator((playerId, nickname) =>
           stateRef.current ? validateJoin(stateRef.current, playerId, nickname) : { ok: false, reason: 'Partie indisponible.' },
         );
-        unsubscribe = session.onAction(action => apply(action));
+        const offActions = session.onAction(action => apply(action));
+        const offCommands = session.onCommand(command => apply(command));
+        unsubscribe = () => {
+          offActions();
+          offCommands();
+        };
         pendingJoins?.forEach(a => apply(a));
         flush(false);
         setStatus({ kind: 'ready' });

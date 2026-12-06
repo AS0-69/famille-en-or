@@ -4,16 +4,17 @@
  * en salle, il faut Supabase pour que de vrais téléphones se connectent.
  */
 import type { CatalogEntry } from '@/features/content/types';
-import type { GameState, PublicState } from '@/features/game/types';
+import type { GameState, HostCommand, PublicState } from '@/features/game/types';
 import type { JoinCheck } from '@/features/game/engine';
 import { fetchContent, initialState, randomId, randomPin, readJson, writeJson } from './bootstrap';
-import type { Backend, CreateRoomInput, HostSession, JoinResult, PlayerSession, ReceivedAction } from './types';
+import type { Backend, CreateRoomInput, HostSession, JoinResult, PlayerSession, ReceivedAction, RemoteSession } from './types';
 
 type Message =
   | { kind: 'hello'; from: string }
   | { kind: 'state'; state: PublicState }
   | { kind: 'join-request'; requestId: string; playerId: string; nickname: string; avatar: string }
   | { kind: 'join-reply'; requestId: string; ok: boolean; reason?: string; nickname?: string }
+  | { kind: 'command'; command: HostCommand }
   | { kind: 'action'; action: { type: 'answer'; playerId: string; choice: number } | { type: 'buzz'; playerId: string } | { type: 'guess'; playerId: string; text: string } };
 
 const channelName = (pin: string) => `cimg-quiz:${pin}`;
@@ -24,6 +25,7 @@ const playerKey = (pin: string) => `cimg-quiz:player:${pin}`;
 class LocalHostSession implements HostSession {
   private channel: BroadcastChannel;
   private listeners = new Set<(a: ReceivedAction) => void>();
+  private commands = new Set<(c: HostCommand) => void>();
   private validator: (playerId: string, nickname: string) => JoinCheck = () => ({ ok: false, reason: 'Partie pas encore prête.' });
   private last: PublicState | null = null;
 
@@ -44,6 +46,7 @@ class LocalHostSession implements HostSession {
       if (check.ok) this.emit({ type: 'join', playerId: msg.playerId, nickname: msg.nickname, avatar: msg.avatar, at: this.now() });
     }
     if (msg.kind === 'action') this.emit({ ...msg.action, at: this.now() });
+    if (msg.kind === 'command') this.commands.forEach(l => l(msg.command));
   }
 
   private emit(a: ReceivedAction) {
@@ -53,6 +56,11 @@ class LocalHostSession implements HostSession {
   onAction(cb: (a: ReceivedAction) => void) {
     this.listeners.add(cb);
     return () => this.listeners.delete(cb);
+  }
+
+  onCommand(cb: (c: HostCommand) => void) {
+    this.commands.add(cb);
+    return () => this.commands.delete(cb);
   }
 
   setJoinValidator(fn: (playerId: string, nickname: string) => JoinCheck) {
@@ -67,6 +75,39 @@ class LocalHostSession implements HostSession {
 
   async kick() {
     /* l'état publié suffit : le téléphone voit qu'il est exclu */
+  }
+
+  close() {
+    this.channel.close();
+    this.listeners.clear();
+    this.commands.clear();
+  }
+}
+
+class LocalRemoteSession implements RemoteSession {
+  private channel: BroadcastChannel;
+  private listeners = new Set<(s: PublicState) => void>();
+  private seq = -1;
+
+  constructor(readonly snapshot: GameState) {
+    this.channel = new BroadcastChannel(channelName(snapshot.pin));
+    this.channel.onmessage = (ev: MessageEvent<Message>) => {
+      if (ev.data.kind === 'state' && ev.data.state.seq > this.seq) {
+        this.seq = ev.data.state.seq;
+        const state = ev.data.state;
+        this.listeners.forEach(l => l(state));
+      }
+    };
+  }
+
+  onState(cb: (s: PublicState) => void) {
+    this.listeners.add(cb);
+    this.channel.postMessage({ kind: 'hello', from: 'remote' } satisfies Message);
+    return () => this.listeners.delete(cb);
+  }
+
+  async send(command: HostCommand) {
+    this.channel.postMessage({ kind: 'command', command } satisfies Message);
   }
 
   close() {
@@ -169,13 +210,13 @@ export function createLocalBackend(): Backend {
       writeJson(localStorage, snapshotKey(pin), state);
       return { roomId: pin, pin };
     },
-    sheetUrl(roomId: string) {
-      return `/animer/salon/${roomId}/fiche`;
+    remoteUrl(roomId: string) {
+      return `/animer/salon/${roomId}/telecommande`;
     },
-    async readSnapshot(roomId: string) {
+    async openRemote(roomId: string) {
       const snapshot = readJson<GameState>(localStorage, snapshotKey(roomId));
-      if (!snapshot) throw new Error('Partie introuvable sur cet appareil.');
-      return snapshot;
+      if (!snapshot) throw new Error('En mode démo, la télécommande s’ouvre dans le même navigateur que l’écran de la salle.');
+      return new LocalRemoteSession(snapshot);
     },
     async openHost(roomId: string) {
       const snapshot = readJson<GameState>(localStorage, snapshotKey(roomId));

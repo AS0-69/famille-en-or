@@ -4,7 +4,7 @@
  * seuls les appels serveur (connexion Postgres) y ont accès.
  * Le script est idempotent ; incrémenter SCHEMA_VERSION à chaque modification.
  */
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export const SCHEMA_SQL = /* sql */ `
 create schema if not exists quiz;
@@ -278,6 +278,20 @@ begin
   update quiz.players set last_action_at = clock_timestamp() where id = v_player.id;
   v_topic := 'quiz-host-' || p_room::text || '-' || v_room.host_secret;
   return query select v_topic, v_payload, quiz.broadcast(v_topic, 'action', v_payload);
+end $$;
+
+-- Commande de la télécommande, relayée à l'écran de la salle (secret de la partie exigé).
+create or replace function quiz.command(p_room uuid, p_secret text, p_command jsonb)
+returns table (host_topic text, payload jsonb, broadcast boolean) language plpgsql volatile as $$
+declare
+  v_topic text;
+  v_payload jsonb := jsonb_build_object('command', p_command);
+begin
+  if not exists (select 1 from quiz.rooms where id = p_room and host_secret = p_secret and status = 'active') then
+    raise exception 'quiz:not_host';
+  end if;
+  v_topic := 'quiz-host-' || p_room::text || '-' || p_secret;
+  return query select v_topic, v_payload, quiz.broadcast(v_topic, 'command', v_payload);
 end $$;
 
 create or replace function quiz.room_state(p_room uuid) returns table (signed_state text, signature text) language sql stable as $$

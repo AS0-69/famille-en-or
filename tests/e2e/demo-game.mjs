@@ -1,5 +1,5 @@
 /**
- * Parties complètes en mode démo (sans base) : un écran de salle et des « téléphones »,
+ * Parties complètes en mode démo (sans base) : un écran de salle, une télécommande et des « téléphones »,
  * onglets d'un même navigateur. Usage : `npm run build && npm start`, puis
  *   node tests/e2e/demo-game.mjs [url] [dossier-captures]
  * Nécessite Playwright et Chrome (CHROME_PATH pour un Chrome installé).
@@ -15,59 +15,66 @@ const ok = (cond, msg) => {
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
 const context = await browser.newContext({ locale: 'fr-FR' });
-const shot = async (page, name) => SHOTS && page.screenshot({ path: `${SHOTS}/${name}.png` });
+const shot = async (page, name) => {
+  if (!SHOTS) return;
+  await page.bringToFront();
+  await page.waitForTimeout(350);
+  await page.screenshot({ path: `${SHOTS}/${name}.png` });
+};
 
 async function phone(pin, name) {
   const p = await context.newPage();
   await p.setViewportSize({ width: 390, height: 800 });
   await p.goto(`${BASE}/jouer/${pin}`);
   await p.getByPlaceholder('Ex. : Yasmine').fill(name);
-  await p.getByRole('button', { name: 'C’est parti !' }).click();
+  await p.getByRole('button', { name: 'Entrer dans la partie' }).click();
   await p.getByTestId('player-lobby').waitFor();
   return p;
 }
 
-async function setup(host, { mode, teams, difficulty, format, count, rounds }) {
+async function setup(host, { mode, teams, difficulty, format, length }) {
   await host.goto(`${BASE}/animer`);
-  await host.getByText(mode === 'classic' ? 'Quiz' : 'Une famille en or', { exact: true }).click();
-  await host.getByText(difficulty, { exact: true }).click();
-  if (format) await host.getByText(format, { exact: true }).click();
-  if (count) await host.getByRole('radio', { name: String(count), exact: true }).click();
-  if (rounds) await host.getByRole('radio', { name: String(rounds), exact: true }).click();
-  await host.getByRole('button', { name: teams ? `${teams} équipes` : 'Chacun pour soi', exact: true }).click();
-  return host;
+  await host.getByTestId(`mode-${mode}`).click();
+  await host.getByTestId('difficulty').getByRole('radio', { name: difficulty, exact: true }).click();
+  if (format) await host.getByTestId('format').getByRole('radio', { name: format, exact: true }).click();
+  await host.getByTestId('length').getByRole('radio', { name: String(length), exact: true }).click();
+  await host.getByTestId('teams').getByRole('radio', { name: teams ? String(teams) : 'Chacun pour soi', exact: true }).click();
 }
 
 async function create(host, tag) {
   await shot(host, `${tag}-01-preparation`);
-  await host.getByRole('button', { name: 'Créer la partie' }).click();
+  await host.getByTestId('theme-all').click();
+  await host.getByTestId('room-pin').waitFor();
   const pin = (await host.getByTestId('room-pin').textContent()).replace(/\D/g, '');
-  ok(/^\d{6}$/.test(pin), `${tag} : salon créé (${pin})`);
+  ok(/^\d{6}$/.test(pin), `${tag} : partie créée en un clic (${pin})`);
   const roomId = host.url().split('/').pop();
   return { pin, roomId };
 }
 
-/** Lit la bonne réponse dans la fiche animateur (stockée sur cet appareil en mode démo). */
-async function answers(roomId) {
-  const p = await context.newPage();
-  await p.goto(`${BASE}/animer/salon/${roomId}/fiche`);
-  await p.getByText('Fiche des réponses').waitFor();
-  const list = await p.locator('li p.font-bold').allTextContents();
-  await p.close();
-  return list.map(t => t.replace('Réponse : ', '').trim());
+/** Bonnes réponses, lues dans la sauvegarde de l'écran (mode démo : même navigateur). */
+async function answers(host, roomId) {
+  const snap = await host.evaluate(id => JSON.parse(localStorage.getItem(`cimg-quiz:room:${id}`)), roomId);
+  return snap.questions.map(q => q.choices[q.correct]);
 }
 
+const main = host => host.getByTestId('main-action');
 const host = await context.newPage();
 await host.setViewportSize({ width: 1440, height: 900 });
 
+await host.goto(BASE);
+await host.getByLabel('Code de la partie, 6 chiffres').pressSequentially('12a34567');
+ok((await host.getByLabel('Code de la partie, 6 chiffres').inputValue()) === '123456', 'accueil : champ de code numérique');
+await shot(host, 'accueil');
+
 /* -------------------- Quiz en équipes, parcours mixte -------------------- */
 console.log('Quiz : 2 équipes, parcours mixte');
-await setup(host, { mode: 'classic', teams: 2, difficulty: 'Moyen', format: 'Parcours mixte', count: 5 });
+await setup(host, { mode: 'classic', teams: 2, difficulty: 'Moyen', format: 'Parcours mixte', length: 5 });
+ok(/1\s000 points/.test(await host.getByTestId('scoring').textContent()), 'barème affiché selon le niveau');
 const quiz = await create(host, 'quiz');
-const good = await answers(quiz.roomId);
+const good = await answers(host, quiz.roomId);
 const amina = await phone(quiz.pin, 'Amina');
 const bilal = await phone(quiz.pin, 'Bilal');
-await host.getByText('2 joueurs').waitFor();
+await host.getByText('2 joueurs dans la salle').waitFor();
 await shot(host, 'quiz-02-salle-attente');
 await shot(amina, 'quiz-03-tel-attente');
 
@@ -80,7 +87,7 @@ const pick = async (p, i, right) => {
   await p.getByTestId(`choice-${right ? idx : (idx + 1) % texts.length}`).click();
 };
 
-await host.getByRole('button', { name: 'Lancer la partie' }).click();
+await main(host).click();
 // Q1 : classique
 await pick(amina, 0, true);
 await amina.getByText('Réponse envoyée').waitFor();
@@ -93,34 +100,38 @@ await shot(host, 'quiz-06-revelation');
 await shot(amina, 'quiz-07-tel-juste');
 await shot(bilal, 'quiz-08-tel-faux');
 const s1 = Number((await amina.getByTestId('my-score').textContent()).replace(/\D/g, ''));
-ok(s1 > 500 && s1 <= 1000, `points selon la rapidité (${s1})`);
-await host.getByRole('button', { name: 'Classement' }).click();
+ok(s1 >= 500 && s1 <= 1000, `points selon la rapidité, entre 500 et 1 000 (${s1})`);
+ok(/Répondu en \d/.test(await amina.getByTestId('player-result').textContent()), 'temps de réponse affiché sur le téléphone');
+await main(host).filter({ hasText: 'Voir le classement' }).click();
 await host.getByText('Classement après 1 question').waitFor();
-await host.waitForTimeout(800);
 await shot(host, 'quiz-09-classement');
 // Q2 : manche rapide
-await host.getByRole('button', { name: 'Question suivante' }).click();
-await host.locator('span:visible', { hasText: 'Manche rapide, points × 1,5' }).first().waitFor();
+await main(host).filter({ hasText: 'Question suivante' }).click();
+await host.locator('span:visible', { hasText: 'Manche rapide : points × 1,5' }).first().waitFor();
 ok(true, 'manche rapide annoncée');
 await pick(amina, 1, true);
 await pick(bilal, 1, true);
 await amina.getByTestId('player-result').waitFor();
-await host.getByRole('button', { name: 'Classement' }).click();
-await host.getByRole('button', { name: 'Question suivante' }).click();
-// Q3 : classique, révélée par l’animateur
+await main(host).filter({ hasText: 'Voir le classement' }).click();
+await main(host).filter({ hasText: 'Question suivante' }).click();
+// Q3 : classique, révélée par l’animateur depuis la télécommande
+const remote = await context.newPage();
+await remote.setViewportSize({ width: 390, height: 844 });
+await remote.goto(`${BASE}/animer/salon/${quiz.roomId}/telecommande`);
 await amina.locator('[data-testid^="choice-"]').first().waitFor();
-await host.getByRole('button', { name: 'Révéler maintenant' }).click();
+await remote.getByText(`Réponse : ${good[2]}`).waitFor();
+await shot(remote, 'quiz-10-telecommande');
+await remote.getByTestId('remote-main').filter({ hasText: 'Révéler la réponse' }).click();
 await amina.getByText('Temps écoulé').waitFor();
-ok(true, 'révélation anticipée par l’animateur');
-await host.getByRole('button', { name: 'Classement' }).click();
-await host.getByRole('button', { name: 'Question suivante' }).click();
+ok(true, 'télécommande : réponse attendue affichée, révélation anticipée');
+await remote.getByTestId('remote-main').filter({ hasText: 'Voir le classement' }).click();
+await remote.getByTestId('remote-main').filter({ hasText: 'Question suivante' }).click();
 // Q4 : duel de buzzers
 await host.locator('span:visible', { hasText: 'Duel de buzzers' }).first().waitFor();
 await bilal.getByTestId('buzz').click();
 await host.getByTestId('buzz-status').filter({ hasText: 'Bilal répond' }).waitFor();
 await amina.getByText('Bilal répond').waitFor();
-await shot(host, 'quiz-10-duel');
-await shot(amina, 'quiz-11-tel-duel-attente');
+await shot(host, 'quiz-11-duel');
 await pick(bilal, 3, false);
 await bilal.getByText('Raté pour cette fois').waitFor();
 await amina.getByTestId('buzz').click();
@@ -137,21 +148,26 @@ ok(true, 'podium par équipe, affiché sur les téléphones');
 await host.reload();
 await host.getByText('l’emporte').waitFor();
 ok(true, 'reprise après rechargement de l’écran');
-await Promise.all([amina.close(), bilal.close()]);
+await Promise.all([amina.close(), bilal.close(), remote.close()]);
 
 /* -------------------- Famille en or à 4 équipes -------------------- */
 console.log('Famille en or : 4 équipes, niveau difficile');
-await setup(host, { mode: 'family-feud', teams: 4, difficulty: 'Difficile', rounds: 3 });
+await setup(host, { mode: 'family-feud', teams: 4, difficulty: 'Difficile', length: 3 });
 const ff = await create(host, 'ff');
 const names = ['Yasmine', 'Omar', 'Inès', 'Karim'];
 const ph = [];
 for (const n of names) ph.push(await phone(ff.pin, n));
-await host.getByText('4 joueurs').waitFor();
+await host.getByText('4 joueurs dans la salle').waitFor();
 await shot(host, 'ff-02-salle-attente');
-await host.getByRole('button', { name: 'Lancer la partie' }).click();
+await main(host).click();
+await ph[0].getByTestId('buzz-closed').waitFor();
+ok((await ph[0].getByTestId('buzz').count()) === 0, 'buzzers fermés tant que l’animateur ne les ouvre pas');
+await shot(host, 'ff-03-plateau-ferme');
+await main(host).filter({ hasText: 'Ouvrir les buzzers' }).click();
 await ph[0].getByTestId('buzz').click();
-await ph[0].getByTestId('guess-input').fill('zzzz');
-await ph[0].getByRole('button', { name: 'Envoyer' }).click();
+await ph[0].getByTestId('my-turn').waitFor();
+await shot(ph[0], 'ff-04-tel-a-toi');
+await host.keyboard.press('x');
 await host.getByTestId('ff-status').filter({ hasText: 'Raté' }).waitFor();
 await ph[0].getByText('Ton équipe a déjà tenté').waitFor();
 ok(true, 'face-à-face raté : les buzzers se rouvrent pour les autres équipes');
@@ -159,37 +175,46 @@ await ph[1].getByTestId('buzz').click();
 await host.keyboard.press('1');
 await host.getByTestId('ff-status').filter({ hasText: 'a la main' }).waitFor();
 ok(true, 'validation orale (touche 1) : l’équipe d’Omar prend la main');
-await ph[1].getByTestId('guess-input').fill('qsdfgh');
-await ph[1].getByRole('button', { name: 'Envoyer' }).click();
-await host.getByTestId('strikes').locator('.bg-corail').first().waitFor();
-await shot(host, 'ff-03-plateau');
-await shot(ph[1], 'ff-04-tel-main');
+const tv = await context.newPage();
+await tv.setViewportSize({ width: 390, height: 844 });
+await tv.goto(`${BASE}/animer/salon/${ff.roomId}/telecommande`);
+await tv.getByTestId('remote-answer-1').click();
+await host.getByTestId('slot-1').filter({ hasNotText: /^2$/ }).waitFor();
+const pot = Number((await host.getByTestId('pot').textContent()).replace(/\D/g, ''));
+ok(pot > 0, `télécommande : réponse validée, cagnotte de ${pot} points`);
+await shot(tv, 'ff-05-telecommande');
+await tv.getByTestId('remote-strike').click();
+await host.getByTestId('strikes').locator('.bg-rouge').first().waitFor();
+await shot(host, 'ff-06-plateau');
+await shot(ph[1], 'ff-07-tel-main');
 await host.keyboard.press('x');
 await host.getByTestId('ff-status').filter({ hasText: 'Vol' }).waitFor();
 await ph[2].getByTestId('buzz').waitFor();
-await shot(host, 'ff-05-vol');
-await shot(ph[2], 'ff-06-tel-vol');
+await shot(host, 'ff-08-vol');
+await shot(ph[2], 'ff-09-tel-vol');
 await ph[3].getByTestId('buzz').click();
-await ph[3].getByTestId('guess-input').fill('wxcvbn');
-await ph[3].getByRole('button', { name: 'Envoyer' }).click();
+await host.getByTestId('ff-status').filter({ hasText: 'une seule chance' }).waitFor();
+await host.keyboard.press('x');
 await host.getByTestId('ff-status').filter({ hasText: 'remporte' }).waitFor();
 await ph[1].getByText(/\+\d+/).first().waitFor();
 await host.waitForTimeout(1500);
-await shot(host, 'ff-07-fin-manche');
-await shot(ph[1], 'ff-08-tel-fin-manche');
+await shot(host, 'ff-10-fin-manche');
+await shot(ph[1], 'ff-11-tel-fin-manche');
 const score = Number((await host.getByTestId('team-score-1').locator('[data-score]').textContent()).replace(/\D/g, ''));
-ok(score > 0, `vol raté : l’équipe en main marque, points doublés au niveau difficile (${score})`);
-await Promise.all(ph.map(p => p.close()));
+ok(score === pot, `vol raté : l’équipe en main empoche exactement la cagnotte (${score})`);
+await Promise.all([...ph.map(p => p.close()), tv.close()]);
 
 /* -------------------- Salle d’attente à 8 équipes -------------------- */
 console.log('Famille en or : 8 équipes');
-await setup(host, { mode: 'family-feud', teams: 8, difficulty: 'Facile', rounds: 3 });
+await setup(host, { mode: 'family-feud', teams: 8, difficulty: 'Facile', length: 3 });
+await shot(host, 'ff8-00-preparation');
 const big = await create(host, 'ff8');
 const eight = [];
 for (const n of ['Amina', 'Bilal', 'Chaïma', 'Dounia', 'Elias', 'Farah', 'Ghali', 'Hiba']) eight.push(await phone(big.pin, n));
-await host.getByText('8 joueurs').waitFor();
+await host.getByText('8 joueurs dans la salle').waitFor();
 await shot(host, 'ff8-01-salle-attente');
-await host.getByRole('button', { name: 'Lancer la partie' }).click();
+await main(host).click();
+await host.keyboard.press('b');
 await eight[4].getByTestId('buzz').click();
 await host.getByTestId('ff-status').filter({ hasText: 'Elias' }).waitFor();
 await shot(host, 'ff8-02-plateau');

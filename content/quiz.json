@@ -369,8 +369,8 @@
       "prompt": "Qui suis-je ?",
       "choices": [
         "L’Arc de triomphe",
-        "Notre-Dame",
-        "Le Sacré-Cœur",
+        "Le Louvre",
+        "Le Grand Palais",
         "La tour Eiffel"
       ],
       "correct": 3,
@@ -448,7 +448,7 @@
         "Le Louvre",
         "La tour Eiffel",
         "L’Arc de triomphe",
-        "Notre-Dame"
+        "Le Grand Palais"
       ],
       "correct": 1,
       "review": {
@@ -2252,10 +2252,10 @@
       "type": "mcq",
       "prompt": "Quel prophète a construit l’arche ?",
       "choices": [
-        "Nouh (Noé)",
-        "Ibrahim",
-        "Moussa",
-        "Younous"
+        "Nuh (AS)",
+        "Ibrahim (AS)",
+        "Musa (AS)",
+        "Yunus (AS)"
       ],
       "correct": 0,
       "review": {
@@ -2339,13 +2339,14 @@
       "category": "islam",
       "difficulty": "moyen",
       "type": "mcq",
-      "prompt": "Dans quelle grotte la révélation a-t-elle commencé ?",
+      "prompt": "Où la révélation a-t-elle commencé ?",
       "choices": [
-        "Thawr",
-        "Al-Kahf",
-        "Hira"
+        "La grotte de Thawr",
+        "La grotte de Hira",
+        "Le mont Arafat",
+        "La mosquée de Quba"
       ],
-      "correct": 2,
+      "correct": 1,
       "review": {
         "status": "proposed",
         "religious": true
@@ -2358,10 +2359,10 @@
       "type": "mcq",
       "prompt": "Qui fut le premier muezzin ?",
       "choices": [
-        "Abou Bakr",
-        "Ali",
-        "Zayd ibn Haritha",
-        "Bilal ibn Rabah"
+        "Abu Bakr (RA)",
+        "Ali (RA)",
+        "Zayd ibn Haritha (RA)",
+        "Bilal ibn Rabah (RA)"
       ],
       "correct": 3,
       "review": {
@@ -2376,10 +2377,10 @@
       "type": "mcq",
       "prompt": "Qui fut le premier calife ?",
       "choices": [
-        "Abou Bakr",
-        "Othman",
-        "Ali",
-        "Omar"
+        "Abu Bakr (RA)",
+        "Uthman (RA)",
+        "Ali (RA)",
+        "Umar (RA)"
       ],
       "correct": 0,
       "review": {
@@ -2394,10 +2395,10 @@
       "type": "mcq",
       "prompt": "Quel prophète a été avalé par un grand poisson ?",
       "choices": [
-        "Ayyoub",
-        "Younous (Jonas)",
-        "Yahya",
-        "Moussa"
+        "Ayyub (AS)",
+        "Yunus (AS)",
+        "Yahya (AS)",
+        "Musa (AS)"
       ],
       "correct": 1,
       "review": {
@@ -2555,15 +2556,15 @@
       "category": "islam",
       "difficulty": "difficile",
       "type": "mcq",
-      "prompt": "Quelle femme est nommée dans le Coran ?",
+      "prompt": "Quelle femme est citée par son nom dans le Coran ?",
       "choices": [
-        "Aïcha",
-        "Fatima",
-        "Khadija",
-        "Maryam"
+        "Aïcha (RA)",
+        "Fatima (RA)",
+        "Khadija (RA)",
+        "Maryam (AS)"
       ],
       "correct": 3,
-      "explanation": "Maryam est la seule femme citée par son nom ; une sourate porte son nom.",
+      "explanation": "Maryam (AS) est la seule femme citée par son nom ; une sourate porte son nom.",
       "review": {
         "status": "proposed",
         "religious": true
@@ -2633,15 +2634,15 @@
       "type": "mcq",
       "prompt": "Qui suis-je ?",
       "choices": [
-        "Moussa",
-        "Issa",
-        "Nouh",
-        "Ibrahim"
+        "Musa (AS)",
+        "Isa (AS)",
+        "Nuh (AS)",
+        "Ibrahim (AS)"
       ],
       "correct": 3,
       "clues": [
         "Je suis un prophète.",
-        "J’ai bâti la Kaaba avec mon fils Ismaïl.",
+        "J’ai bâti la Kaaba avec mon fils Ismaïl (AS).",
         "Allah m’a pris pour ami intime (Khalil)."
       ],
       "source": {
@@ -2659,10 +2660,10 @@
       "type": "mcq",
       "prompt": "Qui suis-je ?",
       "choices": [
-        "Ammar ibn Yasir",
-        "Salman al-Farisi",
-        "Bilal ibn Rabah",
-        "Zayd ibn Haritha"
+        "Ammar ibn Yasir (RA)",
+        "Salman al-Farisi (RA)",
+        "Bilal ibn Rabah (RA)",
+        "Zayd ibn Haritha (RA)"
       ],
       "correct": 2,
       "clues": [
@@ -2708,10 +2709,10 @@
       "type": "mcq",
       "prompt": "Qui suis-je ?",
       "choices": [
-        "Haroun",
-        "Ibrahim",
-        "Youssouf",
-        "Moussa"
+        "Harun (AS)",
+        "Ibrahim (AS)",
+        "Yusuf (AS)",
+        "Musa (AS)"
       ],
       "correct": 3,
       "clues": [
@@ -2745,7 +2746,7 @@
         "collection": "bukhari",
         "number": "1",
         "grade": "Sahih",
-        "textFr": "Rapporté par 'Umar ibn Al-Khattab : J'ai entendu le Messager d'Allah (ﷺ) dire : « La récompense des actions dépend des intentions, et chacun sera récompensé selon son intention. Donc, celui qui a émigré pour obtenir des biens matériels ou pour épouser une femme, son émigration sera pour ce pour quoi il a émigré. »",
+        "textFr": "Rapporté par 'Umar ibn al-Khattab (RA) : J'ai entendu le Messager d'Allah (ﷺ) dire : « La récompense des actions dépend des intentions, et chacun sera récompensé selon son intention. Donc, celui qui a émigré pour obtenir des biens matériels ou pour épouser une femme, son émigration sera pour ce pour quoi il a émigré. »",
         "textAr": "حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ ، قَالَ : حَدَّثَنَا سُفْيَانُ ، قَالَ : حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ الْأَنْصَارِيُّ ، قَالَ : أَخْبَرَنِي مُحَمَّدُ بْنُ إِبْرَاهِيمَ التَّيْمِيُّ ، أَنَّهُ سَمِعَ عَلْقَمَةَ بْنَ وَقَّاصٍ اللَّيْثِيَّ ، يَقُولُ : سَمِعْتُ عُمَرَ بْنَ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ عَلَى الْمِنْبَرِ، قَالَ : سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، يَقُولُ : \" إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ",
         "translation": "fawazahmed0/hadith-api (édition française)"
       },
@@ -2777,7 +2778,7 @@
         "collection": "bukhari",
         "number": "8",
         "grade": "Sahih",
-        "textFr": "Rapporté par Ibn 'Umar : Le Messager d'Allah (ﷺ) a dit : L'islam repose sur cinq principes : 1. Attester qu'il n'y a de dieu qu'Allah et que Muhammad est le Messager d'Allah (ﷺ). 2. Accomplir les prières obligatoires avec sérieux et régularité. 3. Donner la Zakat (l'aumône obligatoire). 4. Faire le Hajj (le pèlerinage à La Mecque). 5. Jeûner pendant le mois de Ramadan",
+        "textFr": "Rapporté par Ibn 'Umar (RA) : Le Messager d'Allah (ﷺ) a dit : L'islam repose sur cinq principes : 1. Attester qu'il n'y a de divinité digne d'adoration qu'Allah et que Muhammad est le Messager d'Allah (ﷺ). 2. Accomplir les prières obligatoires avec sérieux et régularité. 3. Donner la Zakat (l'aumône obligatoire). 4. Faire le Hajj (le pèlerinage à La Mecque). 5. Jeûner pendant le mois de Ramadan",
         "textAr": "حَدَّثَنَا عُبَيْدُ اللَّهِ بْنُ مُوسَى، قَالَ أَخْبَرَنَا حَنْظَلَةُ بْنُ أَبِي سُفْيَانَ، عَنْ عِكْرِمَةَ بْنِ خَالِدٍ، عَنِ ابْنِ عُمَرَ ـ رضى الله عنهما ـ قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ شَهَادَةِ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلاَةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ ‏\"‏‏.‏",
         "translation": "fawazahmed0/hadith-api (édition française)"
       },
@@ -2809,7 +2810,7 @@
         "collection": "bukhari",
         "number": "13",
         "grade": "Sahih",
-        "textFr": "Rapporté par Anas : Le Prophète (ﷺ) a dit : Aucun de vous n'aura vraiment la foi tant qu'il n'aimera pas pour son frère (musulman) ce qu'il aime pour lui-même",
+        "textFr": "Rapporté par Anas (RA) : Le Prophète (ﷺ) a dit : Aucun de vous n'aura vraiment la foi tant qu'il n'aimera pas pour son frère (musulman) ce qu'il aime pour lui-même",
         "textAr": "حَدَّثَنَا مُسَدَّدٌ، قَالَ حَدَّثَنَا يَحْيَى، عَنْ شُعْبَةَ، عَنْ قَتَادَةَ، عَنْ أَنَسٍ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم‏.‏ وَعَنْ حُسَيْنٍ الْمُعَلِّمِ، قَالَ حَدَّثَنَا قَتَادَةُ، عَنْ أَنَسٍ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ ‏\"‏‏.‏",
         "translation": "fawazahmed0/hadith-api (édition française)"
       },
@@ -2841,7 +2842,7 @@
         "collection": "bukhari",
         "number": "6018",
         "grade": "Sahih",
-        "textFr": "Rapporté par Abu Huraira : Le Messager d’Allah (ﷺ) a dit : « Celui qui croit en Allah et au Jour dernier ne doit pas nuire à son voisin ; celui qui croit en Allah et au Jour dernier doit être généreux envers son invité ; et celui qui croit en Allah et au Jour dernier doit dire du bien ou se taire. »",
+        "textFr": "Rapporté par Abu Hurayra (RA) : Le Messager d’Allah (ﷺ) a dit : « Celui qui croit en Allah et au Jour dernier ne doit pas nuire à son voisin ; celui qui croit en Allah et au Jour dernier doit être généreux envers son invité ; et celui qui croit en Allah et au Jour dernier doit dire du bien ou se taire. »",
         "textAr": "حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا أَبُو الأَحْوَصِ، عَنْ أَبِي حَصِينٍ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلاَ يُؤْذِ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيُكْرِمْ ضَيْفَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ ‏\"‏‏.‏",
         "translation": "fawazahmed0/hadith-api (édition française)"
       },
@@ -2873,7 +2874,7 @@
         "collection": "bukhari",
         "number": "6114",
         "grade": "Sahih",
-        "textFr": "Rapporté par Abu Huraira : Le Messager d'Allah (ﷺ) a dit : « Le fort n’est pas celui qui l’emporte sur les autres par sa force, mais celui qui sait se maîtriser lorsqu’il est en colère. »",
+        "textFr": "Rapporté par Abu Hurayra (RA) : Le Messager d'Allah (ﷺ) a dit : « Le fort n’est pas celui qui l’emporte sur les autres par sa force, mais celui qui sait se maîtriser lorsqu’il est en colère. »",
         "textAr": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ، أَخْبَرَنَا مَالِكٌ، عَنِ ابْنِ شِهَابٍ، عَنْ سَعِيدِ بْنِ الْمُسَيَّبِ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ ‏\"‏‏.‏",
         "translation": "fawazahmed0/hadith-api (édition française)"
       },
@@ -2905,7 +2906,7 @@
         "collection": "muslim",
         "number": "223",
         "grade": "Sahih",
-        "textFr": "Rapporté par Abu Malik al-Ash’ari رضي الله عنه : Le Messager d’Allah ﷺ a dit : « La propreté est la moitié de la foi. “Al-Hamdu Lillah” (la louange et la reconnaissance reviennent à Allah seul) remplit la balance, et “Subhan Allah” (Gloire à Allah) et “Al-Hamdu Lillah” remplissent ce qu’il y a entre les cieux et la terre. La prière est une lumière, l’aumône est une preuve (de la foi), la patience est une clarté, et le Coran est une preuve pour toi ou contre toi. Tous les hommes sortent le matin et se vendent eux-mêmes : certains se libèrent, d’autres se détruisent. »",
+        "textFr": "Rapporté par Abu Malik al-Ash’ari (RA) : Le Messager d’Allah (ﷺ) a dit : « La propreté est la moitié de la foi. “Al-Hamdu Lillah” (la louange et la reconnaissance reviennent à Allah seul) remplit la balance, et “Subhan Allah” (Gloire à Allah) et “Al-Hamdu Lillah” remplissent ce qu’il y a entre les cieux et la terre. La prière est une lumière, l’aumône est une preuve (de la foi), la patience est une clarté, et le Coran est une preuve pour toi ou contre toi. Tous les hommes sortent le matin et se vendent eux-mêmes : certains se libèrent, d’autres se détruisent. »",
         "textAr": "حَدَّثَنَا إِسْحَاقُ بْنُ مَنْصُورٍ، حَدَّثَنَا حَبَّانُ بْنُ هِلاَلٍ، حَدَّثَنَا أَبَانٌ، حَدَّثَنَا يَحْيَى، أَنَّ زَيْدًا، حَدَّثَهُ أَنَّ أَبَا سَلاَّمٍ حَدَّثَهُ عَنْ أَبِي مَالِكٍ الأَشْعَرِيِّ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ الطُّهُورُ شَطْرُ الإِيمَانِ وَالْحَمْدُ لِلَّهِ تَمْلأُ الْمِيزَانَ ‏.‏ وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ تَمْلآنِ - أَوْ تَمْلأُ - مَا بَيْنَ السَّمَوَاتِ وَالأَرْضِ وَالصَّلاَةُ نُورٌ وَالصَّدَقَةُ بُرْهَانٌ وَالصَّبْرُ ضِيَاءٌ وَالْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ كُلُّ النَّاسِ يَغْدُو فَبَائِعٌ نَفْسَهُ فَمُعْتِقُهَا أَوْ مُوبِقُهَا ‏\"‏ ‏.‏",
         "translation": "fawazahmed0/hadith-api (édition française)"
       },
@@ -2937,7 +2938,7 @@
         "collection": "bukhari",
         "number": "10",
         "grade": "Sahih",
-        "textFr": "Rapporté par 'Abdullah bin 'Amr : Le Prophète (ﷺ) a dit : Un musulman est celui qui ne fait de mal à aucun autre musulman, ni par ses paroles ni par ses actes. Et un Muhajir (émigrant) est celui qui abandonne tout ce qu'Allah a interdit",
+        "textFr": "Rapporté par 'Abdullah ibn 'Amr (RA) : Le Prophète (ﷺ) a dit : Un musulman est celui qui ne fait de mal à aucun autre musulman, ni par ses paroles ni par ses actes. Et un Muhajir (émigrant) est celui qui abandonne tout ce qu'Allah a interdit",
         "textAr": "حَدَّثَنَا آدَمُ بْنُ أَبِي إِيَاسٍ، قَالَ حَدَّثَنَا شُعْبَةُ، عَنْ عَبْدِ اللَّهِ بْنِ أَبِي السَّفَرِ، وَإِسْمَاعِيلَ، عَنِ الشَّعْبِيِّ، عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو ـ رضى الله عنهما ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ، وَالْمُهَاجِرُ مَنْ هَجَرَ مَا نَهَى اللَّهُ عَنْهُ ‏\"‏‏.‏ قَالَ أَبُو عَبْدِ اللَّهِ وَقَالَ أَبُو مُعَاوِيَةَ حَدَّثَنَا دَاوُدُ عَنْ عَامِرٍ قَالَ سَمِعْتُ عَبْدَ اللَّهِ عَنِ النَّبِيِّ صلى الله عليه وسلم‏.‏ وَقَالَ عَبْدُ الأَعْلَى عَنْ دَاوُدَ عَنْ عَامِرٍ عَنْ عَبْدِ اللَّهِ عَنِ النَّبِيِّ صلى الله عليه وسلم‏.‏",
         "translation": "fawazahmed0/hadith-api (édition française)"
       },
@@ -2969,7 +2970,7 @@
         "collection": "bukhari",
         "number": "3197",
         "grade": "Sahih",
-        "textFr": "Rapporté par Abu Bakra : Le Prophète (ﷺ) a dit : « Le temps est revenu à sa forme d’origine telle qu’elle était quand Allah a créé les cieux et la terre. L’année compte douze mois, dont quatre sont sacrés : trois se suivent, Dhul-Qa’da, Dhul-Hijja et Muharram, et (le quatrième est) Rajab de (la tribu de) Mudar, qui se trouve entre Jumada ath-Thaniyah et Sha’ban. »",
+        "textFr": "Rapporté par Abu Bakra (RA) : Le Prophète (ﷺ) a dit : « Le temps est revenu à sa forme d’origine telle qu’elle était quand Allah a créé les cieux et la terre. L’année compte douze mois, dont quatre sont sacrés : trois se suivent, Dhul-Qa’da, Dhul-Hijja et Muharram, et (le quatrième est) Rajab de (la tribu de) Mudar, qui se trouve entre Jumada ath-Thaniyah et Sha’ban. »",
         "textAr": "حَدَّثَنَا مُحَمَّدُ بْنُ الْمُثَنَّى، حَدَّثَنَا عَبْدُ الْوَهَّابِ، حَدَّثَنَا أَيُّوبُ، عَنْ مُحَمَّدِ بْنِ سِيرِينَ، عَنِ ابْنِ أَبِي بَكْرَةَ، عَنْ أَبِي بَكْرَةَ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ الزَّمَانُ قَدِ اسْتَدَارَ كَهَيْئَتِهِ يَوْمَ خَلَقَ السَّمَوَاتِ وَالأَرْضَ، السَّنَةُ اثْنَا عَشَرَ شَهْرًا، مِنْهَا أَرْبَعَةٌ حُرُمٌ، ثَلاَثَةٌ مُتَوَالِيَاتٌ ذُو الْقَعْدَةِ وَذُو الْحِجَّةِ وَالْمُحَرَّمُ، وَرَجَبُ مُضَرَ الَّذِي بَيْنَ جُمَادَى وَشَعْبَانَ ‏\"‏‏.‏",
         "translation": "fawazahmed0/hadith-api (édition française)"
       },

@@ -312,11 +312,11 @@
           "points": 20
         },
         {
-          "text": "Cinéma",
+          "text": "Boulangerie",
           "points": 12,
           "variants": [
-            "Cinema",
-            "Film"
+            "Boulanger",
+            "Pain"
           ]
         },
         {
@@ -617,11 +617,11 @@
           ]
         },
         {
-          "text": "Chanter",
+          "text": "Se brosser les dents",
           "points": 25,
           "variants": [
-            "Chanson",
-            "Musique"
+            "Dents",
+            "Brosse à dents"
           ]
         },
         {
@@ -636,8 +636,7 @@
           "points": 10,
           "variants": [
             "Penser",
-            "Méditer",
-            "Pleurer"
+            "Méditer"
           ]
         },
         {
@@ -832,9 +831,7 @@
           "text": "Voisins",
           "points": 35,
           "variants": [
-            "Fête",
-            "Gens",
-            "Musique voisins"
+            "Gens"
           ]
         },
         {
@@ -1068,44 +1065,41 @@
       "id": "ff-alimentation-05",
       "category": "alimentation",
       "difficulty": "difficile",
-      "prompt": "Citez un fromage français",
+      "prompt": "Citez un produit laitier",
       "answers": [
         {
-          "text": "Camembert",
-          "points": 35,
-          "variants": [
-            "Caldos"
-          ]
+          "text": "Lait",
+          "points": 30
         },
         {
-          "text": "Roquefort",
+          "text": "Yaourt",
           "points": 25,
           "variants": [
-            "Bleu",
-            "Fromage bleu"
+            "Yaourts",
+            "Yogourt"
           ]
         },
         {
-          "text": "Brie",
+          "text": "Fromage",
           "points": 20
         },
         {
-          "text": "Comté",
+          "text": "Beurre",
           "points": 15
         },
         {
-          "text": "Chèvre",
-          "points": 5,
+          "text": "Crème",
+          "points": 10,
           "variants": [
-            "Bûche de chèvre",
-            "Crottin",
-            "Sainte-Maure"
+            "Crème fraîche",
+            "Creme"
           ]
         }
       ],
       "review": {
         "status": "approved",
-        "religious": false
+        "religious": false,
+        "changes": "Remplace « fromage français » (présure animale)."
       }
     },
     {
@@ -2900,9 +2894,7 @@
         {
           "text": "Hamster",
           "points": 8,
-          "variants": [
-            "Cochon d inde"
-          ]
+          "variants": []
         }
       ],
       "review": {
@@ -2944,12 +2936,12 @@
           ]
         },
         {
-          "text": "Ftour du Ramadan",
+          "text": "Iftar du Ramadan",
           "points": 12,
           "variants": [
             "Iftar",
             "Ftour",
-            "Rupture du jeune",
+            "Rupture du jeûne",
             "Ramadan"
           ]
         },
@@ -3125,8 +3117,7 @@
           "text": "Vinaigre blanc",
           "points": 5,
           "variants": [
-            "Vinaigre",
-            "Alcool ménager"
+            "Vinaigre"
           ]
         }
       ],
@@ -3428,12 +3419,10 @@
           ]
         },
         {
-          "text": "Maillot de bain",
+          "text": "Lunettes de soleil",
           "points": 25,
           "variants": [
-            "Maillot",
-            "Bikini",
-            "Short de bain"
+            "Lunettes"
           ]
         },
         {
@@ -4181,9 +4170,7 @@
         {
           "text": "Coccinelle",
           "points": 5,
-          "variants": [
-            "Bête à bon dieu"
-          ]
+          "variants": []
         }
       ],
       "review": {
@@ -4368,10 +4355,10 @@
           ]
         },
         {
-          "text": "Sanglier",
+          "text": "Hérisson",
           "points": 28,
           "variants": [
-            "Cochon sauvage"
+            "Herisson"
           ]
         },
         {
@@ -4474,22 +4461,22 @@
           ]
         },
         {
-          "text": "Issa (AS)",
+          "text": "Isa (AS)",
           "points": 25,
           "variants": [
-            "Jesus",
+            "Issa",
             "Jésus",
-            "Isa",
+            "Jesus",
             "Issa aleyhi salam"
           ]
         },
         {
-          "text": "Moussa (AS)",
+          "text": "Musa (AS)",
           "points": 20,
           "variants": [
-            "Moise",
+            "Moussa",
             "Moïse",
-            "Musa",
+            "Moise",
             "Moussa aleyhi salam"
           ]
         },
@@ -4503,12 +4490,12 @@
           ]
         },
         {
-          "text": "Nouh (AS)",
+          "text": "Nuh (AS)",
           "points": 8,
           "variants": [
-            "Noe",
+            "Nouh",
             "Noé",
-            "Nuh",
+            "Noe",
             "Nouh aleyhi salam"
           ]
         }
@@ -4582,25 +4569,27 @@
       "prompt": "Citez un ange",
       "answers": [
         {
-          "text": "Jibril",
+          "text": "Jibril (AS)",
           "points": 40,
           "variants": [
-            "Gabriel",
+            "Jibril",
             "Djibril",
-            "Jibreel"
+            "Jibreel",
+            "Gabriel"
           ]
         },
         {
-          "text": "Mikaël",
+          "text": "Mikail (AS)",
           "points": 25,
           "variants": [
+            "Mikail",
             "Mikael",
-            "Michael",
-            "Mikail"
+            "Mikaël",
+            "Michael"
           ]
         },
         {
-          "text": "L’ange de la mort",
+          "text": "L’ange de la mort (AS)",
           "points": 20,
           "variants": [
             "Malak al-Mawt",
@@ -4611,18 +4600,20 @@
           ]
         },
         {
-          "text": "Israfil",
+          "text": "Israfil (AS)",
           "points": 10,
           "variants": [
+            "Israfil",
             "Israfel",
             "Ange de la trompette"
           ]
         },
         {
-          "text": "Malik",
+          "text": "Malik (AS)",
           "points": 5,
           "variants": [
-            "Gardien enfer"
+            "Malik",
+            "Gardien de l’Enfer"
           ]
         }
       ],
@@ -4828,25 +4819,26 @@
           ]
         },
         {
-          "text": "Torah",
+          "text": "Tawrat",
           "points": 22,
           "variants": [
-            "Tawrat"
+            "Torah",
+            "Thora"
           ]
         },
         {
-          "text": "Évangile",
+          "text": "Injil",
           "points": 20,
           "variants": [
-            "Evangile",
-            "Injil"
+            "Évangile",
+            "Evangile"
           ]
         },
         {
-          "text": "Psaumes",
+          "text": "Zabur",
           "points": 8,
           "variants": [
-            "Zabur",
+            "Psaumes",
             "Zabour",
             "Psaume"
           ]
@@ -4932,40 +4924,45 @@
       "prompt": "Citez un compagnon du Prophète ﷺ",
       "answers": [
         {
-          "text": "Abu Bakr",
+          "text": "Abu Bakr (RA)",
           "points": 30,
           "variants": [
-            "Abou bakr",
+            "Abou Bakr",
+            "Abu Bakr",
             "Premier calife"
           ]
         },
         {
-          "text": "Omar",
+          "text": "Umar (RA)",
           "points": 25,
           "variants": [
+            "Omar",
             "Umar",
             "Omar ibn al-Khattab"
           ]
         },
         {
-          "text": "Ali",
+          "text": "Ali (RA)",
           "points": 22,
           "variants": [
+            "Ali",
             "Ali ibn Abi Talib"
           ]
         },
         {
-          "text": "Othman",
+          "text": "Uthman (RA)",
           "points": 15,
           "variants": [
+            "Othman",
             "Uthman",
             "Osman"
           ]
         },
         {
-          "text": "Bilal",
+          "text": "Bilal (RA)",
           "points": 8,
           "variants": [
+            "Bilal",
             "Bilal ibn Rabah",
             "Muezzin"
           ]
@@ -5318,7 +5315,7 @@
       "id": "ff-ramadan-02",
       "category": "ramadan",
       "difficulty": "moyen",
-      "prompt": "Citez un plat du ftour",
+      "prompt": "Citez un plat de l’iftar",
       "answers": [
         {
           "text": "Chorba",
@@ -5463,7 +5460,7 @@
           "points": 15,
           "variants": [
             "Inviter",
-            "Offrir le ftour",
+            "Offrir l’iftar",
             "Iftar"
           ]
         },
@@ -5497,20 +5494,20 @@
           ]
         },
         {
-          "text": "Ftour",
+          "text": "Iftar",
           "points": 18,
           "variants": [
-            "Iftar",
+            "Ftour",
             "Rupture du jeûne"
           ]
         },
         {
-          "text": "Shour",
+          "text": "Sahur",
           "points": 15,
           "variants": [
             "Suhur",
+            "Shour",
             "Sahour",
-            "Sahur",
             "Sahoor"
           ]
         },
@@ -6250,31 +6247,40 @@
       "prompt": "Citez un membre de la famille du Prophète ﷺ",
       "answers": [
         {
-          "text": "Khadija",
-          "points": 25
-        },
-        {
-          "text": "Fatima",
+          "text": "Khadija (RA)",
           "points": 25,
           "variants": [
+            "Khadija"
+          ]
+        },
+        {
+          "text": "Fatima (RA)",
+          "points": 25,
+          "variants": [
+            "Fatima",
             "Fatima az-Zahra"
           ]
         },
         {
-          "text": "Ali",
-          "points": 20
+          "text": "Ali (RA)",
+          "points": 20,
+          "variants": [
+            "Ali"
+          ]
         },
         {
-          "text": "Hassan",
+          "text": "Hassan (RA)",
           "points": 15,
           "variants": [
+            "Hassan",
             "Al-Hassan"
           ]
         },
         {
-          "text": "Hussein",
+          "text": "Hussein (RA)",
           "points": 15,
           "variants": [
+            "Hussein",
             "Al-Hussein",
             "Houssein"
           ]

@@ -41,7 +41,7 @@ describe('quiz classique : niveaux et points', () => {
     expect(pub.players.find(p => p.id === 'a')?.score).toBe(0);
   });
 
-  it('points selon la rapidité, révélation quand tout le monde a répondu, bonus de série', () => {
+  it('points selon la rapidité, révélation quand tout le monde a répondu, sans bonus caché', () => {
     let s = open(classic());
     s = run(s, [
       [{ type: 'answer', playerId: 'a', choice: 1, at: OPEN }, OPEN],
@@ -52,7 +52,8 @@ describe('quiz classique : niveaux et points', () => {
     s = run(s, [[{ type: 'next' }, OPEN + 11_000], [{ type: 'next' }, OPEN + 12_000], [{ type: 'tick' }, OPEN + 12_000 + INTRO_MS]]);
     const o2 = OPEN + 12_000 + INTRO_MS;
     s = run(s, [[{ type: 'answer', playerId: 'a', choice: 0, at: o2 + 10_000 }, o2 + 10_000], [{ type: 'tick' }, o2 + 20_000]]);
-    expect(s.players.a.score).toBe(1000 + computePoints(10_000, 20_000) + 100);
+    expect(s.players.a.score).toBe(1000 + computePoints(10_000, 20_000));
+    expect(computePoints(10_000, 20_000)).toBe(750);
   });
 
   it('fige le minuteur pendant la pause', () => {
@@ -139,14 +140,16 @@ describe('variantes de manches', () => {
 });
 
 describe('équipes au quiz classique', () => {
-  it('répartit les joueurs et additionne les scores par équipe', () => {
-    let s = open(classic(undefined, { teamCount: 2 }));
-    expect([s.players.a.team, s.players.b.team]).toEqual([0, 1]);
+  it('répartit les joueurs ; le score d’équipe est la moyenne de ses joueurs', () => {
+    let s = run(createClassicState({ roomId: 'r', pin: '123456', title: 'Test', questions: [mcq('q1')], settings: { teamCount: 2 }, now: T0 }), [join('a', 'Amina'), join('b', 'Bilal'), join('c', 'Chaima'), [{ type: 'start' }, T0]]);
+    s = open(s);
     s = run(s, [
       [{ type: 'answer', playerId: 'a', choice: 1, at: OPEN }, OPEN],
-      [{ type: 'answer', playerId: 'b', choice: 0, at: OPEN }, OPEN],
+      [{ type: 'answer', playerId: 'c', choice: 0, at: OPEN }, OPEN],
+      [{ type: 'answer', playerId: 'b', choice: 1, at: OPEN }, OPEN],
     ]);
-    expect(toPublic(s).teams.map(t => t.score)).toEqual([1000, 0]);
+    expect([s.players.a.team, s.players.b.team, s.players.c.team]).toEqual([0, 1, 0]);
+    expect(toPublic(s).teams.map(t => t.score)).toEqual([500, 1000]);
   });
 });
 
@@ -156,7 +159,16 @@ describe('Famille en or', () => {
     run(createFamilyState({ roomId: 'r', pin: '654321', title: 'Test', questions: qs, now: T0, settings: { teamCount, maxStrikes: 3, finalDouble: false, ...settings } }), [
       ...players.map((n, i) => join(String.fromCharCode(97 + i), n)),
       [{ type: 'start' }, T0],
+      [{ type: 'ff-open-buzzers' }, T0],
     ]);
+
+  it('les buzzers ne répondent qu’une fois ouverts par l’animateur', () => {
+    let s = run(createFamilyState({ roomId: 'r', pin: '654321', title: 'Test', questions: qs, now: T0, settings: { teamCount: 2 } }), [join('a', 'Amina'), join('b', 'Bilal'), [{ type: 'start' }, T0]]);
+    s = reduce(s, { type: 'buzz', playerId: 'a' }, T0 + 1);
+    expect(s.buzzWinner).toBeNull();
+    s = run(s, [[{ type: 'ff-open-buzzers' }, T0 + 2], [{ type: 'buzz', playerId: 'b' }, T0 + 3], [{ type: 'buzz', playerId: 'a' }, T0 + 4]]);
+    expect([s.buzzWinner, s.buzzOpen]).toEqual(['b', false]);
+  });
 
   it('répartit les joueurs sur 8 équipes au maximum', () => {
     const names = ['Amina', 'Bilal', 'Chaima', 'Dounia', 'Elias', 'Farah', 'Ghali', 'Hiba', 'Ilyes', 'Jade'];
@@ -169,7 +181,7 @@ describe('Famille en or', () => {
 
   it('face-à-face à deux : bonne réponse = la main ; erreur = la main à l’autre équipe', () => {
     let s = run(ff(), [[{ type: 'buzz', playerId: 'b' }, T0 + 1], [{ type: 'guess', playerId: 'b', text: 'cerises' }, T0 + 2]]);
-    expect([s.phase, s.control, s.players.b.score]).toEqual(['ff-play', 1, 30]);
+    expect([s.phase, s.control, s.players.b.score, toPublic(s).family?.pot]).toEqual(['ff-play', 1, 0, 30]);
     s = run(ff(), [[{ type: 'buzz', playerId: 'a' }, T0 + 1], [{ type: 'guess', playerId: 'a', text: 'banane' }, T0 + 2]]);
     expect([s.control, s.strikes]).toEqual([1, 0]);
   });
@@ -177,7 +189,7 @@ describe('Famille en or', () => {
   it('face-à-face à quatre équipes : après une erreur, les autres équipes peuvent buzzer', () => {
     let s = ff(4, {}, ['Amina', 'Bilal', 'Chaima', 'Dounia']);
     s = run(s, [[{ type: 'buzz', playerId: 'a' }, T0 + 1], [{ type: 'guess', playerId: 'a', text: 'banane' }, T0 + 2]]);
-    expect([s.phase, s.faceoffTried, s.buzzWinner]).toEqual(['ff-faceoff', [0], null]);
+    expect([s.phase, s.faceoffTried, s.buzzWinner, s.buzzOpen]).toEqual(['ff-faceoff', [0], null, true]);
     expect(reduce(s, { type: 'buzz', playerId: 'a' }, T0 + 3).buzzWinner).toBeNull(); // déjà tenté
     s = run(s, [[{ type: 'buzz', playerId: 'c' }, T0 + 4], [{ type: 'guess', playerId: 'c', text: 'fraise' }, T0 + 5]]);
     expect([s.phase, s.control]).toEqual(['ff-play', 2]);
@@ -207,19 +219,22 @@ describe('Famille en or', () => {
     expect([s.roundWinner, s.teamScores]).toEqual([0, [50, 0]]);
   });
 
-  it('niveau difficile et finale doublée multiplient les points de la manche', () => {
+  it('le niveau fixe le nombre d’erreurs ; seule la dernière manche peut compter double', () => {
+    const fresh = (difficulty: 'facile' | 'moyen' | 'difficile') => createFamilyState({ roomId: 'r', pin: '1', title: 'T', questions: qs, now: T0, settings: { teamCount: 2, difficulty } }).settings.maxStrikes;
+    expect([fresh('facile'), fresh('moyen'), fresh('difficile')]).toEqual([4, 3, 2]);
     let s = ff(2, { difficulty: 'difficile', finalDouble: true });
-    expect(s.settings.maxStrikes).toBe(3); // fixé explicitement par le test
     s = run(s, [[{ type: 'buzz', playerId: 'a' }, T0 + 1], [{ type: 'ff-reveal', index: 0 }, T0 + 2], [{ type: 'ff-reveal', index: 1 }, T0 + 3], [{ type: 'ff-reveal', index: 2 }, T0 + 4]]);
-    expect(s.teamScores).toEqual([200, 0]); // 100 × 2 (difficile)
-    s = run(s, [[{ type: 'next' }, T0 + 5], [{ type: 'ff-give-control', team: 1 }, T0 + 6], [{ type: 'ff-reveal', index: 0 }, T0 + 7], [{ type: 'ff-reveal', index: 1 }, T0 + 8]]);
-    expect(toPublic(s).family?.multiplier).toBe(4);
-    expect(s.teamScores).toEqual([200, 400]); // 100 × 2 × 2 (finale)
+    expect(s.teamScores).toEqual([100, 0]); // somme des réponses trouvées
+    s = run(s, [[{ type: 'next' }, T0 + 5], [{ type: 'ff-give-control', team: 1 }, T0 + 6], [{ type: 'ff-reveal', index: 0 }, T0 + 7]]);
+    expect(toPublic(s).family?.multiplier).toBe(2);
+    expect(toPublic(s).family?.pot).toBe(120); // 60 × 2 en finale
+    s = reduce(s, { type: 'ff-reveal', index: 1 }, T0 + 8);
+    expect(s.teamScores).toEqual([100, 200]); // 100 × 2
   });
 
   it('l’animateur valide à l’oral et donne des erreurs', () => {
     let s = run(ff(), [[{ type: 'buzz', playerId: 'b' }, T0 + 1], [{ type: 'ff-reveal', index: 0 }, T0 + 2], [{ type: 'ff-strike' }, T0 + 3]]);
-    expect([s.control, s.strikes, s.players.b.score]).toEqual([1, 1, 50]);
+    expect([s.control, s.strikes]).toEqual([1, 1]);
     s = run(s, [[{ type: 'ff-reveal', index: 1 }, T0 + 4], [{ type: 'ff-reveal', index: 2 }, T0 + 5]]);
     expect(s.phase).toBe('ff-round-end');
   });
