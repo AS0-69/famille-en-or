@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nuit: #0e1638;
+  --color-nuit-2: #0b1230;
+  --color-plateau: #17265a;
+  --color-plateau-2: #1f326e;
+  --color-plateau-3: #2a3f84;
+  --color-lanterne: #f5b83d;
+  --color-lanterne-2: #ffd27a;
+  --color-vert: #03a77f;
+  --color-vert-2: #2fd3a6;
+  --color-ivoire: #fff6e3;
+  --color-corail: #ff6b57;
+  --color-encre: #0b1230;
+
+  /* Réponses : couleur + forme */
+  --color-rep-0: #12b886;
+  --color-rep-1: #f5b83d;
+  --color-rep-2: #3d8bfd;
+  --color-rep-3: #ff6b57;
+
+  /* Équipes (8) : texte foncé sur chacune, contraste AA */
+  --color-eq-0: #12b886;
+  --color-eq-1: #f5b83d;
+  --color-eq-2: #3d8bfd;
+  --color-eq-3: #ff6b57;
+  --color-eq-4: #a78bfa;
+  --color-eq-5: #2ec4d6;
+  --color-eq-6: #f06fae;
+  --color-eq-7: #9bd94a;
+
+  --font-display: "Bricolage Grotesque Variable", "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
+
+  --animate-pop: pop 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.35) both;
+  --animate-rise: rise 0.45s ease-out both;
+  --animate-flip: flip 0.55s cubic-bezier(0.3, 0.8, 0.3, 1.1) both;
+  --animate-shake: shake 0.45s ease-in-out both;
+  --animate-glow: glow 1.6s ease-in-out infinite;
+
+  @keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes rise {
+    from { transform: translateY(14px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes flip {
+    from { transform: rotateX(-95deg); opacity: 0.3; }
+    to { transform: rotateX(0); opacity: 1; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px); }
+    40%, 80% { transform: translateX(10px); }
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-lanterne) 55%, transparent); }
+    50% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--color-lanterne) 0%, transparent); }
+  }
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Fond : nuit profonde et deux halos de projecteurs. Aucun motif. */
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ivoire);
+  background:
+    radial-gradient(60rem 40rem at 12% -12%, color-mix(in srgb, var(--color-lanterne) 22%, transparent), transparent 62%),
+    radial-gradient(52rem 36rem at 92% -6%, color-mix(in srgb, var(--color-vert) 20%, transparent), transparent 60%),
+    radial-gradient(80rem 50rem at 50% 120%, #10335a, transparent 70%),
+    linear-gradient(180deg, var(--color-nuit) 0%, var(--color-nuit-2) 70%);
+  background-attachment: fixed;
+  background-color: var(--color-nuit-2);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-stretch: 90%;
+  letter-spacing: -0.01em;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+/* Pièce de jeu en relief : s'enfonce quand on appuie. */
+.piece {
+  box-shadow: 0 6px 0 0 var(--edge, rgb(0 0 0 / 0.4)), 0 14px 24px -10px rgb(0 0 0 / 0.6);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+.piece:not(:disabled):active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 0 var(--edge, rgb(0 0 0 / 0.4)), 0 6px 12px -8px rgb(0 0 0 / 0.6);
+}
+
+/* Plaque de plateau : surface légèrement bombée. */
+.plaque {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-plateau-2) 92%, white) 0%, var(--color-plateau) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 18px 40px -22px rgb(0 0 0 / 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

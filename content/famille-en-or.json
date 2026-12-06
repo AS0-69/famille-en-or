@@ -1,0 +1,6399 @@
+{
+  "$schema": "./schema/famille-en-or.schema.json",
+  "version": 2,
+  "description": "Questions « Une famille en or ». Points = part estimée des réponses d’un sondage ; `difficulty` sert au choix du niveau.",
+  "categories": [
+    {
+      "id": "general",
+      "name": "Culture générale",
+      "emoji": "🎯",
+      "religious": false
+    },
+    {
+      "id": "alimentation",
+      "name": "Alimentation",
+      "emoji": "🍽️",
+      "religious": false
+    },
+    {
+      "id": "travail",
+      "name": "Travail & Métiers",
+      "emoji": "💼",
+      "religious": false
+    },
+    {
+      "id": "loisirs",
+      "name": "Loisirs & Sports",
+      "emoji": "⚽",
+      "religious": false
+    },
+    {
+      "id": "famille",
+      "name": "Famille & Maison",
+      "emoji": "🏡",
+      "religious": false
+    },
+    {
+      "id": "voyages",
+      "name": "Voyages & Pays",
+      "emoji": "✈️",
+      "religious": false
+    },
+    {
+      "id": "technologie",
+      "name": "Technologie",
+      "emoji": "💻",
+      "religious": false
+    },
+    {
+      "id": "animaux",
+      "name": "Animaux & Nature",
+      "emoji": "🐪",
+      "religious": false
+    },
+    {
+      "id": "religion",
+      "name": "Religion (Islam)",
+      "emoji": "🕌",
+      "religious": true
+    },
+    {
+      "id": "ramadan",
+      "name": "Ramadan & Aïd",
+      "emoji": "🌙",
+      "religious": false
+    },
+    {
+      "id": "ecole",
+      "name": "École",
+      "emoji": "🎒",
+      "religious": false
+    }
+  ],
+  "questions": [
+    {
+      "id": "ff-general-01",
+      "category": "general",
+      "difficulty": "moyen",
+      "prompt": "Citez un métier dangereux",
+      "answers": [
+        {
+          "text": "Pompier",
+          "points": 38,
+          "variants": [
+            "Sapeur pompier",
+            "Sapeur"
+          ]
+        },
+        {
+          "text": "Policier",
+          "points": 27,
+          "variants": [
+            "Police",
+            "Gendarme",
+            "Flic",
+            "Agent de police"
+          ]
+        },
+        {
+          "text": "Militaire",
+          "points": 18,
+          "variants": [
+            "Soldat",
+            "Armée"
+          ]
+        },
+        {
+          "text": "Cascadeur",
+          "points": 10,
+          "variants": [
+            "Stuntman"
+          ]
+        },
+        {
+          "text": "Mineur",
+          "points": 7,
+          "variants": [
+            "Ouvrier minier"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-02",
+      "category": "general",
+      "difficulty": "facile",
+      "prompt": "Citez quelque chose qu'on trouve à la plage",
+      "answers": [
+        {
+          "text": "Sable",
+          "points": 42
+        },
+        {
+          "text": "Eau",
+          "points": 28,
+          "variants": [
+            "Mer",
+            "Océan"
+          ]
+        },
+        {
+          "text": "Parasol",
+          "points": 15,
+          "variants": [
+            "Ombrelle"
+          ]
+        },
+        {
+          "text": "Serviette",
+          "points": 10,
+          "variants": [
+            "Drap de bain"
+          ]
+        },
+        {
+          "text": "Crème solaire",
+          "points": 5,
+          "variants": [
+            "Creme",
+            "Protection solaire",
+            "Ecran solaire"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-03",
+      "category": "general",
+      "difficulty": "moyen",
+      "prompt": "Citez une raison d'être en retard",
+      "answers": [
+        {
+          "text": "Embouteillage",
+          "points": 45,
+          "variants": [
+            "Bouchon",
+            "Traffic",
+            "Circulation"
+          ]
+        },
+        {
+          "text": "Réveil cassé",
+          "points": 23,
+          "variants": [
+            "Reveil",
+            "Pas entendu réveil",
+            "Dormi"
+          ]
+        },
+        {
+          "text": "Transport en retard",
+          "points": 17,
+          "variants": [
+            "Bus en retard",
+            "Train en retard",
+            "Metro en retard",
+            "Retard bus",
+            "Retard train"
+          ]
+        },
+        {
+          "text": "Oublié l'heure",
+          "points": 10,
+          "variants": [
+            "Perte notion temps",
+            "Pas vu l'heure"
+          ]
+        },
+        {
+          "text": "Maladie",
+          "points": 5,
+          "variants": [
+            "Malade",
+            "Souffrant"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-04",
+      "category": "general",
+      "difficulty": "moyen",
+      "prompt": "Citez quelque chose qu'on perd souvent",
+      "answers": [
+        {
+          "text": "Clés",
+          "points": 40,
+          "variants": [
+            "Clef",
+            "Clefs",
+            "Cle"
+          ]
+        },
+        {
+          "text": "Téléphone",
+          "points": 28,
+          "variants": [
+            "Telephone",
+            "Tel",
+            "Portable",
+            "Mobile",
+            "Smartphone",
+            "Iphone",
+            "Samsung"
+          ]
+        },
+        {
+          "text": "Lunettes",
+          "points": 15,
+          "variants": [
+            "Lunette"
+          ]
+        },
+        {
+          "text": "Portefeuille",
+          "points": 12,
+          "variants": [
+            "Porte feuille",
+            "Porte monnaie"
+          ]
+        },
+        {
+          "text": "Chaussettes",
+          "points": 5,
+          "variants": [
+            "Chaussette"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-05",
+      "category": "general",
+      "difficulty": "difficile",
+      "prompt": "Citez un endroit où il y a toujours la queue",
+      "answers": [
+        {
+          "text": "Supermarché",
+          "points": 35,
+          "variants": [
+            "Supermarche",
+            "Magasin",
+            "Courses",
+            "Centre commercial"
+          ]
+        },
+        {
+          "text": "Poste",
+          "points": 25,
+          "variants": [
+            "Bureau de poste",
+            "La poste"
+          ]
+        },
+        {
+          "text": "Banque",
+          "points": 20
+        },
+        {
+          "text": "Cinéma",
+          "points": 12,
+          "variants": [
+            "Cinema",
+            "Film"
+          ]
+        },
+        {
+          "text": "Aéroport",
+          "points": 8,
+          "variants": [
+            "Aeroport"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-06",
+      "category": "general",
+      "difficulty": "facile",
+      "prompt": "Citez quelque chose qu'on fait le matin",
+      "answers": [
+        {
+          "text": "Se laver",
+          "points": 38,
+          "variants": [
+            "Se doucher",
+            "Douche",
+            "Toilette"
+          ]
+        },
+        {
+          "text": "Prendre le petit-déjeuner",
+          "points": 30,
+          "variants": [
+            "Petit dejeuner",
+            "Dejeuner",
+            "Manger",
+            "Breakfast"
+          ]
+        },
+        {
+          "text": "S'habiller",
+          "points": 18,
+          "variants": [
+            "Se vetir",
+            "Mettre des vetements"
+          ]
+        },
+        {
+          "text": "Se brosser les dents",
+          "points": 10,
+          "variants": [
+            "Brosser dents",
+            "Dents",
+            "Se laver les dents"
+          ]
+        },
+        {
+          "text": "Faire son lit",
+          "points": 4,
+          "variants": [
+            "Lit"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-07",
+      "category": "general",
+      "difficulty": "moyen",
+      "prompt": "Citez un objet dans un sac à main",
+      "answers": [
+        {
+          "text": "Portefeuille",
+          "points": 35,
+          "variants": [
+            "Porte feuille",
+            "Porte monnaie"
+          ]
+        },
+        {
+          "text": "Téléphone",
+          "points": 30,
+          "variants": [
+            "Telephone",
+            "Tel",
+            "Portable",
+            "Mobile",
+            "Smartphone"
+          ]
+        },
+        {
+          "text": "Clés",
+          "points": 20,
+          "variants": [
+            "Clef",
+            "Clefs",
+            "Cle"
+          ]
+        },
+        {
+          "text": "Rouge à lèvres",
+          "points": 10,
+          "variants": [
+            "Rouge levres",
+            "Rossetti",
+            "Lipstick",
+            "Maquillage"
+          ]
+        },
+        {
+          "text": "Mouchoirs",
+          "points": 5,
+          "variants": [
+            "Mouchoir",
+            "Kleenex"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-08",
+      "category": "general",
+      "difficulty": "moyen",
+      "prompt": "Citez une excuse pour ne pas aller travailler",
+      "answers": [
+        {
+          "text": "Maladie",
+          "points": 50,
+          "variants": [
+            "Malade",
+            "Grippe",
+            "Fievre",
+            "Souffrant"
+          ]
+        },
+        {
+          "text": "Problème de voiture",
+          "points": 20,
+          "variants": [
+            "Panne",
+            "Voiture en panne",
+            "Accident voiture"
+          ]
+        },
+        {
+          "text": "Problème familial",
+          "points": 15,
+          "variants": [
+            "Famille",
+            "Urgence familiale",
+            "Deces"
+          ]
+        },
+        {
+          "text": "Météo",
+          "points": 10,
+          "variants": [
+            "Meteo",
+            "Neige",
+            "Tempête",
+            "Intemperies"
+          ]
+        },
+        {
+          "text": "Coupure d'électricité",
+          "points": 5,
+          "variants": [
+            "Electricite",
+            "Panne electrique",
+            "Plus d'electricite"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-09",
+      "category": "general",
+      "difficulty": "facile",
+      "prompt": "Citez quelque chose de rouge",
+      "answers": [
+        {
+          "text": "Tomate",
+          "points": 32
+        },
+        {
+          "text": "Sang",
+          "points": 28
+        },
+        {
+          "text": "Rose",
+          "points": 20,
+          "variants": [
+            "Fleur"
+          ]
+        },
+        {
+          "text": "Voiture",
+          "points": 12,
+          "variants": [
+            "Auto",
+            "Bagnole"
+          ]
+        },
+        {
+          "text": "Pomme",
+          "points": 8
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-10",
+      "category": "general",
+      "difficulty": "moyen",
+      "prompt": "Citez un cadeau qu'on offre pour l'Aïd",
+      "answers": [
+        {
+          "text": "Vêtements",
+          "points": 35,
+          "variants": [
+            "Vetement",
+            "Habits",
+            "Tenue"
+          ]
+        },
+        {
+          "text": "Jouet",
+          "points": 25,
+          "variants": [
+            "Jouets",
+            "Jeu"
+          ]
+        },
+        {
+          "text": "Argent",
+          "points": 20,
+          "variants": [
+            "Billets",
+            "Sous",
+            "Eidiya"
+          ]
+        },
+        {
+          "text": "Parfum",
+          "points": 12,
+          "variants": [
+            "Musc",
+            "Oud"
+          ]
+        },
+        {
+          "text": "Gâteaux",
+          "points": 8,
+          "variants": [
+            "Gateau",
+            "Patisseries",
+            "Chocolats",
+            "Bonbons"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Remplace « cadeau de Noël »."
+      }
+    },
+    {
+      "id": "ff-general-11",
+      "category": "general",
+      "difficulty": "moyen",
+      "prompt": "Citez quelque chose qu'on fait sous la douche",
+      "answers": [
+        {
+          "text": "Se laver",
+          "points": 45,
+          "variants": [
+            "Se doucher",
+            "Savonner",
+            "Frotter",
+            "Nettoyer"
+          ]
+        },
+        {
+          "text": "Chanter",
+          "points": 25,
+          "variants": [
+            "Chanson",
+            "Musique"
+          ]
+        },
+        {
+          "text": "Se raser",
+          "points": 15,
+          "variants": [
+            "Rasage"
+          ]
+        },
+        {
+          "text": "Réfléchir",
+          "points": 10,
+          "variants": [
+            "Penser",
+            "Méditer",
+            "Pleurer"
+          ]
+        },
+        {
+          "text": "Shampoing",
+          "points": 5,
+          "variants": [
+            "Laver cheveux",
+            "Cheveux",
+            "Se laver la tête"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-12",
+      "category": "general",
+      "difficulty": "moyen",
+      "prompt": "Citez quelque chose qu'on fait pendant les vacances",
+      "answers": [
+        {
+          "text": "Voyager",
+          "points": 35,
+          "variants": [
+            "Partir",
+            "Voyage",
+            "Bled"
+          ]
+        },
+        {
+          "text": "Se reposer",
+          "points": 25,
+          "variants": [
+            "Dormir",
+            "Repos",
+            "Rien faire"
+          ]
+        },
+        {
+          "text": "Voir la famille",
+          "points": 20,
+          "variants": [
+            "Famille",
+            "Rendre visite"
+          ]
+        },
+        {
+          "text": "Faire du sport",
+          "points": 12,
+          "variants": [
+            "Sport"
+          ]
+        },
+        {
+          "text": "Lire",
+          "points": 8,
+          "variants": [
+            "Lecture",
+            "Livre"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Remplace « jour férié populaire » (Noël, Pâques)."
+      }
+    },
+    {
+      "id": "ff-general-13",
+      "category": "general",
+      "difficulty": "difficile",
+      "prompt": "Citez quelque chose de lourd à porter",
+      "answers": [
+        {
+          "text": "Valise",
+          "points": 35,
+          "variants": [
+            "Bagage",
+            "Sac de voyage"
+          ]
+        },
+        {
+          "text": "Meuble",
+          "points": 30,
+          "variants": [
+            "Canapé",
+            "Armoire",
+            "Lit",
+            "Table",
+            "Piano"
+          ]
+        },
+        {
+          "text": "Courses",
+          "points": 20,
+          "variants": [
+            "Sac de courses",
+            "Sacs"
+          ]
+        },
+        {
+          "text": "Carton",
+          "points": 10,
+          "variants": [
+            "Boite",
+            "Colis",
+            "Déménagement"
+          ]
+        },
+        {
+          "text": "Pierre",
+          "points": 5,
+          "variants": [
+            "Rocher",
+            "Caillou",
+            "Parpaing"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-14",
+      "category": "general",
+      "difficulty": "facile",
+      "prompt": "Citez un vêtement d'hiver",
+      "answers": [
+        {
+          "text": "Manteau",
+          "points": 40,
+          "variants": [
+            "Veste",
+            "Blouson",
+            "Parka",
+            "Doudoune",
+            "Anorak"
+          ]
+        },
+        {
+          "text": "Écharpe",
+          "points": 25,
+          "variants": [
+            "Foulard",
+            "Cache-col",
+            "Cache nez"
+          ]
+        },
+        {
+          "text": "Bonnet",
+          "points": 18,
+          "variants": [
+            "Chapka"
+          ]
+        },
+        {
+          "text": "Gants",
+          "points": 12,
+          "variants": [
+            "Moufles"
+          ]
+        },
+        {
+          "text": "Pull",
+          "points": 5,
+          "variants": [
+            "Chandail",
+            "Sweat",
+            "Tricot",
+            "Gilet"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-15",
+      "category": "general",
+      "difficulty": "difficile",
+      "prompt": "Citez quelque chose qui fait du bruit la nuit",
+      "answers": [
+        {
+          "text": "Voisins",
+          "points": 35,
+          "variants": [
+            "Fête",
+            "Gens",
+            "Musique voisins"
+          ]
+        },
+        {
+          "text": "Chat",
+          "points": 25,
+          "variants": [
+            "Matou",
+            "Miaou",
+            "Bagarre chat"
+          ]
+        },
+        {
+          "text": "Voiture",
+          "points": 20,
+          "variants": [
+            "Circulation",
+            "Moto",
+            "Klaxon",
+            "Trafic",
+            "Camion"
+          ]
+        },
+        {
+          "text": "Horloge",
+          "points": 12,
+          "variants": [
+            "Réveil",
+            "Tic tac",
+            "Pendule"
+          ]
+        },
+        {
+          "text": "Vent",
+          "points": 8,
+          "variants": [
+            "Tempête",
+            "Orage",
+            "Pluie"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-alimentation-01",
+      "category": "alimentation",
+      "difficulty": "facile",
+      "prompt": "Citez un fruit rouge",
+      "answers": [
+        {
+          "text": "Fraise",
+          "points": 45
+        },
+        {
+          "text": "Cerise",
+          "points": 25
+        },
+        {
+          "text": "Framboise",
+          "points": 15
+        },
+        {
+          "text": "Pomme",
+          "points": 10,
+          "variants": [
+            "Pomme rouge"
+          ]
+        },
+        {
+          "text": "Tomate",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-alimentation-02",
+      "category": "alimentation",
+      "difficulty": "moyen",
+      "prompt": "Citez un plat italien",
+      "answers": [
+        {
+          "text": "Pizza",
+          "points": 50,
+          "variants": [
+            "Margherita",
+            "Calzone"
+          ]
+        },
+        {
+          "text": "Pâtes",
+          "points": 30,
+          "variants": [
+            "Spaghetti",
+            "Macaroni",
+            "Penne",
+            "Tagliatelle",
+            "Pasta"
+          ]
+        },
+        {
+          "text": "Lasagne",
+          "points": 12,
+          "variants": [
+            "Lasagnes"
+          ]
+        },
+        {
+          "text": "Risotto",
+          "points": 5,
+          "variants": [
+            "Riz"
+          ]
+        },
+        {
+          "text": "Tiramisu",
+          "points": 3,
+          "variants": [
+            "Dessert"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-alimentation-03",
+      "category": "alimentation",
+      "difficulty": "moyen",
+      "prompt": "Citez un ingrédient d'une salade",
+      "answers": [
+        {
+          "text": "Salade verte",
+          "points": 38,
+          "variants": [
+            "Laitue",
+            "Mâche",
+            "Roquette",
+            "Batavia",
+            "Feuilles"
+          ]
+        },
+        {
+          "text": "Tomate",
+          "points": 30,
+          "variants": [
+            "Tomates cerises"
+          ]
+        },
+        {
+          "text": "Concombre",
+          "points": 18
+        },
+        {
+          "text": "Carotte",
+          "points": 10,
+          "variants": [
+            "Carottes râpées"
+          ]
+        },
+        {
+          "text": "Oignon",
+          "points": 4,
+          "variants": [
+            "Oignon rouge",
+            "Echalote"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-alimentation-04",
+      "category": "alimentation",
+      "difficulty": "moyen",
+      "prompt": "Citez un dessert français",
+      "answers": [
+        {
+          "text": "Crêpe",
+          "points": 32,
+          "variants": [
+            "Crêpes"
+          ]
+        },
+        {
+          "text": "Éclair",
+          "points": 28,
+          "variants": [
+            "Éclair au chocolat",
+            "Éclair au café"
+          ]
+        },
+        {
+          "text": "Tarte",
+          "points": 20,
+          "variants": [
+            "Tarte aux pommes",
+            "Tarte au citron",
+            "Tarte tatin"
+          ]
+        },
+        {
+          "text": "Macaron",
+          "points": 15
+        },
+        {
+          "text": "Mousse au chocolat",
+          "points": 5,
+          "variants": [
+            "Mousse"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-alimentation-05",
+      "category": "alimentation",
+      "difficulty": "difficile",
+      "prompt": "Citez un fromage français",
+      "answers": [
+        {
+          "text": "Camembert",
+          "points": 35,
+          "variants": [
+            "Caldos"
+          ]
+        },
+        {
+          "text": "Roquefort",
+          "points": 25,
+          "variants": [
+            "Bleu",
+            "Fromage bleu"
+          ]
+        },
+        {
+          "text": "Brie",
+          "points": 20
+        },
+        {
+          "text": "Comté",
+          "points": 15
+        },
+        {
+          "text": "Chèvre",
+          "points": 5,
+          "variants": [
+            "Bûche de chèvre",
+            "Crottin",
+            "Sainte-Maure"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-alimentation-06",
+      "category": "alimentation",
+      "difficulty": "facile",
+      "prompt": "Citez une boisson chaude",
+      "answers": [
+        {
+          "text": "Café",
+          "points": 45,
+          "variants": [
+            "Expresso",
+            "Kawa",
+            "Petit noir",
+            "Allongé"
+          ]
+        },
+        {
+          "text": "Thé",
+          "points": 35,
+          "variants": [
+            "Thé vert",
+            "Thé noir",
+            "Earl Grey"
+          ]
+        },
+        {
+          "text": "Chocolat chaud",
+          "points": 12,
+          "variants": [
+            "Cacao",
+            "Nesquik",
+            "Benco",
+            "Chocolat"
+          ]
+        },
+        {
+          "text": "Tisane",
+          "points": 5,
+          "variants": [
+            "Infusion",
+            "Verveine",
+            "Camomille"
+          ]
+        },
+        {
+          "text": "Lait chaud",
+          "points": 3,
+          "variants": [
+            "Lait"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-alimentation-07",
+      "category": "alimentation",
+      "difficulty": "moyen",
+      "prompt": "Citez un fast-food célèbre",
+      "answers": [
+        {
+          "text": "McDonald's",
+          "points": 50,
+          "variants": [
+            "McDo",
+            "Macdo",
+            "Macdonald",
+            "Ronald"
+          ]
+        },
+        {
+          "text": "KFC",
+          "points": 22,
+          "variants": [
+            "Kentucky",
+            "Poulet frit"
+          ]
+        },
+        {
+          "text": "Burger King",
+          "points": 15,
+          "variants": [
+            "BK",
+            "Burger king"
+          ]
+        },
+        {
+          "text": "Quick",
+          "points": 8
+        },
+        {
+          "text": "Subway",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-alimentation-08",
+      "category": "alimentation",
+      "difficulty": "facile",
+      "prompt": "Citez un légume vert",
+      "answers": [
+        {
+          "text": "Haricot vert",
+          "points": 32,
+          "variants": [
+            "Haricots"
+          ]
+        },
+        {
+          "text": "Salade",
+          "points": 28,
+          "variants": [
+            "Laitue",
+            "Mâche"
+          ]
+        },
+        {
+          "text": "Courgette",
+          "points": 20
+        },
+        {
+          "text": "Brocoli",
+          "points": 15,
+          "variants": [
+            "Chou"
+          ]
+        },
+        {
+          "text": "Concombre",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-alimentation-09",
+      "category": "alimentation",
+      "difficulty": "difficile",
+      "prompt": "Citez une épice ou herbe aromatique",
+      "answers": [
+        {
+          "text": "Sel",
+          "points": 35
+        },
+        {
+          "text": "Poivre",
+          "points": 30,
+          "variants": [
+            "Poivre noir"
+          ]
+        },
+        {
+          "text": "Thym",
+          "points": 18
+        },
+        {
+          "text": "Persil",
+          "points": 12
+        },
+        {
+          "text": "Basilic",
+          "points": 5,
+          "variants": [
+            "Pesto"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-alimentation-10",
+      "category": "alimentation",
+      "difficulty": "moyen",
+      "prompt": "Citez un petit-déjeuner typique",
+      "answers": [
+        {
+          "text": "Croissant",
+          "points": 35,
+          "variants": [
+            "Viennoiserie",
+            "Pain au chocolat"
+          ]
+        },
+        {
+          "text": "Pain et confiture",
+          "points": 30,
+          "variants": [
+            "Tartine",
+            "Beurre",
+            "Toast",
+            "Pain beurre"
+          ]
+        },
+        {
+          "text": "Céréales",
+          "points": 20,
+          "variants": [
+            "Corn flakes",
+            "Muesli",
+            "Bol de céréales"
+          ]
+        },
+        {
+          "text": "Œufs",
+          "points": 10,
+          "variants": [
+            "Brouillés",
+            "Au plat",
+            "Omelette",
+            "Coque"
+          ]
+        },
+        {
+          "text": "Yaourt",
+          "points": 5,
+          "variants": [
+            "Laitage",
+            "Fromage blanc"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-alimentation-11",
+      "category": "alimentation",
+      "difficulty": "moyen",
+      "prompt": "Citez une viande blanche",
+      "answers": [
+        {
+          "text": "Poulet",
+          "points": 50,
+          "variants": [
+            "Volaille"
+          ]
+        },
+        {
+          "text": "Dinde",
+          "points": 25,
+          "variants": [
+            "Dindon"
+          ]
+        },
+        {
+          "text": "Veau",
+          "points": 12
+        },
+        {
+          "text": "Lapin",
+          "points": 8
+        },
+        {
+          "text": "Pintade",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Porc retiré, Pintade ajoutée."
+      }
+    },
+    {
+      "id": "ff-alimentation-12",
+      "category": "alimentation",
+      "difficulty": "facile",
+      "prompt": "Citez un agrume",
+      "answers": [
+        {
+          "text": "Orange",
+          "points": 40,
+          "variants": [
+            "Jus d'orange"
+          ]
+        },
+        {
+          "text": "Citron",
+          "points": 30,
+          "variants": [
+            "Citron jaune"
+          ]
+        },
+        {
+          "text": "Pamplemousse",
+          "points": 15,
+          "variants": [
+            "Pomelo"
+          ]
+        },
+        {
+          "text": "Mandarine",
+          "points": 10,
+          "variants": [
+            "Clémentine",
+            "Tangerine"
+          ]
+        },
+        {
+          "text": "Citron vert",
+          "points": 5,
+          "variants": [
+            "Lime"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-travail-01",
+      "category": "travail",
+      "difficulty": "moyen",
+      "prompt": "Citez un métier médical",
+      "answers": [
+        {
+          "text": "Médecin",
+          "points": 45,
+          "variants": [
+            "Docteur",
+            "Toubib",
+            "Généraliste",
+            "Praticien"
+          ]
+        },
+        {
+          "text": "Infirmier",
+          "points": 30,
+          "variants": [
+            "Infirmière"
+          ]
+        },
+        {
+          "text": "Dentiste",
+          "points": 15,
+          "variants": [
+            "Chirurgien dentiste"
+          ]
+        },
+        {
+          "text": "Pharmacien",
+          "points": 7,
+          "variants": [
+            "Pharmacie"
+          ]
+        },
+        {
+          "text": "Kinésithérapeute",
+          "points": 3,
+          "variants": [
+            "Kiné",
+            "Ostéopathe"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-travail-02",
+      "category": "travail",
+      "difficulty": "facile",
+      "prompt": "Citez un outil de bricolage",
+      "answers": [
+        {
+          "text": "Marteau",
+          "points": 40,
+          "variants": [
+            "Massette"
+          ]
+        },
+        {
+          "text": "Tournevis",
+          "points": 28,
+          "variants": [
+            "Cruciforme",
+            "Plat"
+          ]
+        },
+        {
+          "text": "Perceuse",
+          "points": 18,
+          "variants": [
+            "Visseuse",
+            "Chignole"
+          ]
+        },
+        {
+          "text": "Scie",
+          "points": 10,
+          "variants": [
+            "Scie sauteuse",
+            "Scie circulaire",
+            "Scie à métaux"
+          ]
+        },
+        {
+          "text": "Clé",
+          "points": 4,
+          "variants": [
+            "Clé à molette",
+            "Clé plate",
+            "Clé allen"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-travail-03",
+      "category": "travail",
+      "difficulty": "difficile",
+      "prompt": "Citez un métier créatif",
+      "answers": [
+        {
+          "text": "Artiste peintre",
+          "points": 32,
+          "variants": [
+            "Peintre",
+            "Artiste"
+          ]
+        },
+        {
+          "text": "Designer",
+          "points": 28,
+          "variants": [
+            "Graphiste",
+            "Styliste",
+            "Webdesigner"
+          ]
+        },
+        {
+          "text": "Photographe",
+          "points": 20,
+          "variants": [
+            "Photo"
+          ]
+        },
+        {
+          "text": "Architecte",
+          "points": 15,
+          "variants": [
+            "Archi"
+          ]
+        },
+        {
+          "text": "Calligraphe",
+          "points": 5,
+          "variants": [
+            "Calligraphie"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Musicien remplacé par Calligraphe."
+      }
+    },
+    {
+      "id": "ff-travail-04",
+      "category": "travail",
+      "difficulty": "moyen",
+      "prompt": "Citez une raison de démissionner",
+      "answers": [
+        {
+          "text": "Mauvaise ambiance",
+          "points": 35,
+          "variants": [
+            "Collègues",
+            "Ambiance",
+            "Stress",
+            "Harcèlement",
+            "Burnout"
+          ]
+        },
+        {
+          "text": "Salaire insuffisant",
+          "points": 30,
+          "variants": [
+            "Argent",
+            "Augmentation",
+            "Paie",
+            "Rémunération",
+            "Pas assez payé"
+          ]
+        },
+        {
+          "text": "Meilleure opportunité",
+          "points": 20,
+          "variants": [
+            "Nouveau job",
+            "Ailleurs",
+            "Offre",
+            "Autre travail"
+          ]
+        },
+        {
+          "text": "Trop loin",
+          "points": 10,
+          "variants": [
+            "Transport",
+            "Trajet",
+            "Distance",
+            "Route"
+          ]
+        },
+        {
+          "text": "Patron difficile",
+          "points": 5,
+          "variants": [
+            "Chef",
+            "Manager",
+            "Direction",
+            "Boss"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-travail-05",
+      "category": "travail",
+      "difficulty": "difficile",
+      "prompt": "Citez un métier de la télévision",
+      "answers": [
+        {
+          "text": "Présentateur",
+          "points": 35,
+          "variants": [
+            "Animateur",
+            "Host",
+            "Présentatrice"
+          ]
+        },
+        {
+          "text": "Journaliste",
+          "points": 28,
+          "variants": [
+            "Reporter",
+            "JRI",
+            "Chroniqueur"
+          ]
+        },
+        {
+          "text": "Acteur",
+          "points": 20,
+          "variants": [
+            "Comédien",
+            "Star"
+          ]
+        },
+        {
+          "text": "Cameraman",
+          "points": 12,
+          "variants": [
+            "Cadreur"
+          ]
+        },
+        {
+          "text": "Réalisateur",
+          "points": 5,
+          "variants": [
+            "Metteur en scène",
+            "Prod"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-travail-06",
+      "category": "travail",
+      "difficulty": "difficile",
+      "prompt": "Citez une qualité professionnelle",
+      "answers": [
+        {
+          "text": "Ponctualité",
+          "points": 30,
+          "variants": [
+            "A l'heure",
+            "Ponctuel"
+          ]
+        },
+        {
+          "text": "Sérieux",
+          "points": 25,
+          "variants": [
+            "Rigueur",
+            "Rigoureux",
+            "Appliqué"
+          ]
+        },
+        {
+          "text": "Motivation",
+          "points": 22,
+          "variants": [
+            "Dynamisme",
+            "Envie",
+            "Volonté",
+            "Ambitieux"
+          ]
+        },
+        {
+          "text": "Compétence",
+          "points": 18,
+          "variants": [
+            "Expertise",
+            "Savoir-faire",
+            "Talent",
+            "Intelligent"
+          ]
+        },
+        {
+          "text": "Sociabilité",
+          "points": 5,
+          "variants": [
+            "Relationnel",
+            "Sympa",
+            "Esprit d'équipe",
+            "Social"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-travail-07",
+      "category": "travail",
+      "difficulty": "moyen",
+      "prompt": "Citez un métier manuel",
+      "answers": [
+        {
+          "text": "Plombier",
+          "points": 32,
+          "variants": [
+            "Tuyauterie"
+          ]
+        },
+        {
+          "text": "Électricien",
+          "points": 28,
+          "variants": [
+            "Elec"
+          ]
+        },
+        {
+          "text": "Menuisier",
+          "points": 20,
+          "variants": [
+            "Bois",
+            "Charpentier",
+            "Ebéniste"
+          ]
+        },
+        {
+          "text": "Maçon",
+          "points": 15,
+          "variants": [
+            "Bâtiment",
+            "Brique"
+          ]
+        },
+        {
+          "text": "Peintre",
+          "points": 5,
+          "variants": [
+            "Peinture",
+            "Peintre en bâtiment"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-travail-08",
+      "category": "travail",
+      "difficulty": "moyen",
+      "prompt": "Citez un lieu de travail",
+      "answers": [
+        {
+          "text": "Bureau",
+          "points": 40,
+          "variants": [
+            "Open space",
+            "Cabinet",
+            "Agence"
+          ]
+        },
+        {
+          "text": "Usine",
+          "points": 25,
+          "variants": [
+            "Entreprise",
+            "Atelier",
+            "Fabrique",
+            "Chantier"
+          ]
+        },
+        {
+          "text": "Magasin",
+          "points": 18,
+          "variants": [
+            "Boutique",
+            "Commerce",
+            "Supermarché"
+          ]
+        },
+        {
+          "text": "Hôpital",
+          "points": 12,
+          "variants": [
+            "Clinique",
+            "Cabinet médical"
+          ]
+        },
+        {
+          "text": "École",
+          "points": 5,
+          "variants": [
+            "Lycée",
+            "Collège",
+            "Fac",
+            "Université",
+            "Classe"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-travail-09",
+      "category": "travail",
+      "difficulty": "moyen",
+      "prompt": "Citez un métier de l'enfance",
+      "answers": [
+        {
+          "text": "Maître/Maîtresse",
+          "points": 40,
+          "variants": [
+            "Professeur",
+            "Prof",
+            "Enseignant",
+            "Instit",
+            "Instituteur"
+          ]
+        },
+        {
+          "text": "Nounou",
+          "points": 25,
+          "variants": [
+            "Assistante maternelle",
+            "Baby-sitter",
+            "Garde d'enfant"
+          ]
+        },
+        {
+          "text": "Pédiatre",
+          "points": 18,
+          "variants": [
+            "Docteur"
+          ]
+        },
+        {
+          "text": "Animateur",
+          "points": 12,
+          "variants": [
+            "Centre aéré",
+            "Colo",
+            "Moniteur"
+          ]
+        },
+        {
+          "text": "Puéricultrice",
+          "points": 5,
+          "variants": [
+            "Crèche",
+            "Auxiliaire"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-travail-10",
+      "category": "travail",
+      "difficulty": "difficile",
+      "prompt": "Citez un avantage du télétravail",
+      "answers": [
+        {
+          "text": "Pas de trajet",
+          "points": 40,
+          "variants": [
+            "Pas de transport",
+            "Gain de temps",
+            "Pas de bouchons",
+            "Pas de voiture"
+          ]
+        },
+        {
+          "text": "Flexibilité",
+          "points": 28,
+          "variants": [
+            "Horaires",
+            "Organisation",
+            "Liberté"
+          ]
+        },
+        {
+          "text": "Confort",
+          "points": 18,
+          "variants": [
+            "Maison",
+            "Pyjama",
+            "Canapé",
+            "Chez soi"
+          ]
+        },
+        {
+          "text": "Économies",
+          "points": 10,
+          "variants": [
+            "Essence",
+            "Repas",
+            "Argent"
+          ]
+        },
+        {
+          "text": "Temps libre",
+          "points": 4,
+          "variants": [
+            "Famille",
+            "Repos",
+            "Dormir plus"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-loisirs-01",
+      "category": "loisirs",
+      "difficulty": "facile",
+      "prompt": "Citez un sport d'équipe",
+      "answers": [
+        {
+          "text": "Football",
+          "points": 50,
+          "variants": [
+            "Foot",
+            "Soccer"
+          ]
+        },
+        {
+          "text": "Basketball",
+          "points": 22,
+          "variants": [
+            "Basket"
+          ]
+        },
+        {
+          "text": "Volleyball",
+          "points": 15,
+          "variants": [
+            "Volley"
+          ]
+        },
+        {
+          "text": "Rugby",
+          "points": 8,
+          "variants": [
+            "XV"
+          ]
+        },
+        {
+          "text": "Handball",
+          "points": 5,
+          "variants": [
+            "Hand"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-loisirs-02",
+      "category": "loisirs",
+      "difficulty": "moyen",
+      "prompt": "Citez quelque chose qu'on emporte en randonnée",
+      "answers": [
+        {
+          "text": "Eau",
+          "points": 35,
+          "variants": [
+            "Gourde",
+            "Bouteille d eau"
+          ]
+        },
+        {
+          "text": "Sac à dos",
+          "points": 25,
+          "variants": [
+            "Sac"
+          ]
+        },
+        {
+          "text": "Chaussures de marche",
+          "points": 20,
+          "variants": [
+            "Chaussures",
+            "Baskets"
+          ]
+        },
+        {
+          "text": "Casquette",
+          "points": 12,
+          "variants": [
+            "Chapeau"
+          ]
+        },
+        {
+          "text": "Sandwich",
+          "points": 8,
+          "variants": [
+            "Pique-nique",
+            "Repas",
+            "Gouter"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Remplace « instrument de musique »."
+      }
+    },
+    {
+      "id": "ff-loisirs-03",
+      "category": "loisirs",
+      "difficulty": "moyen",
+      "prompt": "Citez un jeu de cour de récréation",
+      "answers": [
+        {
+          "text": "Football",
+          "points": 30,
+          "variants": [
+            "Foot",
+            "Ballon"
+          ]
+        },
+        {
+          "text": "Chat perché",
+          "points": 25,
+          "variants": [
+            "Chat",
+            "Loup"
+          ]
+        },
+        {
+          "text": "Cache-cache",
+          "points": 20,
+          "variants": [
+            "Cache cache"
+          ]
+        },
+        {
+          "text": "Billes",
+          "points": 15,
+          "variants": [
+            "Bille"
+          ]
+        },
+        {
+          "text": "Corde à sauter",
+          "points": 10,
+          "variants": [
+            "Corde"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Remplace « jeu de cartes » (poker)."
+      }
+    },
+    {
+      "id": "ff-loisirs-04",
+      "category": "loisirs",
+      "difficulty": "difficile",
+      "prompt": "Citez un sport olympique d'été",
+      "answers": [
+        {
+          "text": "Natation",
+          "points": 32,
+          "variants": [
+            "Nager",
+            "Piscine"
+          ]
+        },
+        {
+          "text": "Athlétisme",
+          "points": 28,
+          "variants": [
+            "Course",
+            "Saut",
+            "Marathon",
+            "Sprint"
+          ]
+        },
+        {
+          "text": "Gymnastique",
+          "points": 20,
+          "variants": [
+            "Gym"
+          ]
+        },
+        {
+          "text": "Tennis",
+          "points": 15
+        },
+        {
+          "text": "Cyclisme",
+          "points": 5,
+          "variants": [
+            "Vélo",
+            "VTT",
+            "Piste"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-loisirs-05",
+      "category": "loisirs",
+      "difficulty": "facile",
+      "prompt": "Citez une activité de plein air",
+      "answers": [
+        {
+          "text": "Randonnée",
+          "points": 35,
+          "variants": [
+            "Marche",
+            "Balade",
+            "Promenade",
+            "Trekking"
+          ]
+        },
+        {
+          "text": "Pique-nique",
+          "points": 25,
+          "variants": [
+            "Manger dehors",
+            "Déjeuner sur l'herbe"
+          ]
+        },
+        {
+          "text": "Vélo",
+          "points": 20,
+          "variants": [
+            "Cyclisme",
+            "VTT",
+            "Balade à vélo"
+          ]
+        },
+        {
+          "text": "Camping",
+          "points": 15,
+          "variants": [
+            "Tente",
+            "Bivouac"
+          ]
+        },
+        {
+          "text": "Pêche",
+          "points": 5,
+          "variants": [
+            "Pêcher"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-loisirs-06",
+      "category": "loisirs",
+      "difficulty": "moyen",
+      "prompt": "Citez une matière à l'école",
+      "answers": [
+        {
+          "text": "Mathématiques",
+          "points": 35,
+          "variants": [
+            "Maths",
+            "Math"
+          ]
+        },
+        {
+          "text": "Français",
+          "points": 30,
+          "variants": [
+            "Francais"
+          ]
+        },
+        {
+          "text": "Histoire-géographie",
+          "points": 18,
+          "variants": [
+            "Histoire",
+            "Geographie",
+            "Histoire geo"
+          ]
+        },
+        {
+          "text": "Anglais",
+          "points": 12
+        },
+        {
+          "text": "Sport",
+          "points": 5,
+          "variants": [
+            "EPS",
+            "Education physique"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Remplace « type de film » (horreur)."
+      }
+    },
+    {
+      "id": "ff-loisirs-07",
+      "category": "loisirs",
+      "difficulty": "moyen",
+      "prompt": "Citez une activité pour un jour de pluie",
+      "answers": [
+        {
+          "text": "Lire",
+          "points": 35,
+          "variants": [
+            "Lecture",
+            "Livre"
+          ]
+        },
+        {
+          "text": "Cuisiner",
+          "points": 25,
+          "variants": [
+            "Cuisine",
+            "Patisserie"
+          ]
+        },
+        {
+          "text": "Dormir",
+          "points": 18,
+          "variants": [
+            "Sieste"
+          ]
+        },
+        {
+          "text": "Ranger",
+          "points": 12,
+          "variants": [
+            "Rangement",
+            "Menage"
+          ]
+        },
+        {
+          "text": "Dessiner",
+          "points": 10,
+          "variants": [
+            "Dessin",
+            "Coloriage"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Remplace « jeu de société » (dés, hasard)."
+      }
+    },
+    {
+      "id": "ff-loisirs-08",
+      "category": "loisirs",
+      "difficulty": "moyen",
+      "prompt": "Citez un sport de combat",
+      "answers": [
+        {
+          "text": "Boxe",
+          "points": 40,
+          "variants": [
+            "Boxe anglaise",
+            "Kick boxing",
+            "Ring"
+          ]
+        },
+        {
+          "text": "Judo",
+          "points": 28,
+          "variants": [
+            "Tatami",
+            "Kimono"
+          ]
+        },
+        {
+          "text": "Karaté",
+          "points": 18,
+          "variants": [
+            "Arts martiaux"
+          ]
+        },
+        {
+          "text": "Taekwondo",
+          "points": 10
+        },
+        {
+          "text": "Lutte",
+          "points": 4,
+          "variants": [
+            "Catch"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-loisirs-09",
+      "category": "loisirs",
+      "difficulty": "moyen",
+      "prompt": "Citez une console de jeux vidéo",
+      "answers": [
+        {
+          "text": "PlayStation",
+          "points": 38,
+          "variants": [
+            "PS5",
+            "PS4",
+            "Sony",
+            "PS3",
+            "PS2"
+          ]
+        },
+        {
+          "text": "Xbox",
+          "points": 28,
+          "variants": [
+            "Microsoft",
+            "Series X",
+            "One"
+          ]
+        },
+        {
+          "text": "Nintendo Switch",
+          "points": 20,
+          "variants": [
+            "Switch",
+            "Nintendo"
+          ]
+        },
+        {
+          "text": "PC",
+          "points": 10,
+          "variants": [
+            "Ordinateur",
+            "Steam"
+          ]
+        },
+        {
+          "text": "Wii",
+          "points": 4,
+          "variants": [
+            "Nintendo"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-loisirs-10",
+      "category": "loisirs",
+      "difficulty": "difficile",
+      "prompt": "Citez un sport nautique",
+      "answers": [
+        {
+          "text": "Natation",
+          "points": 35,
+          "variants": [
+            "Piscine",
+            "Mer",
+            "Nage"
+          ]
+        },
+        {
+          "text": "Surf",
+          "points": 28,
+          "variants": [
+            "Planche"
+          ]
+        },
+        {
+          "text": "Plongée",
+          "points": 18,
+          "variants": [
+            "Sous-marin",
+            "Snorkeling",
+            "Masque tuba"
+          ]
+        },
+        {
+          "text": "Voile",
+          "points": 14,
+          "variants": [
+            "Bateau",
+            "Catamaran",
+            "Optimist"
+          ]
+        },
+        {
+          "text": "Ski nautique",
+          "points": 5,
+          "variants": [
+            "Wakeboard"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-loisirs-11",
+      "category": "loisirs",
+      "difficulty": "moyen",
+      "prompt": "Citez un sport de raquette",
+      "answers": [
+        {
+          "text": "Tennis",
+          "points": 45
+        },
+        {
+          "text": "Badminton",
+          "points": 25
+        },
+        {
+          "text": "Ping-pong",
+          "points": 18,
+          "variants": [
+            "Tennis de table",
+            "Ping pong"
+          ]
+        },
+        {
+          "text": "Squash",
+          "points": 8
+        },
+        {
+          "text": "Padel",
+          "points": 4
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Remplace « genre musical »."
+      }
+    },
+    {
+      "id": "ff-loisirs-12",
+      "category": "loisirs",
+      "difficulty": "difficile",
+      "prompt": "Citez une activité en salle de sport",
+      "answers": [
+        {
+          "text": "Musculation",
+          "points": 35,
+          "variants": [
+            "Muscu",
+            "Poids",
+            "Haltères",
+            "Fonte",
+            "Machines"
+          ]
+        },
+        {
+          "text": "Course sur tapis",
+          "points": 28,
+          "variants": [
+            "Cardio",
+            "Courir",
+            "Tapis"
+          ]
+        },
+        {
+          "text": "Yoga",
+          "points": 18,
+          "variants": [
+            "Pilates",
+            "Stretching"
+          ]
+        },
+        {
+          "text": "Abdos",
+          "points": 14,
+          "variants": [
+            "Abdominaux",
+            "Gainage"
+          ]
+        },
+        {
+          "text": "Spinning",
+          "points": 5,
+          "variants": [
+            "Vélo",
+            "RPM",
+            "Biking"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Zumba remplacée par Abdos."
+      }
+    },
+    {
+      "id": "ff-famille-01",
+      "category": "famille",
+      "difficulty": "facile",
+      "prompt": "Citez un membre de la famille",
+      "answers": [
+        {
+          "text": "Mère",
+          "points": 35,
+          "variants": [
+            "Maman",
+            "Daronne"
+          ]
+        },
+        {
+          "text": "Père",
+          "points": 30,
+          "variants": [
+            "Papa",
+            "Daron"
+          ]
+        },
+        {
+          "text": "Frère",
+          "points": 18,
+          "variants": [
+            "Frangin"
+          ]
+        },
+        {
+          "text": "Sœur",
+          "points": 12,
+          "variants": [
+            "Frangine"
+          ]
+        },
+        {
+          "text": "Grand-parent",
+          "points": 5,
+          "variants": [
+            "Papy",
+            "Mamie",
+            "Grand-mère",
+            "Grand-père"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-famille-02",
+      "category": "famille",
+      "difficulty": "facile",
+      "prompt": "Citez une pièce de la maison",
+      "answers": [
+        {
+          "text": "Salon",
+          "points": 35,
+          "variants": [
+            "Séjour",
+            "Salle à manger",
+            "Living"
+          ]
+        },
+        {
+          "text": "Chambre",
+          "points": 30,
+          "variants": [
+            "Suite parentale",
+            "Chambre à coucher"
+          ]
+        },
+        {
+          "text": "Cuisine",
+          "points": 20,
+          "variants": [
+            "Kitchenette"
+          ]
+        },
+        {
+          "text": "Salle de bain",
+          "points": 10,
+          "variants": [
+            "Douche",
+            "SDB",
+            "Salle d'eau"
+          ]
+        },
+        {
+          "text": "Toilettes",
+          "points": 5,
+          "variants": [
+            "WC",
+            "Petit coin",
+            "Cabinet"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-famille-03",
+      "category": "famille",
+      "difficulty": "facile",
+      "prompt": "Citez un appareil électroménager",
+      "answers": [
+        {
+          "text": "Lave-linge",
+          "points": 35,
+          "variants": [
+            "Machine à laver",
+            "Lave linge"
+          ]
+        },
+        {
+          "text": "Réfrigérateur",
+          "points": 30,
+          "variants": [
+            "Frigo",
+            "Congélateur",
+            "Frigidaire"
+          ]
+        },
+        {
+          "text": "Four",
+          "points": 18,
+          "variants": [
+            "Cuisinière",
+            "Gazinière"
+          ]
+        },
+        {
+          "text": "Aspirateur",
+          "points": 12,
+          "variants": [
+            "Robot aspirateur",
+            "Dyson"
+          ]
+        },
+        {
+          "text": "Micro-ondes",
+          "points": 5,
+          "variants": [
+            "Micro onde"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-famille-04",
+      "category": "famille",
+      "difficulty": "moyen",
+      "prompt": "Citez une tâche ménagère",
+      "answers": [
+        {
+          "text": "Faire la vaisselle",
+          "points": 35,
+          "variants": [
+            "Laver assiettes",
+            "Remplir lave vaisselle",
+            "Vaisselle"
+          ]
+        },
+        {
+          "text": "Passer l'aspirateur",
+          "points": 28,
+          "variants": [
+            "Aspirer",
+            "Aspirateur"
+          ]
+        },
+        {
+          "text": "Faire le ménage",
+          "points": 20,
+          "variants": [
+            "Nettoyer",
+            "Ranger",
+            "Laver le sol"
+          ]
+        },
+        {
+          "text": "Faire la lessive",
+          "points": 12,
+          "variants": [
+            "Laver linge",
+            "Machine",
+            "Étendre linge"
+          ]
+        },
+        {
+          "text": "Repasser",
+          "points": 5,
+          "variants": [
+            "Repassage",
+            "Fer à repasser"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-famille-05",
+      "category": "famille",
+      "difficulty": "moyen",
+      "prompt": "Citez un meuble du salon",
+      "answers": [
+        {
+          "text": "Canapé",
+          "points": 40,
+          "variants": [
+            "Sofa",
+            "Divan",
+            "Banquette",
+            "Clic-clac"
+          ]
+        },
+        {
+          "text": "Table basse",
+          "points": 25,
+          "variants": [
+            "Table"
+          ]
+        },
+        {
+          "text": "Télévision",
+          "points": 18,
+          "variants": [
+            "TV",
+            "Écran",
+            "Poste",
+            "Télé"
+          ]
+        },
+        {
+          "text": "Bibliothèque",
+          "points": 12,
+          "variants": [
+            "Étagère",
+            "Livres",
+            "Meuble TV"
+          ]
+        },
+        {
+          "text": "Fauteuil",
+          "points": 5,
+          "variants": [
+            "Siège",
+            "Pouf"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-famille-06",
+      "category": "famille",
+      "difficulty": "moyen",
+      "prompt": "Citez un animal de compagnie",
+      "answers": [
+        {
+          "text": "Chat",
+          "points": 45,
+          "variants": [
+            "Chaton"
+          ]
+        },
+        {
+          "text": "Poisson",
+          "points": 20,
+          "variants": [
+            "Poisson rouge"
+          ]
+        },
+        {
+          "text": "Lapin",
+          "points": 15
+        },
+        {
+          "text": "Oiseau",
+          "points": 12,
+          "variants": [
+            "Perruche",
+            "Canari"
+          ]
+        },
+        {
+          "text": "Hamster",
+          "points": 8,
+          "variants": [
+            "Cochon d inde"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Chien retiré (garde d’un chien de compagnie non permise), points répartis."
+      }
+    },
+    {
+      "id": "ff-famille-07",
+      "category": "famille",
+      "difficulty": "moyen",
+      "prompt": "Citez une occasion de réunion de famille",
+      "answers": [
+        {
+          "text": "Aïd",
+          "points": 40,
+          "variants": [
+            "Aid",
+            "Eid",
+            "Aid el fitr",
+            "Aid el kebir",
+            "Fete"
+          ]
+        },
+        {
+          "text": "Mariage",
+          "points": 25,
+          "variants": [
+            "Noces"
+          ]
+        },
+        {
+          "text": "Naissance",
+          "points": 15,
+          "variants": [
+            "Bebe",
+            "Aqiqa"
+          ]
+        },
+        {
+          "text": "Ftour du Ramadan",
+          "points": 12,
+          "variants": [
+            "Iftar",
+            "Ftour",
+            "Rupture du jeune",
+            "Ramadan"
+          ]
+        },
+        {
+          "text": "Week-end",
+          "points": 8,
+          "variants": [
+            "Dimanche",
+            "Samedi",
+            "Weekend"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Remplace Noël et baptême par des occasions de la communauté."
+      }
+    },
+    {
+      "id": "ff-famille-08",
+      "category": "famille",
+      "difficulty": "moyen",
+      "prompt": "Citez quelque chose dans une cuisine",
+      "answers": [
+        {
+          "text": "Réfrigérateur",
+          "points": 32,
+          "variants": [
+            "Frigo",
+            "Congélo"
+          ]
+        },
+        {
+          "text": "Four",
+          "points": 28,
+          "variants": [
+            "Micro-ondes",
+            "Cuisinière",
+            "Plaques"
+          ]
+        },
+        {
+          "text": "Évier",
+          "points": 20,
+          "variants": [
+            "Lavabo",
+            "Robinet",
+            "Eau"
+          ]
+        },
+        {
+          "text": "Table",
+          "points": 15,
+          "variants": [
+            "Plan de travail",
+            "Ilot",
+            "Chaise"
+          ]
+        },
+        {
+          "text": "Placard",
+          "points": 5,
+          "variants": [
+            "Buffet",
+            "Garde-manger",
+            "Tiroir",
+            "Vaisselle"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-famille-09",
+      "category": "famille",
+      "difficulty": "facile",
+      "prompt": "Citez un jouet d'enfant",
+      "answers": [
+        {
+          "text": "Poupée",
+          "points": 32,
+          "variants": [
+            "Barbie",
+            "Action Man",
+            "Figurine"
+          ]
+        },
+        {
+          "text": "Voiture",
+          "points": 28,
+          "variants": [
+            "Petite voiture",
+            "Camion",
+            "Hot wheels"
+          ]
+        },
+        {
+          "text": "Lego",
+          "points": 20,
+          "variants": [
+            "Briques",
+            "Construction",
+            "Playmobil"
+          ]
+        },
+        {
+          "text": "Ballon",
+          "points": 15,
+          "variants": [
+            "Balle"
+          ]
+        },
+        {
+          "text": "Peluche",
+          "points": 5,
+          "variants": [
+            "Doudou",
+            "Ours en peluche",
+            "Nounours"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-famille-10",
+      "category": "famille",
+      "difficulty": "difficile",
+      "prompt": "Citez un produit de nettoyage",
+      "answers": [
+        {
+          "text": "Javel",
+          "points": 35,
+          "variants": [
+            "Eau de javel"
+          ]
+        },
+        {
+          "text": "Produit vaisselle",
+          "points": 28,
+          "variants": [
+            "Liquide vaisselle",
+            "Paic",
+            "Savon"
+          ]
+        },
+        {
+          "text": "Éponge",
+          "points": 18,
+          "variants": [
+            "Grattoir",
+            "Chiffon"
+          ]
+        },
+        {
+          "text": "Lessive",
+          "points": 14,
+          "variants": [
+            "Pods",
+            "Poudre",
+            "Adoucissant",
+            "Soupline"
+          ]
+        },
+        {
+          "text": "Vinaigre blanc",
+          "points": 5,
+          "variants": [
+            "Vinaigre",
+            "Alcool ménager"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-voyages-01",
+      "category": "voyages",
+      "difficulty": "facile",
+      "prompt": "Citez un pays européen",
+      "answers": [
+        {
+          "text": "Espagne",
+          "points": 35
+        },
+        {
+          "text": "Italie",
+          "points": 30
+        },
+        {
+          "text": "Allemagne",
+          "points": 18
+        },
+        {
+          "text": "Angleterre",
+          "points": 12,
+          "variants": [
+            "Royaume-Uni",
+            "Grande-Bretagne"
+          ]
+        },
+        {
+          "text": "Portugal",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-voyages-02",
+      "category": "voyages",
+      "difficulty": "moyen",
+      "prompt": "Citez une capitale mondiale",
+      "answers": [
+        {
+          "text": "Paris",
+          "points": 38,
+          "variants": [
+            "France"
+          ]
+        },
+        {
+          "text": "Londres",
+          "points": 25,
+          "variants": [
+            "London",
+            "Angleterre"
+          ]
+        },
+        {
+          "text": "Rome",
+          "points": 18,
+          "variants": [
+            "Italie"
+          ]
+        },
+        {
+          "text": "Madrid",
+          "points": 14
+        },
+        {
+          "text": "Tokyo",
+          "points": 5,
+          "variants": [
+            "Japon"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Correction : New York n’est pas une capitale, remplacée par Madrid."
+      }
+    },
+    {
+      "id": "ff-voyages-03",
+      "category": "voyages",
+      "difficulty": "facile",
+      "prompt": "Citez un moyen de transport",
+      "answers": [
+        {
+          "text": "Voiture",
+          "points": 40,
+          "variants": [
+            "Auto",
+            "Bagnole",
+            "Véhicule"
+          ]
+        },
+        {
+          "text": "Train",
+          "points": 25,
+          "variants": [
+            "TGV",
+            "TER",
+            "Métro",
+            "RER",
+            "Chemin de fer"
+          ]
+        },
+        {
+          "text": "Avion",
+          "points": 20,
+          "variants": [
+            "Vol",
+            "Aéroport"
+          ]
+        },
+        {
+          "text": "Bus",
+          "points": 10,
+          "variants": [
+            "Autocar",
+            "Car"
+          ]
+        },
+        {
+          "text": "Vélo",
+          "points": 5,
+          "variants": [
+            "Bicyclette",
+            "VTT",
+            "Cyclisme",
+            "Moto"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-voyages-04",
+      "category": "voyages",
+      "difficulty": "moyen",
+      "prompt": "Citez une langue étrangère",
+      "answers": [
+        {
+          "text": "Anglais",
+          "points": 45,
+          "variants": [
+            "English",
+            "Américain"
+          ]
+        },
+        {
+          "text": "Espagnol",
+          "points": 25,
+          "variants": [
+            "Castillan"
+          ]
+        },
+        {
+          "text": "Allemand",
+          "points": 15
+        },
+        {
+          "text": "Italien",
+          "points": 10
+        },
+        {
+          "text": "Chinois",
+          "points": 5,
+          "variants": [
+            "Mandarin"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-voyages-05",
+      "category": "voyages",
+      "difficulty": "moyen",
+      "prompt": "Citez un monument célèbre",
+      "answers": [
+        {
+          "text": "Tour Eiffel",
+          "points": 40,
+          "variants": [
+            "Paris",
+            "La dame de fer"
+          ]
+        },
+        {
+          "text": "Statue de la Liberté",
+          "points": 25,
+          "variants": [
+            "New York",
+            "USA"
+          ]
+        },
+        {
+          "text": "Colisée",
+          "points": 18,
+          "variants": [
+            "Rome"
+          ]
+        },
+        {
+          "text": "Big Ben",
+          "points": 12,
+          "variants": [
+            "Londres",
+            "Horloge"
+          ]
+        },
+        {
+          "text": "Pyramides",
+          "points": 5,
+          "variants": [
+            "Egypte",
+            "Gizeh",
+            "Sphinx"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-voyages-06",
+      "category": "voyages",
+      "difficulty": "difficile",
+      "prompt": "Citez une île paradisiaque",
+      "answers": [
+        {
+          "text": "Maldives",
+          "points": 35
+        },
+        {
+          "text": "Tahiti",
+          "points": 28,
+          "variants": [
+            "Polynésie",
+            "Bora Bora"
+          ]
+        },
+        {
+          "text": "Hawaï",
+          "points": 20,
+          "variants": [
+            "Honolulu"
+          ]
+        },
+        {
+          "text": "Bali",
+          "points": 12,
+          "variants": [
+            "Indonésie"
+          ]
+        },
+        {
+          "text": "Seychelles",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-voyages-07",
+      "category": "voyages",
+      "difficulty": "moyen",
+      "prompt": "Citez ce qu'on emporte en vacances",
+      "answers": [
+        {
+          "text": "Valise",
+          "points": 35,
+          "variants": [
+            "Sac",
+            "Bagage",
+            "Affaires",
+            "Vêtements"
+          ]
+        },
+        {
+          "text": "Maillot de bain",
+          "points": 25,
+          "variants": [
+            "Maillot",
+            "Bikini",
+            "Short de bain"
+          ]
+        },
+        {
+          "text": "Crème solaire",
+          "points": 20,
+          "variants": [
+            "Protection",
+            "Solaire",
+            "Spray",
+            "Huile"
+          ]
+        },
+        {
+          "text": "Appareil photo",
+          "points": 15,
+          "variants": [
+            "Camera",
+            "GoPro",
+            "Téléphone"
+          ]
+        },
+        {
+          "text": "Passeport",
+          "points": 5,
+          "variants": [
+            "Carte d'identité",
+            "Papiers",
+            "Visa"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-voyages-08",
+      "category": "voyages",
+      "difficulty": "difficile",
+      "prompt": "Citez un type de logement de vacances",
+      "answers": [
+        {
+          "text": "Hôtel",
+          "points": 40,
+          "variants": [
+            "Palace",
+            "Chambre",
+            "Club"
+          ]
+        },
+        {
+          "text": "Camping",
+          "points": 25,
+          "variants": [
+            "Tente",
+            "Mobil-home",
+            "Bungalow",
+            "Caravane"
+          ]
+        },
+        {
+          "text": "Location",
+          "points": 20,
+          "variants": [
+            "Airbnb",
+            "Appartement",
+            "Maison",
+            "Villa"
+          ]
+        },
+        {
+          "text": "Gîte",
+          "points": 10,
+          "variants": [
+            "Chambres d'hôtes"
+          ]
+        },
+        {
+          "text": "Auberge",
+          "points": 5,
+          "variants": [
+            "Auberge de jeunesse"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-voyages-09",
+      "category": "voyages",
+      "difficulty": "facile",
+      "prompt": "Citez un continent",
+      "answers": [
+        {
+          "text": "Europe",
+          "points": 30
+        },
+        {
+          "text": "Asie",
+          "points": 25
+        },
+        {
+          "text": "Amérique",
+          "points": 22,
+          "variants": [
+            "Amérique du nord",
+            "Amérique du sud",
+            "USA"
+          ]
+        },
+        {
+          "text": "Afrique",
+          "points": 18
+        },
+        {
+          "text": "Océanie",
+          "points": 5,
+          "variants": [
+            "Australie"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-voyages-10",
+      "category": "voyages",
+      "difficulty": "moyen",
+      "prompt": "Citez une activité touristique",
+      "answers": [
+        {
+          "text": "Visite de musée",
+          "points": 32,
+          "variants": [
+            "Culture",
+            "Expo",
+            "Monument",
+            "Visite"
+          ]
+        },
+        {
+          "text": "Plage",
+          "points": 28,
+          "variants": [
+            "Bronzette",
+            "Baignade",
+            "Mer",
+            "Sable"
+          ]
+        },
+        {
+          "text": "Randonnée",
+          "points": 20,
+          "variants": [
+            "Marche",
+            "Balade",
+            "Montagne"
+          ]
+        },
+        {
+          "text": "Shopping",
+          "points": 15,
+          "variants": [
+            "Magasins",
+            "Souvenirs",
+            "Boutiques",
+            "Achats"
+          ]
+        },
+        {
+          "text": "Restaurant",
+          "points": 5,
+          "variants": [
+            "Manger",
+            "Gastronomie",
+            "Bar",
+            "Sortir"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-technologie-01",
+      "category": "technologie",
+      "difficulty": "facile",
+      "prompt": "Citez une marque de téléphone",
+      "answers": [
+        {
+          "text": "Apple",
+          "points": 40,
+          "variants": [
+            "iPhone"
+          ]
+        },
+        {
+          "text": "Samsung",
+          "points": 30,
+          "variants": [
+            "Galaxy",
+            "Android"
+          ]
+        },
+        {
+          "text": "Huawei",
+          "points": 15
+        },
+        {
+          "text": "Xiaomi",
+          "points": 10,
+          "variants": [
+            "Redmi",
+            "Mi"
+          ]
+        },
+        {
+          "text": "Nokia",
+          "points": 5,
+          "variants": [
+            "3310"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-technologie-02",
+      "category": "technologie",
+      "difficulty": "facile",
+      "prompt": "Citez un réseau social",
+      "answers": [
+        {
+          "text": "Facebook",
+          "points": 35,
+          "variants": [
+            "FB",
+            "Meta"
+          ]
+        },
+        {
+          "text": "Instagram",
+          "points": 28,
+          "variants": [
+            "Insta"
+          ]
+        },
+        {
+          "text": "Twitter",
+          "points": 18,
+          "variants": [
+            "X"
+          ]
+        },
+        {
+          "text": "TikTok",
+          "points": 14
+        },
+        {
+          "text": "LinkedIn",
+          "points": 5,
+          "variants": [
+            "Pro"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-technologie-03",
+      "category": "technologie",
+      "difficulty": "difficile",
+      "prompt": "Citez un navigateur internet",
+      "answers": [
+        {
+          "text": "Google Chrome",
+          "points": 45,
+          "variants": [
+            "Chrome",
+            "Google"
+          ]
+        },
+        {
+          "text": "Firefox",
+          "points": 25,
+          "variants": [
+            "Mozilla"
+          ]
+        },
+        {
+          "text": "Safari",
+          "points": 15,
+          "variants": [
+            "Apple"
+          ]
+        },
+        {
+          "text": "Edge",
+          "points": 10,
+          "variants": [
+            "Internet Explorer",
+            "Microsoft"
+          ]
+        },
+        {
+          "text": "Opera",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-technologie-04",
+      "category": "technologie",
+      "difficulty": "moyen",
+      "prompt": "Citez une application de messagerie",
+      "answers": [
+        {
+          "text": "WhatsApp",
+          "points": 40,
+          "variants": [
+            "Whats"
+          ]
+        },
+        {
+          "text": "Messenger",
+          "points": 28,
+          "variants": [
+            "Facebook Messenger"
+          ]
+        },
+        {
+          "text": "Telegram",
+          "points": 18
+        },
+        {
+          "text": "Snapchat",
+          "points": 10,
+          "variants": [
+            "Snap"
+          ]
+        },
+        {
+          "text": "Signal",
+          "points": 4
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-technologie-05",
+      "category": "technologie",
+      "difficulty": "moyen",
+      "prompt": "Citez un moteur de recherche",
+      "answers": [
+        {
+          "text": "Google",
+          "points": 70
+        },
+        {
+          "text": "Bing",
+          "points": 15,
+          "variants": [
+            "Microsoft"
+          ]
+        },
+        {
+          "text": "Yahoo",
+          "points": 8
+        },
+        {
+          "text": "DuckDuckGo",
+          "points": 5
+        },
+        {
+          "text": "Ecosia",
+          "points": 2
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-technologie-06",
+      "category": "technologie",
+      "difficulty": "moyen",
+      "prompt": "Citez une marque d'ordinateur",
+      "answers": [
+        {
+          "text": "Apple",
+          "points": 35,
+          "variants": [
+            "Mac",
+            "Macbook"
+          ]
+        },
+        {
+          "text": "HP",
+          "points": 28,
+          "variants": [
+            "Hewlett Packard"
+          ]
+        },
+        {
+          "text": "Dell",
+          "points": 18
+        },
+        {
+          "text": "Asus",
+          "points": 14
+        },
+        {
+          "text": "Lenovo",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-technologie-07",
+      "category": "technologie",
+      "difficulty": "difficile",
+      "prompt": "Citez un système d'exploitation",
+      "answers": [
+        {
+          "text": "Windows",
+          "points": 50,
+          "variants": [
+            "PC",
+            "Microsoft"
+          ]
+        },
+        {
+          "text": "MacOS",
+          "points": 25,
+          "variants": [
+            "Mac",
+            "Apple"
+          ]
+        },
+        {
+          "text": "Linux",
+          "points": 15,
+          "variants": [
+            "Ubuntu",
+            "Debian"
+          ]
+        },
+        {
+          "text": "Android",
+          "points": 7,
+          "variants": [
+            "Google",
+            "Telephone"
+          ]
+        },
+        {
+          "text": "iOS",
+          "points": 3,
+          "variants": [
+            "iPhone",
+            "iPad"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-technologie-08",
+      "category": "technologie",
+      "difficulty": "moyen",
+      "prompt": "Citez une plateforme de streaming vidéo",
+      "answers": [
+        {
+          "text": "Netflix",
+          "points": 40,
+          "variants": [
+            "Net"
+          ]
+        },
+        {
+          "text": "YouTube",
+          "points": 30,
+          "variants": [
+            "YT"
+          ]
+        },
+        {
+          "text": "Disney+",
+          "points": 15,
+          "variants": [
+            "Disney"
+          ]
+        },
+        {
+          "text": "Prime Video",
+          "points": 10,
+          "variants": [
+            "Amazon",
+            "Prime"
+          ]
+        },
+        {
+          "text": "Twitch",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-animaux-01",
+      "category": "animaux",
+      "difficulty": "facile",
+      "prompt": "Citez un animal de la ferme",
+      "answers": [
+        {
+          "text": "Vache",
+          "points": 35,
+          "variants": [
+            "Taureau",
+            "Veau",
+            "Bœuf"
+          ]
+        },
+        {
+          "text": "Poule",
+          "points": 30,
+          "variants": [
+            "Coq",
+            "Poulet",
+            "Poussin"
+          ]
+        },
+        {
+          "text": "Cheval",
+          "points": 18,
+          "variants": [
+            "Jument",
+            "Poney"
+          ]
+        },
+        {
+          "text": "Mouton",
+          "points": 12,
+          "variants": [
+            "Brebis",
+            "Agneau",
+            "Bélier"
+          ]
+        },
+        {
+          "text": "Chèvre",
+          "points": 5,
+          "variants": [
+            "Bouc",
+            "Chevreau"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false,
+        "changes": "Cochon remplacé par Cheval."
+      }
+    },
+    {
+      "id": "ff-animaux-02",
+      "category": "animaux",
+      "difficulty": "moyen",
+      "prompt": "Citez un animal d'Afrique",
+      "answers": [
+        {
+          "text": "Lion",
+          "points": 40,
+          "variants": [
+            "Roi lion"
+          ]
+        },
+        {
+          "text": "Éléphant",
+          "points": 28
+        },
+        {
+          "text": "Girafe",
+          "points": 18
+        },
+        {
+          "text": "Zèbre",
+          "points": 10
+        },
+        {
+          "text": "Rhinocéros",
+          "points": 4,
+          "variants": [
+            "Rhino"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-animaux-03",
+      "category": "animaux",
+      "difficulty": "facile",
+      "prompt": "Citez un oiseau",
+      "answers": [
+        {
+          "text": "Aigle",
+          "points": 30,
+          "variants": [
+            "Faucon",
+            "Rapace"
+          ]
+        },
+        {
+          "text": "Pigeon",
+          "points": 28,
+          "variants": [
+            "Colombe"
+          ]
+        },
+        {
+          "text": "Moineau",
+          "points": 20
+        },
+        {
+          "text": "Corbeau",
+          "points": 17,
+          "variants": [
+            "Corneille"
+          ]
+        },
+        {
+          "text": "Hibou",
+          "points": 5,
+          "variants": [
+            "Chouette"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-animaux-04",
+      "category": "animaux",
+      "difficulty": "moyen",
+      "prompt": "Citez un poisson",
+      "answers": [
+        {
+          "text": "Requin",
+          "points": 35
+        },
+        {
+          "text": "Thon",
+          "points": 25
+        },
+        {
+          "text": "Saumon",
+          "points": 20
+        },
+        {
+          "text": "Poisson rouge",
+          "points": 15,
+          "variants": [
+            "Nemo"
+          ]
+        },
+        {
+          "text": "Truite",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-animaux-05",
+      "category": "animaux",
+      "difficulty": "facile",
+      "prompt": "Citez un insecte",
+      "answers": [
+        {
+          "text": "Abeille",
+          "points": 35,
+          "variants": [
+            "Guêpe",
+            "Bourdon"
+          ]
+        },
+        {
+          "text": "Fourmi",
+          "points": 28
+        },
+        {
+          "text": "Papillon",
+          "points": 20
+        },
+        {
+          "text": "Mouche",
+          "points": 12,
+          "variants": [
+            "Moucheron"
+          ]
+        },
+        {
+          "text": "Coccinelle",
+          "points": 5,
+          "variants": [
+            "Bête à bon dieu"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-animaux-06",
+      "category": "animaux",
+      "difficulty": "difficile",
+      "prompt": "Citez un animal qui hiberne",
+      "answers": [
+        {
+          "text": "Ours",
+          "points": 45,
+          "variants": [
+            "Ours brun"
+          ]
+        },
+        {
+          "text": "Marmotte",
+          "points": 25
+        },
+        {
+          "text": "Hérisson",
+          "points": 15
+        },
+        {
+          "text": "Chauve-souris",
+          "points": 10
+        },
+        {
+          "text": "Grenouille",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-animaux-07",
+      "category": "animaux",
+      "difficulty": "moyen",
+      "prompt": "Citez un animal marin",
+      "answers": [
+        {
+          "text": "Dauphin",
+          "points": 35
+        },
+        {
+          "text": "Baleine",
+          "points": 28,
+          "variants": [
+            "Orque"
+          ]
+        },
+        {
+          "text": "Requin",
+          "points": 20
+        },
+        {
+          "text": "Pieuvre",
+          "points": 12,
+          "variants": [
+            "Poulpe",
+            "Calamar"
+          ]
+        },
+        {
+          "text": "Tortue",
+          "points": 5,
+          "variants": [
+            "Tortue de mer"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-animaux-08",
+      "category": "animaux",
+      "difficulty": "difficile",
+      "prompt": "Citez un reptile",
+      "answers": [
+        {
+          "text": "Serpent",
+          "points": 40,
+          "variants": [
+            "Vipère",
+            "Cobra",
+            "Boa",
+            "Python"
+          ]
+        },
+        {
+          "text": "Crocodile",
+          "points": 28,
+          "variants": [
+            "Alligator",
+            "Caïman"
+          ]
+        },
+        {
+          "text": "Lézard",
+          "points": 18,
+          "variants": [
+            "Gecko",
+            "Caméléon"
+          ]
+        },
+        {
+          "text": "Tortue",
+          "points": 10
+        },
+        {
+          "text": "Iguane",
+          "points": 4
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-animaux-09",
+      "category": "animaux",
+      "difficulty": "difficile",
+      "prompt": "Citez un animal nocturne",
+      "answers": [
+        {
+          "text": "Hibou",
+          "points": 35,
+          "variants": [
+            "Chouette"
+          ]
+        },
+        {
+          "text": "Chauve-souris",
+          "points": 30,
+          "variants": [
+            "Batman"
+          ]
+        },
+        {
+          "text": "Chat",
+          "points": 18
+        },
+        {
+          "text": "Renard",
+          "points": 12
+        },
+        {
+          "text": "Hérisson",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-animaux-10",
+      "category": "animaux",
+      "difficulty": "moyen",
+      "prompt": "Citez un animal qui vit dans la forêt",
+      "answers": [
+        {
+          "text": "Cerf",
+          "points": 32,
+          "variants": [
+            "Biche",
+            "Faon",
+            "Daim"
+          ]
+        },
+        {
+          "text": "Sanglier",
+          "points": 28,
+          "variants": [
+            "Cochon sauvage"
+          ]
+        },
+        {
+          "text": "Écureuil",
+          "points": 20
+        },
+        {
+          "text": "Renard",
+          "points": 15
+        },
+        {
+          "text": "Loup",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-religion-01",
+      "category": "religion",
+      "difficulty": "facile",
+      "prompt": "Citez un pilier de l’islam",
+      "answers": [
+        {
+          "text": "Prière",
+          "points": 30,
+          "variants": [
+            "Salat",
+            "Salah",
+            "Priere",
+            "5 prieres"
+          ]
+        },
+        {
+          "text": "Jeûne",
+          "points": 25,
+          "variants": [
+            "Ramadan",
+            "Jeuner",
+            "Siyam"
+          ]
+        },
+        {
+          "text": "Aumône",
+          "points": 20,
+          "variants": [
+            "Zakat",
+            "Zakât",
+            "Charite",
+            "Don"
+          ]
+        },
+        {
+          "text": "Pèlerinage",
+          "points": 15,
+          "variants": [
+            "Hajj",
+            "Hadj",
+            "Pelerinage",
+            "La Mecque"
+          ]
+        },
+        {
+          "text": "Profession de foi",
+          "points": 10,
+          "variants": [
+            "Chahada",
+            "Shahada",
+            "Temoignage"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "Conforme (hadith « L’islam est bâti sur cinq », Bukhari 8, Muslim 16). Variante « Don » très large pour Zakat : à confirmer."
+      }
+    },
+    {
+      "id": "ff-religion-02",
+      "category": "religion",
+      "difficulty": "facile",
+      "prompt": "Citez un prophète de l’islam",
+      "answers": [
+        {
+          "text": "Muhammad ﷺ",
+          "points": 35,
+          "variants": [
+            "Mohammed",
+            "Mohamed",
+            "Prophete Muhammad",
+            "Muhammad saws",
+            "Muhammad saw",
+            "Muhammad pbuh"
+          ]
+        },
+        {
+          "text": "Issa (AS)",
+          "points": 25,
+          "variants": [
+            "Jesus",
+            "Jésus",
+            "Isa",
+            "Issa aleyhi salam"
+          ]
+        },
+        {
+          "text": "Moussa (AS)",
+          "points": 20,
+          "variants": [
+            "Moise",
+            "Moïse",
+            "Musa",
+            "Moussa aleyhi salam"
+          ]
+        },
+        {
+          "text": "Ibrahim (AS)",
+          "points": 12,
+          "variants": [
+            "Abraham",
+            "Ibraheem",
+            "Ibrahim aleyhi salam"
+          ]
+        },
+        {
+          "text": "Nouh (AS)",
+          "points": 8,
+          "variants": [
+            "Noe",
+            "Noé",
+            "Nuh",
+            "Nouh aleyhi salam"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "Conforme : prophètes cités dans le Coran."
+      }
+    },
+    {
+      "id": "ff-religion-03",
+      "category": "religion",
+      "difficulty": "moyen",
+      "prompt": "Citez un mois sacré de l’islam",
+      "answers": [
+        {
+          "text": "Dhul-Hijja",
+          "points": 35,
+          "variants": [
+            "Dhoul hijja",
+            "Dhou al-hijja",
+            "Mois du hajj",
+            "Dhul Hijjah"
+          ]
+        },
+        {
+          "text": "Muharram",
+          "points": 30,
+          "variants": [
+            "Moharram",
+            "Premier mois"
+          ]
+        },
+        {
+          "text": "Rajab",
+          "points": 20,
+          "variants": [
+            "Radjab"
+          ]
+        },
+        {
+          "text": "Dhul-Qi’da",
+          "points": 15,
+          "variants": [
+            "Dhoul qida",
+            "Dhul qada",
+            "Dhou al-qida",
+            "Dhul Qadah"
+          ]
+        }
+      ],
+      "source": {
+        "label": "Coran 9:36 ; Sahih al-Bukhari 3197",
+        "url": "https://sunnah.com/bukhari:3197"
+      },
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "CORRIGÉ. Les quatre mois sacrés (al-ashhur al-hurum) sont Dhul-Qi’da, Dhul-Hijja, Muharram et Rajab (Coran 9:36 ; Bukhari 3197, hadith d’Abu Bakra). Ramadan et Sha’ban retirés : mois de grande valeur mais pas des mois sacrés au sens technique. Points estimés."
+      }
+    },
+    {
+      "id": "ff-religion-04",
+      "category": "religion",
+      "difficulty": "difficile",
+      "prompt": "Citez un ange",
+      "answers": [
+        {
+          "text": "Jibril",
+          "points": 40,
+          "variants": [
+            "Gabriel",
+            "Djibril",
+            "Jibreel"
+          ]
+        },
+        {
+          "text": "Mikaël",
+          "points": 25,
+          "variants": [
+            "Mikael",
+            "Michael",
+            "Mikail"
+          ]
+        },
+        {
+          "text": "L’ange de la mort",
+          "points": 20,
+          "variants": [
+            "Malak al-Mawt",
+            "Ange de la mort",
+            "Azrael",
+            "Azraël",
+            "Izrail"
+          ]
+        },
+        {
+          "text": "Israfil",
+          "points": 10,
+          "variants": [
+            "Israfel",
+            "Ange de la trompette"
+          ]
+        },
+        {
+          "text": "Malik",
+          "points": 5,
+          "variants": [
+            "Gardien enfer"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "MODIFIÉ. Le Coran le nomme « l’ange de la mort » (Malak al-Mawt, 32:11) ; le nom « Azraël » ne figure ni dans le Coran ni dans un hadith authentique, il est gardé seulement comme variante acceptée. Jibril et Mikaël : Coran 2:98. Israfil : invocation rapportée par Muslim 770. Malik : Coran 43:77."
+      }
+    },
+    {
+      "id": "ff-religion-05",
+      "category": "religion",
+      "difficulty": "moyen",
+      "prompt": "Citez une sourate du Coran",
+      "answers": [
+        {
+          "text": "Al-Fatiha",
+          "points": 35,
+          "variants": [
+            "Fatiha",
+            "Ouverture",
+            "Sourate 1"
+          ]
+        },
+        {
+          "text": "Al-Baqara",
+          "points": 25,
+          "variants": [
+            "Baqara",
+            "Vache",
+            "Sourate 2"
+          ]
+        },
+        {
+          "text": "Yasin",
+          "points": 20,
+          "variants": [
+            "Ya-Sin",
+            "Ya Sin",
+            "Sourate 36"
+          ]
+        },
+        {
+          "text": "Al-Ikhlas",
+          "points": 12,
+          "variants": [
+            "Ikhlas",
+            "Sincerite",
+            "Sourate 112"
+          ]
+        },
+        {
+          "text": "An-Nas",
+          "points": 8,
+          "variants": [
+            "Nas",
+            "Les hommes",
+            "Sourate 114"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "Conforme."
+      }
+    },
+    {
+      "id": "ff-religion-06",
+      "category": "religion",
+      "difficulty": "difficile",
+      "prompt": "Citez un jour ou une nuit bénie",
+      "answers": [
+        {
+          "text": "Vendredi",
+          "points": 40,
+          "variants": [
+            "Joumouaa",
+            "Joumou'a",
+            "Jumu'ah",
+            "Priere du vendredi"
+          ]
+        },
+        {
+          "text": "Aïd al-Fitr",
+          "points": 25,
+          "variants": [
+            "Aid el fitr",
+            "Fete fin ramadan",
+            "Petit aid"
+          ]
+        },
+        {
+          "text": "Aïd al-Adha",
+          "points": 20,
+          "variants": [
+            "Aid el adha",
+            "Aid el kebir",
+            "Grand aid",
+            "Fete sacrifice"
+          ]
+        },
+        {
+          "text": "Laylat al-Qadr",
+          "points": 10,
+          "variants": [
+            "Nuit du destin",
+            "Laylatul qadr"
+          ]
+        },
+        {
+          "text": "Jour d'Arafat",
+          "points": 5,
+          "variants": [
+            "Arafat",
+            "Jour Arafa"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "MODIFIÉ. Intitulé élargi : Laylat al-Qadr est une nuit. « Jour sacré » remplacé par « de grande valeur »."
+      }
+    },
+    {
+      "id": "ff-religion-07",
+      "category": "religion",
+      "difficulty": "moyen",
+      "prompt": "Citez une pratique quotidienne du musulman",
+      "answers": [
+        {
+          "text": "Prière",
+          "points": 45,
+          "variants": [
+            "Salat",
+            "Salah",
+            "5 prieres"
+          ]
+        },
+        {
+          "text": "Ablutions",
+          "points": 25,
+          "variants": [
+            "Wudu",
+            "Woudou"
+          ]
+        },
+        {
+          "text": "Invocations",
+          "points": 15,
+          "variants": [
+            "Dua",
+            "Douaa",
+            "Invoquer Allah"
+          ]
+        },
+        {
+          "text": "Lecture Coran",
+          "points": 10,
+          "variants": [
+            "Lire coran",
+            "Reciter coran",
+            "Tilawa"
+          ]
+        },
+        {
+          "text": "Dhikr",
+          "points": 5,
+          "variants": [
+            "Dikr",
+            "Rappel Allah"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "MODIFIÉ. Variante « Se laver » retirée (ablutions ≠ toilette) ; « Invocation » retirée de Dhikr (doublon avec Invocations)."
+      }
+    },
+    {
+      "id": "ff-religion-08",
+      "category": "religion",
+      "difficulty": "difficile",
+      "prompt": "Citez un livre révélé",
+      "answers": [
+        {
+          "text": "Coran",
+          "points": 50,
+          "variants": [
+            "Quran",
+            "Qur'an",
+            "Al-Quran"
+          ]
+        },
+        {
+          "text": "Torah",
+          "points": 22,
+          "variants": [
+            "Tawrat"
+          ]
+        },
+        {
+          "text": "Évangile",
+          "points": 20,
+          "variants": [
+            "Evangile",
+            "Injil"
+          ]
+        },
+        {
+          "text": "Psaumes",
+          "points": 8,
+          "variants": [
+            "Zabur",
+            "Zabour",
+            "Psaume"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "MODIFIÉ. Variantes « Ancien/Nouveau testament » retirées : l’islam reconnaît la Tawrat et l’Injil révélés, pas les recueils actuels."
+      }
+    },
+    {
+      "id": "ff-religion-09",
+      "category": "religion",
+      "difficulty": "moyen",
+      "prompt": "Citez une mosquée célèbre",
+      "answers": [
+        {
+          "text": "Masjid al-Haram (La Mecque)",
+          "points": 40,
+          "variants": [
+            "Masjid al-Haram",
+            "Mosquee sacree",
+            "Kaaba",
+            "Ka'ba",
+            "La Mecque",
+            "Mecque"
+          ]
+        },
+        {
+          "text": "Mosquée du Prophète (Médine)",
+          "points": 25,
+          "variants": [
+            "Masjid Nabawi",
+            "Mosquee prophete",
+            "Medine",
+            "Médine"
+          ]
+        },
+        {
+          "text": "Al-Aqsa",
+          "points": 20,
+          "variants": [
+            "Aqsa",
+            "Jerusalem",
+            "Masjid al-Aqsa"
+          ]
+        },
+        {
+          "text": "Hassan II",
+          "points": 10,
+          "variants": [
+            "Casablanca",
+            "Maroc"
+          ]
+        },
+        {
+          "text": "Mosquée bleue (Istanbul)",
+          "points": 5,
+          "variants": [
+            "Istanbul",
+            "Turquie",
+            "Sultanahmet",
+            "Mosquee bleue",
+            "Sultan Ahmet"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "MODIFIÉ. Noms des mosquées précisés (une ville n’est pas une mosquée)."
+      }
+    },
+    {
+      "id": "ff-religion-10",
+      "category": "religion",
+      "difficulty": "moyen",
+      "prompt": "Citez un compagnon du Prophète ﷺ",
+      "answers": [
+        {
+          "text": "Abu Bakr",
+          "points": 30,
+          "variants": [
+            "Abou bakr",
+            "Premier calife"
+          ]
+        },
+        {
+          "text": "Omar",
+          "points": 25,
+          "variants": [
+            "Umar",
+            "Omar ibn al-Khattab"
+          ]
+        },
+        {
+          "text": "Ali",
+          "points": 22,
+          "variants": [
+            "Ali ibn Abi Talib"
+          ]
+        },
+        {
+          "text": "Othman",
+          "points": 15,
+          "variants": [
+            "Uthman",
+            "Osman"
+          ]
+        },
+        {
+          "text": "Bilal",
+          "points": 8,
+          "variants": [
+            "Bilal ibn Rabah",
+            "Muezzin"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "Conforme."
+      }
+    },
+    {
+      "id": "ff-religion-11",
+      "category": "religion",
+      "difficulty": "moyen",
+      "prompt": "Citez une qualité du croyant",
+      "answers": [
+        {
+          "text": "Patience",
+          "points": 30,
+          "variants": [
+            "Sabr",
+            "Sabir"
+          ]
+        },
+        {
+          "text": "Charité",
+          "points": 25,
+          "variants": [
+            "Generosite",
+            "Sadaqa"
+          ]
+        },
+        {
+          "text": "Honnêteté",
+          "points": 20,
+          "variants": [
+            "Honnetete",
+            "Verite",
+            "Sincere"
+          ]
+        },
+        {
+          "text": "Respect",
+          "points": 15,
+          "variants": [
+            "Politesse"
+          ]
+        },
+        {
+          "text": "Pardon",
+          "points": 10,
+          "variants": [
+            "Misericorde",
+            "Clemence"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "Conforme."
+      }
+    },
+    {
+      "id": "ff-religion-12",
+      "category": "religion",
+      "difficulty": "moyen",
+      "prompt": "Citez un interdit en islam",
+      "answers": [
+        {
+          "text": "Alcool",
+          "points": 35,
+          "variants": [
+            "Vin",
+            "Boisson alcoolisee",
+            "Khamr"
+          ]
+        },
+        {
+          "text": "Porc",
+          "points": 30,
+          "variants": [
+            "Viande porc",
+            "Cochon"
+          ]
+        },
+        {
+          "text": "Mensonge",
+          "points": 18,
+          "variants": [
+            "Mentir",
+            "Faux temoignage"
+          ]
+        },
+        {
+          "text": "Vol",
+          "points": 12,
+          "variants": [
+            "Voler",
+            "Voleur"
+          ]
+        },
+        {
+          "text": "Médisance",
+          "points": 5,
+          "variants": [
+            "Calomnie",
+            "Ghiba",
+            "Parler mal"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "Conforme."
+      }
+    },
+    {
+      "id": "ff-religion-13",
+      "category": "religion",
+      "difficulty": "difficile",
+      "prompt": "Citez un statut des actes en islam",
+      "answers": [
+        {
+          "text": "Mubah (permis)",
+          "points": 30,
+          "variants": [
+            "Mubah",
+            "Halal",
+            "Licite",
+            "Permis",
+            "Autorise"
+          ]
+        },
+        {
+          "text": "Haram",
+          "points": 28,
+          "variants": [
+            "Illicite",
+            "Interdit",
+            "Defendu"
+          ]
+        },
+        {
+          "text": "Makruh",
+          "points": 18,
+          "variants": [
+            "Mekruh",
+            "Detestable",
+            "Deconseille"
+          ]
+        },
+        {
+          "text": "Mustahabb",
+          "points": 14,
+          "variants": [
+            "Mustahab",
+            "Recommande",
+            "Souhaitable"
+          ]
+        },
+        {
+          "text": "Wajib",
+          "points": 10,
+          "variants": [
+            "Fard",
+            "Obligatoire",
+            "Necessaire"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "MODIFIÉ. Les cinq statuts sont wajib, mustahabb, mubah, makruh, haram : « Halal » remplacé par « Mubah (permis) », Halal reste une variante acceptée."
+      }
+    },
+    {
+      "id": "ff-religion-14",
+      "category": "religion",
+      "difficulty": "facile",
+      "prompt": "Citez une prière de la journée",
+      "answers": [
+        {
+          "text": "Fajr",
+          "points": 25,
+          "variants": [
+            "Aube",
+            "Matin",
+            "Priere matin"
+          ]
+        },
+        {
+          "text": "Dhuhr",
+          "points": 22,
+          "variants": [
+            "Dohr",
+            "Midi",
+            "Priere midi"
+          ]
+        },
+        {
+          "text": "Asr",
+          "points": 20,
+          "variants": [
+            "Acer",
+            "Apres-midi",
+            "Priere apres midi"
+          ]
+        },
+        {
+          "text": "Maghrib",
+          "points": 18,
+          "variants": [
+            "Maghreb",
+            "Coucher soleil",
+            "Priere soir"
+          ]
+        },
+        {
+          "text": "Isha",
+          "points": 15,
+          "variants": [
+            "Icha",
+            "Nuit",
+            "Priere nuit"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "Conforme."
+      }
+    },
+    {
+      "id": "ff-religion-15",
+      "category": "religion",
+      "difficulty": "moyen",
+      "prompt": "Citez une invocation courante",
+      "answers": [
+        {
+          "text": "Bismillah",
+          "points": 35,
+          "variants": [
+            "Au nom Allah",
+            "Bismillah ar-rahman ar-rahim"
+          ]
+        },
+        {
+          "text": "Alhamdulillah",
+          "points": 30,
+          "variants": [
+            "Louange Allah",
+            "Al hamdoulillah"
+          ]
+        },
+        {
+          "text": "Inshallah",
+          "points": 20,
+          "variants": [
+            "Si Allah veut",
+            "Inch'Allah"
+          ]
+        },
+        {
+          "text": "Subhanallah",
+          "points": 10,
+          "variants": [
+            "Gloire Allah",
+            "Soubhanallah"
+          ]
+        },
+        {
+          "text": "Allahu Akbar",
+          "points": 5,
+          "variants": [
+            "Allah plus grand",
+            "Allahou akbar"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06",
+        "notes": "Conforme."
+      }
+    },
+    {
+      "id": "ff-ramadan-01",
+      "category": "ramadan",
+      "difficulty": "facile",
+      "prompt": "Citez un aliment pour rompre le jeûne",
+      "answers": [
+        {
+          "text": "Datte",
+          "points": 40,
+          "variants": [
+            "Dattes"
+          ]
+        },
+        {
+          "text": "Eau",
+          "points": 25
+        },
+        {
+          "text": "Lait",
+          "points": 15,
+          "variants": [
+            "Lben",
+            "Leben"
+          ]
+        },
+        {
+          "text": "Soupe",
+          "points": 12,
+          "variants": [
+            "Chorba",
+            "Harira"
+          ]
+        },
+        {
+          "text": "Fruit",
+          "points": 8,
+          "variants": [
+            "Fruits"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-ramadan-02",
+      "category": "ramadan",
+      "difficulty": "moyen",
+      "prompt": "Citez un plat du ftour",
+      "answers": [
+        {
+          "text": "Chorba",
+          "points": 30,
+          "variants": [
+            "Soupe",
+            "Chorba frik"
+          ]
+        },
+        {
+          "text": "Harira",
+          "points": 20
+        },
+        {
+          "text": "Bricks",
+          "points": 18,
+          "variants": [
+            "Brick",
+            "Bourek",
+            "Börek",
+            "Borek"
+          ]
+        },
+        {
+          "text": "Msemen",
+          "points": 12,
+          "variants": [
+            "Msemmen",
+            "Crêpe feuilletée"
+          ]
+        },
+        {
+          "text": "Pide",
+          "points": 10,
+          "variants": [
+            "Pain du ramadan",
+            "Ramazan pidesi"
+          ]
+        },
+        {
+          "text": "Salade",
+          "points": 10
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-ramadan-03",
+      "category": "ramadan",
+      "difficulty": "facile",
+      "prompt": "Citez quelque chose qu’on fait le jour de l’Aïd",
+      "answers": [
+        {
+          "text": "Prière de l’Aïd",
+          "points": 35,
+          "variants": [
+            "Prière",
+            "Aller à la mosquée",
+            "Mosquée"
+          ]
+        },
+        {
+          "text": "Rendre visite à la famille",
+          "points": 25,
+          "variants": [
+            "Visite",
+            "Famille",
+            "Voir la famille"
+          ]
+        },
+        {
+          "text": "Mettre de beaux habits",
+          "points": 15,
+          "variants": [
+            "Nouveaux habits",
+            "Vêtements",
+            "Habits neufs"
+          ]
+        },
+        {
+          "text": "Offrir des cadeaux",
+          "points": 15,
+          "variants": [
+            "Cadeaux",
+            "Argent",
+            "Eidiya"
+          ]
+        },
+        {
+          "text": "Bien manger",
+          "points": 10,
+          "variants": [
+            "Repas",
+            "Festin",
+            "Manger"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-ramadan-04",
+      "category": "ramadan",
+      "difficulty": "moyen",
+      "prompt": "Citez une bonne action du Ramadan",
+      "answers": [
+        {
+          "text": "Lire le Coran",
+          "points": 30,
+          "variants": [
+            "Coran",
+            "Lecture du Coran"
+          ]
+        },
+        {
+          "text": "Faire l’aumône",
+          "points": 25,
+          "variants": [
+            "Aumône",
+            "Sadaqa",
+            "Zakat",
+            "Charité"
+          ]
+        },
+        {
+          "text": "Prier les tarawih",
+          "points": 20,
+          "variants": [
+            "Tarawih",
+            "Taraweeh",
+            "Prière de nuit"
+          ]
+        },
+        {
+          "text": "Nourrir un jeûneur",
+          "points": 15,
+          "variants": [
+            "Inviter",
+            "Offrir le ftour",
+            "Iftar"
+          ]
+        },
+        {
+          "text": "Faire des invocations",
+          "points": 10,
+          "variants": [
+            "Doua",
+            "Invocation",
+            "Dua"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-ramadan-05",
+      "category": "ramadan",
+      "difficulty": "difficile",
+      "prompt": "Citez un mot lié au Ramadan",
+      "answers": [
+        {
+          "text": "Jeûne",
+          "points": 22,
+          "variants": [
+            "Sawm",
+            "Siyam"
+          ]
+        },
+        {
+          "text": "Ftour",
+          "points": 18,
+          "variants": [
+            "Iftar",
+            "Rupture du jeûne"
+          ]
+        },
+        {
+          "text": "Shour",
+          "points": 15,
+          "variants": [
+            "Suhur",
+            "Sahour",
+            "Sahur",
+            "Sahoor"
+          ]
+        },
+        {
+          "text": "Tarawih",
+          "points": 13,
+          "variants": [
+            "Taraweeh"
+          ]
+        },
+        {
+          "text": "Laylat al-Qadr",
+          "points": 12,
+          "variants": [
+            "Nuit du destin",
+            "Qadr",
+            "Nuit du Qadr"
+          ]
+        },
+        {
+          "text": "Croissant de lune",
+          "points": 10,
+          "variants": [
+            "Lune",
+            "Hilal"
+          ]
+        },
+        {
+          "text": "Zakat al-Fitr",
+          "points": 10,
+          "variants": [
+            "Zakat",
+            "Fitra"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-ecole-01",
+      "category": "ecole",
+      "difficulty": "facile",
+      "prompt": "Citez une fourniture scolaire",
+      "answers": [
+        {
+          "text": "Stylo",
+          "points": 30,
+          "variants": [
+            "Stylos",
+            "Bic"
+          ]
+        },
+        {
+          "text": "Cahier",
+          "points": 25,
+          "variants": [
+            "Cahiers"
+          ]
+        },
+        {
+          "text": "Trousse",
+          "points": 15
+        },
+        {
+          "text": "Règle",
+          "points": 15
+        },
+        {
+          "text": "Gomme",
+          "points": 15
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-ecole-02",
+      "category": "ecole",
+      "difficulty": "facile",
+      "prompt": "Citez quelque chose dans une salle de classe",
+      "answers": [
+        {
+          "text": "Tableau",
+          "points": 35,
+          "variants": [
+            "Tableau noir",
+            "Tableau blanc"
+          ]
+        },
+        {
+          "text": "Table",
+          "points": 20,
+          "variants": [
+            "Bureau",
+            "Pupitre"
+          ]
+        },
+        {
+          "text": "Chaise",
+          "points": 18
+        },
+        {
+          "text": "Cartable",
+          "points": 15,
+          "variants": [
+            "Sac",
+            "Sac à dos"
+          ]
+        },
+        {
+          "text": "Horloge",
+          "points": 12,
+          "variants": [
+            "Pendule"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-ecole-03",
+      "category": "ecole",
+      "difficulty": "moyen",
+      "prompt": "Citez une excuse pour un devoir pas fait",
+      "answers": [
+        {
+          "text": "J’ai oublié",
+          "points": 35,
+          "variants": [
+            "Oublié",
+            "Oubli"
+          ]
+        },
+        {
+          "text": "J’étais malade",
+          "points": 25,
+          "variants": [
+            "Malade"
+          ]
+        },
+        {
+          "text": "Mon petit frère l’a déchiré",
+          "points": 15,
+          "variants": [
+            "Petit frère",
+            "Déchiré"
+          ]
+        },
+        {
+          "text": "Je n’ai pas compris",
+          "points": 15,
+          "variants": [
+            "Pas compris"
+          ]
+        },
+        {
+          "text": "Panne d’internet",
+          "points": 10,
+          "variants": [
+            "Internet",
+            "Wifi"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-ecole-04",
+      "category": "ecole",
+      "difficulty": "moyen",
+      "prompt": "Citez une langue apprise à l’école",
+      "answers": [
+        {
+          "text": "Anglais",
+          "points": 45
+        },
+        {
+          "text": "Espagnol",
+          "points": 25
+        },
+        {
+          "text": "Allemand",
+          "points": 15
+        },
+        {
+          "text": "Arabe",
+          "points": 10
+        },
+        {
+          "text": "Italien",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-ecole-05",
+      "category": "ecole",
+      "difficulty": "difficile",
+      "prompt": "Citez un diplôme ou un examen",
+      "answers": [
+        {
+          "text": "Bac",
+          "points": 35,
+          "variants": [
+            "Baccalauréat"
+          ]
+        },
+        {
+          "text": "Brevet",
+          "points": 25
+        },
+        {
+          "text": "Permis de conduire",
+          "points": 15,
+          "variants": [
+            "Permis"
+          ]
+        },
+        {
+          "text": "Licence",
+          "points": 15
+        },
+        {
+          "text": "Master",
+          "points": 10
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-16",
+      "category": "general",
+      "difficulty": "facile",
+      "prompt": "Citez une couleur",
+      "answers": [
+        {
+          "text": "Rouge",
+          "points": 30
+        },
+        {
+          "text": "Bleu",
+          "points": 28
+        },
+        {
+          "text": "Vert",
+          "points": 18
+        },
+        {
+          "text": "Jaune",
+          "points": 14
+        },
+        {
+          "text": "Noir",
+          "points": 10
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-general-17",
+      "category": "general",
+      "difficulty": "difficile",
+      "prompt": "Citez une invention qui a changé le monde",
+      "answers": [
+        {
+          "text": "Internet",
+          "points": 25
+        },
+        {
+          "text": "Électricité",
+          "points": 20,
+          "variants": [
+            "Ampoule"
+          ]
+        },
+        {
+          "text": "Roue",
+          "points": 18
+        },
+        {
+          "text": "Téléphone",
+          "points": 14,
+          "variants": [
+            "Smartphone",
+            "Portable"
+          ]
+        },
+        {
+          "text": "Imprimerie",
+          "points": 12
+        },
+        {
+          "text": "Voiture",
+          "points": 11,
+          "variants": [
+            "Automobile"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-alimentation-13",
+      "category": "alimentation",
+      "difficulty": "moyen",
+      "prompt": "Citez une pâtisserie orientale",
+      "answers": [
+        {
+          "text": "Baklava",
+          "points": 35,
+          "variants": [
+            "Baklawa"
+          ]
+        },
+        {
+          "text": "Corne de gazelle",
+          "points": 20,
+          "variants": [
+            "Cornes de gazelle"
+          ]
+        },
+        {
+          "text": "Kunefe",
+          "points": 15,
+          "variants": [
+            "Knafeh",
+            "Kunafa",
+            "Künefe",
+            "Konafa"
+          ]
+        },
+        {
+          "text": "Makrout",
+          "points": 15,
+          "variants": [
+            "Makroud"
+          ]
+        },
+        {
+          "text": "Chebakia",
+          "points": 15,
+          "variants": [
+            "Chebakiya"
+          ]
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-travail-11",
+      "category": "travail",
+      "difficulty": "facile",
+      "prompt": "Citez un métier qui porte un uniforme",
+      "answers": [
+        {
+          "text": "Policier",
+          "points": 30,
+          "variants": [
+            "Police"
+          ]
+        },
+        {
+          "text": "Pompier",
+          "points": 25
+        },
+        {
+          "text": "Infirmier",
+          "points": 15,
+          "variants": [
+            "Infirmière"
+          ]
+        },
+        {
+          "text": "Militaire",
+          "points": 15,
+          "variants": [
+            "Soldat"
+          ]
+        },
+        {
+          "text": "Pilote",
+          "points": 15
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-loisirs-13",
+      "category": "loisirs",
+      "difficulty": "difficile",
+      "prompt": "Citez un sport olympique d’hiver",
+      "answers": [
+        {
+          "text": "Ski",
+          "points": 35,
+          "variants": [
+            "Ski alpin"
+          ]
+        },
+        {
+          "text": "Patinage",
+          "points": 20,
+          "variants": [
+            "Patinage artistique"
+          ]
+        },
+        {
+          "text": "Snowboard",
+          "points": 18
+        },
+        {
+          "text": "Hockey sur glace",
+          "points": 15,
+          "variants": [
+            "Hockey"
+          ]
+        },
+        {
+          "text": "Biathlon",
+          "points": 12
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-famille-11",
+      "category": "famille",
+      "difficulty": "difficile",
+      "prompt": "Citez une phrase que disent les grands-parents",
+      "answers": [
+        {
+          "text": "De mon temps",
+          "points": 30,
+          "variants": [
+            "À mon époque"
+          ]
+        },
+        {
+          "text": "Tu as mangé ?",
+          "points": 25,
+          "variants": [
+            "Mange",
+            "Tu as faim"
+          ]
+        },
+        {
+          "text": "Comme tu as grandi",
+          "points": 20,
+          "variants": [
+            "Tu as grandi"
+          ]
+        },
+        {
+          "text": "Couvre-toi",
+          "points": 15,
+          "variants": [
+            "Mets un pull"
+          ]
+        },
+        {
+          "text": "Fais attention",
+          "points": 10
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-voyages-11",
+      "category": "voyages",
+      "difficulty": "moyen",
+      "prompt": "Citez une ville de Turquie",
+      "answers": [
+        {
+          "text": "Istanbul",
+          "points": 40
+        },
+        {
+          "text": "Ankara",
+          "points": 20
+        },
+        {
+          "text": "Izmir",
+          "points": 15
+        },
+        {
+          "text": "Antalya",
+          "points": 15
+        },
+        {
+          "text": "Bursa",
+          "points": 10
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-voyages-12",
+      "category": "voyages",
+      "difficulty": "difficile",
+      "prompt": "Citez un pays d’Asie",
+      "answers": [
+        {
+          "text": "Chine",
+          "points": 25
+        },
+        {
+          "text": "Japon",
+          "points": 22
+        },
+        {
+          "text": "Inde",
+          "points": 18
+        },
+        {
+          "text": "Turquie",
+          "points": 12
+        },
+        {
+          "text": "Indonésie",
+          "points": 10
+        },
+        {
+          "text": "Corée",
+          "points": 8,
+          "variants": [
+            "Corée du Sud"
+          ]
+        },
+        {
+          "text": "Arabie saoudite",
+          "points": 5
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-technologie-09",
+      "category": "technologie",
+      "difficulty": "facile",
+      "prompt": "Citez un objet connecté",
+      "answers": [
+        {
+          "text": "Téléphone",
+          "points": 35,
+          "variants": [
+            "Smartphone",
+            "Portable"
+          ]
+        },
+        {
+          "text": "Montre",
+          "points": 20,
+          "variants": [
+            "Montre connectée"
+          ]
+        },
+        {
+          "text": "Télévision",
+          "points": 20,
+          "variants": [
+            "TV",
+            "Télé"
+          ]
+        },
+        {
+          "text": "Enceinte",
+          "points": 15,
+          "variants": [
+            "Enceinte connectée"
+          ]
+        },
+        {
+          "text": "Tablette",
+          "points": 10
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-technologie-10",
+      "category": "technologie",
+      "difficulty": "difficile",
+      "prompt": "Citez un langage informatique",
+      "answers": [
+        {
+          "text": "Python",
+          "points": 25
+        },
+        {
+          "text": "JavaScript",
+          "points": 22,
+          "variants": [
+            "JS"
+          ]
+        },
+        {
+          "text": "Java",
+          "points": 18
+        },
+        {
+          "text": "C",
+          "points": 15,
+          "variants": [
+            "Langage C"
+          ]
+        },
+        {
+          "text": "PHP",
+          "points": 10
+        },
+        {
+          "text": "HTML",
+          "points": 10
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-animaux-11",
+      "category": "animaux",
+      "difficulty": "facile",
+      "prompt": "Citez un animal de la savane",
+      "answers": [
+        {
+          "text": "Lion",
+          "points": 30
+        },
+        {
+          "text": "Girafe",
+          "points": 22
+        },
+        {
+          "text": "Éléphant",
+          "points": 20
+        },
+        {
+          "text": "Zèbre",
+          "points": 15
+        },
+        {
+          "text": "Guépard",
+          "points": 13
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "ff-religion-16",
+      "category": "religion",
+      "difficulty": "facile",
+      "prompt": "Citez une ville sainte de l’islam",
+      "answers": [
+        {
+          "text": "La Mecque",
+          "points": 50,
+          "variants": [
+            "Mecque",
+            "Makkah"
+          ]
+        },
+        {
+          "text": "Médine",
+          "points": 35,
+          "variants": [
+            "Madinah"
+          ]
+        },
+        {
+          "text": "Jérusalem",
+          "points": 15,
+          "variants": [
+            "Al-Quds",
+            "Qods"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-religion-17",
+      "category": "religion",
+      "difficulty": "moyen",
+      "prompt": "Citez un membre de la famille du Prophète ﷺ",
+      "answers": [
+        {
+          "text": "Khadija",
+          "points": 25
+        },
+        {
+          "text": "Fatima",
+          "points": 25,
+          "variants": [
+            "Fatima az-Zahra"
+          ]
+        },
+        {
+          "text": "Ali",
+          "points": 20
+        },
+        {
+          "text": "Hassan",
+          "points": 15,
+          "variants": [
+            "Al-Hassan"
+          ]
+        },
+        {
+          "text": "Hussein",
+          "points": 15,
+          "variants": [
+            "Al-Hussein",
+            "Houssein"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-religion-18",
+      "category": "religion",
+      "difficulty": "difficile",
+      "prompt": "Citez une étape du hajj",
+      "answers": [
+        {
+          "text": "Tawaf",
+          "points": 25,
+          "variants": [
+            "Tourner autour de la Kaaba"
+          ]
+        },
+        {
+          "text": "Arafat",
+          "points": 22,
+          "variants": [
+            "Mont Arafat",
+            "Station à Arafat"
+          ]
+        },
+        {
+          "text": "Sa‘i",
+          "points": 18,
+          "variants": [
+            "Safa et Marwa",
+            "Sai",
+            "Say"
+          ]
+        },
+        {
+          "text": "Lapidation",
+          "points": 15,
+          "variants": [
+            "Jamarat",
+            "Lancer de pierres"
+          ]
+        },
+        {
+          "text": "Muzdalifa",
+          "points": 10,
+          "variants": [
+            "Mouzdalifa"
+          ]
+        },
+        {
+          "text": "Ihram",
+          "points": 10,
+          "variants": [
+            "Sacralisation"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-religion-19",
+      "category": "religion",
+      "difficulty": "difficile",
+      "prompt": "Citez un animal qui donne son nom à une sourate",
+      "answers": [
+        {
+          "text": "Vache",
+          "points": 30,
+          "variants": [
+            "Al-Baqara",
+            "Baqara"
+          ]
+        },
+        {
+          "text": "Éléphant",
+          "points": 20,
+          "variants": [
+            "Al-Fil",
+            "Fil"
+          ]
+        },
+        {
+          "text": "Abeille",
+          "points": 20,
+          "variants": [
+            "An-Nahl",
+            "Nahl"
+          ]
+        },
+        {
+          "text": "Fourmi",
+          "points": 15,
+          "variants": [
+            "An-Naml",
+            "Naml"
+          ]
+        },
+        {
+          "text": "Araignée",
+          "points": 15,
+          "variants": [
+            "Al-Ankabut",
+            "Ankabout"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    }
+  ]
+}

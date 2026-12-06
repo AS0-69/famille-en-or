@@ -1,0 +1,2984 @@
+{
+  "version": 2,
+  "description": "Banque du quiz classique. Les choix sont mélangés à la génération ; `correct` est l’index de la bonne réponse. Les questions avec `clues` servent à la variante « indices ».",
+  "categories": [
+    {
+      "id": "culture-generale",
+      "name": "Culture générale",
+      "emoji": "🎯",
+      "religious": false
+    },
+    {
+      "id": "histoire",
+      "name": "Histoire",
+      "emoji": "🏛️",
+      "religious": false
+    },
+    {
+      "id": "geographie",
+      "name": "Géographie",
+      "emoji": "🌍",
+      "religious": false
+    },
+    {
+      "id": "sciences",
+      "name": "Sciences",
+      "emoji": "🔬",
+      "religious": false
+    },
+    {
+      "id": "sport",
+      "name": "Sport",
+      "emoji": "⚽",
+      "religious": false
+    },
+    {
+      "id": "vie-quotidienne",
+      "name": "Vie quotidienne",
+      "emoji": "🏡",
+      "religious": false
+    },
+    {
+      "id": "islam",
+      "name": "Islam",
+      "emoji": "🕌",
+      "religious": true
+    },
+    {
+      "id": "hadiths",
+      "name": "Hadiths essentiels",
+      "emoji": "📖",
+      "religious": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "culture-generale-001",
+      "category": "culture-generale",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Combien de jours compte une semaine ?",
+      "choices": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-002",
+      "category": "culture-generale",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Bleu + jaune donnent quelle couleur ?",
+      "choices": [
+        "Vert",
+        "Orange",
+        "Marron",
+        "Violet"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-003",
+      "category": "culture-generale",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Combien de mois compte une année ?",
+      "choices": [
+        "10",
+        "11",
+        "13",
+        "12"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-004",
+      "category": "culture-generale",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Combien de minutes dans une heure ?",
+      "choices": [
+        "60",
+        "100",
+        "30",
+        "90"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-005",
+      "category": "culture-generale",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel animal est le roi de la savane ?",
+      "choices": [
+        "L’éléphant",
+        "Le lion",
+        "Le zèbre",
+        "La girafe"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-006",
+      "category": "culture-generale",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Une semaine compte 8 jours.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-007",
+      "category": "culture-generale",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de côtés a un hexagone ?",
+      "choices": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-008",
+      "category": "culture-generale",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de minutes compte une journée ?",
+      "choices": [
+        "1 440",
+        "1 240",
+        "1 600",
+        "3 600"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-009",
+      "category": "culture-generale",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de couleurs a un arc-en-ciel ?",
+      "choices": [
+        "8",
+        "7",
+        "5",
+        "6"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-010",
+      "category": "culture-generale",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de lettres compte l’alphabet ?",
+      "choices": [
+        "25",
+        "28",
+        "24",
+        "26"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-011",
+      "category": "culture-generale",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel est l’animal terrestre le plus rapide ?",
+      "choices": [
+        "Le guépard",
+        "Le cheval",
+        "L’antilope",
+        "Le lion"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-012",
+      "category": "culture-generale",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien d’os a le squelette d’un adulte ?",
+      "choices": [
+        "186",
+        "206",
+        "306",
+        "226"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-013",
+      "category": "culture-generale",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel métal est liquide à température ambiante ?",
+      "choices": [
+        "L’étain",
+        "Le plomb",
+        "Le mercure",
+        "Le zinc"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-014",
+      "category": "culture-generale",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien d’arêtes a un cube ?",
+      "choices": [
+        "8",
+        "10",
+        "6",
+        "12"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-015",
+      "category": "culture-generale",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel est le plus grand organe du corps humain ?",
+      "choices": [
+        "La peau",
+        "L’intestin",
+        "Le cerveau",
+        "Le foie"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-016",
+      "category": "culture-generale",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien de secondes dans une heure ?",
+      "choices": [
+        "360",
+        "1 440",
+        "3 600",
+        "6 000"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-017",
+      "category": "culture-generale",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "L’éléphant",
+        "Le cheval",
+        "Le chameau",
+        "La girafe"
+      ],
+      "correct": 2,
+      "clues": [
+        "Je suis un animal du désert.",
+        "Je peux rester longtemps sans boire.",
+        "J’ai une ou deux bosses."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-018",
+      "category": "culture-generale",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "L’Arc de triomphe",
+        "Notre-Dame",
+        "Le Sacré-Cœur",
+        "La tour Eiffel"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis un monument de Paris.",
+        "Je mesure environ 330 mètres.",
+        "On m’a construite pour l’Exposition universelle de 1889."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-001",
+      "category": "histoire",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Qui a marché le premier sur la Lune ?",
+      "choices": [
+        "Neil Armstrong",
+        "Youri Gagarine",
+        "Buzz Aldrin",
+        "Thomas Pesquet"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-002",
+      "category": "histoire",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Qui a construit les pyramides de Gizeh ?",
+      "choices": [
+        "Les Romains",
+        "Les Mayas",
+        "Les Grecs",
+        "Les Égyptiens"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-003",
+      "category": "histoire",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Comment appelait-on les rois d’Égypte ?",
+      "choices": [
+        "Les tsars",
+        "Les empereurs",
+        "Les pharaons",
+        "Les sultans"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-004",
+      "category": "histoire",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel monument date de l’Exposition de 1889 ?",
+      "choices": [
+        "Le Louvre",
+        "La tour Eiffel",
+        "L’Arc de triomphe",
+        "Notre-Dame"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-005",
+      "category": "histoire",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "En quelle année a-t-on marché sur la Lune ?",
+      "choices": [
+        "1969",
+        "1959",
+        "1979",
+        "1989"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-006",
+      "category": "histoire",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "En quelle année est tombé le mur de Berlin ?",
+      "choices": [
+        "1979",
+        "1991",
+        "1961",
+        "1989"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-007",
+      "category": "histoire",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui a écrit le « Canon de la médecine » ?",
+      "choices": [
+        "Ibn Sina (Avicenne)",
+        "Ibn Battuta",
+        "Al-Idrissi",
+        "Ibn Khaldoun"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-008",
+      "category": "histoire",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Le mot « algorithme » vient de quel savant ?",
+      "choices": [
+        "Al-Biruni",
+        "Al-Farabi",
+        "Al-Khwarizmi",
+        "Ibn al-Haytham"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-009",
+      "category": "histoire",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui a conquis Constantinople en 1453 ?",
+      "choices": [
+        "Mehmed II",
+        "Saladin",
+        "Soliman le Magnifique",
+        "Haroun al-Rachid"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-010",
+      "category": "histoire",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "En quelle année a commencé la Révolution française ?",
+      "choices": [
+        "1789",
+        "1815",
+        "1756",
+        "1792"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-011",
+      "category": "histoire",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "En quelle année a fini la Seconde Guerre mondiale ?",
+      "choices": [
+        "1944",
+        "1946",
+        "1939",
+        "1945"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-012",
+      "category": "histoire",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui a repris Jérusalem aux croisés en 1187 ?",
+      "choices": [
+        "Saladin",
+        "Baybars",
+        "Mehmed II",
+        "Nur ad-Din"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-013",
+      "category": "histoire",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quelle était la capitale des Omeyyades d’Espagne ?",
+      "choices": [
+        "Grenade",
+        "Cordoue",
+        "Tolède",
+        "Séville"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-014",
+      "category": "histoire",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui a bâti la mosquée Süleymaniye à Istanbul ?",
+      "choices": [
+        "Mimar Sinan",
+        "Davud Ağa",
+        "Hayreddin",
+        "Sedefkâr Mehmed Ağa"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-015",
+      "category": "histoire",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel savant andalou est un pionnier de la chirurgie ?",
+      "choices": [
+        "Ibn Battuta",
+        "Al-Idrissi",
+        "Ibn Rushd",
+        "Al-Zahrawi (Abulcasis)"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-016",
+      "category": "histoire",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel voyageur né à Tanger a parcouru le monde au XIVe siècle ?",
+      "choices": [
+        "Ibn Khaldoun",
+        "Marco Polo",
+        "Ibn Battuta",
+        "Al-Biruni"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-017",
+      "category": "histoire",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Soliman le Magnifique",
+        "Mehmed II",
+        "Osman Ier",
+        "Selim Ier"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je suis un sultan ottoman.",
+        "J’ai pris Constantinople à 21 ans.",
+        "On me surnomme Fatih, le Conquérant."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-018",
+      "category": "histoire",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Ibn Sina",
+        "Al-Razi",
+        "Al-Farabi",
+        "Ibn Rushd"
+      ],
+      "correct": 0,
+      "clues": [
+        "Je suis né près de Boukhara au Xe siècle.",
+        "J’ai écrit le Canon de la médecine.",
+        "En Occident, on m’appelle Avicenne."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-019",
+      "category": "histoire",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Grenade",
+        "Séville",
+        "Tolède",
+        "Cordoue"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis une ville d’Andalousie.",
+        "Ma grande mosquée est devenue une cathédrale.",
+        "J’étais la capitale des Omeyyades d’Espagne."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-001",
+      "category": "geographie",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quelle est la capitale de la France ?",
+      "choices": [
+        "Marseille",
+        "Lyon",
+        "Paris",
+        "Bordeaux"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-002",
+      "category": "geographie",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Sur quel continent se trouve l’Égypte ?",
+      "choices": [
+        "L’Europe",
+        "L’Amérique",
+        "L’Asie",
+        "L’Afrique"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-003",
+      "category": "geographie",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel pays a pour capitale Rome ?",
+      "choices": [
+        "L’Italie",
+        "Le Portugal",
+        "La Grèce",
+        "L’Espagne"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-004",
+      "category": "geographie",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Dans quel pays se trouve Istanbul ?",
+      "choices": [
+        "La Grèce",
+        "La Turquie",
+        "Le Maroc",
+        "L’Égypte"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-005",
+      "category": "geographie",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel fleuve traverse Le Caire ?",
+      "choices": [
+        "Le Tigre",
+        "L’Euphrate",
+        "Le Nil",
+        "Le Jourdain"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-006",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quelle est la capitale du Maroc ?",
+      "choices": [
+        "Marrakech",
+        "Fès",
+        "Casablanca",
+        "Rabat"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-007",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel est le plus grand désert chaud du monde ?",
+      "choices": [
+        "Le Sahara",
+        "L’Atacama",
+        "Le Kalahari",
+        "Le Gobi"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-008",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Dans quelle ville se trouve la Mosquée bleue ?",
+      "choices": [
+        "Ankara",
+        "Istanbul",
+        "Damas",
+        "Le Caire"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-009",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quelle est la capitale de la Turquie ?",
+      "choices": [
+        "Izmir",
+        "Istanbul",
+        "Ankara",
+        "Bursa"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-010",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Dans quel département est Villefranche-sur-Saône ?",
+      "choices": [
+        "Le Rhône",
+        "La Loire",
+        "La Saône-et-Loire",
+        "L’Ain"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-011",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel est le plus long fleuve de France ?",
+      "choices": [
+        "La Seine",
+        "Le Rhône",
+        "La Garonne",
+        "La Loire"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-012",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel est le plus haut sommet du monde ?",
+      "choices": [
+        "Le Kilimandjaro",
+        "Le mont Blanc",
+        "L’Everest",
+        "L’Aconcagua"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-013",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "La Seine traverse Lyon.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Lyon est traversée par le Rhône et la Saône.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-014",
+      "category": "geographie",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quelle est la capitale du Canada ?",
+      "choices": [
+        "Ottawa",
+        "Montréal",
+        "Vancouver",
+        "Toronto"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-015",
+      "category": "geographie",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Dans quel pays se trouve le mont Ararat ?",
+      "choices": [
+        "L’Arménie",
+        "L’Iran",
+        "La Géorgie",
+        "La Turquie"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-016",
+      "category": "geographie",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel détroit sépare l’Espagne du Maroc ?",
+      "choices": [
+        "Gibraltar",
+        "Le Bosphore",
+        "Ormuz",
+        "Messine"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-017",
+      "category": "geographie",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel détroit traverse Istanbul ?",
+      "choices": [
+        "Messine",
+        "Le Bosphore",
+        "Gibraltar",
+        "Ormuz"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-018",
+      "category": "geographie",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel est le plus grand pays d’Afrique ?",
+      "choices": [
+        "L’Algérie",
+        "La RD Congo",
+        "La Libye",
+        "Le Soudan"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-019",
+      "category": "geographie",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel est le plus long fleuve d’Afrique ?",
+      "choices": [
+        "Le Congo",
+        "Le Niger",
+        "Le Zambèze",
+        "Le Nil"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-020",
+      "category": "geographie",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel est ce pays ?",
+      "choices": [
+        "L’Algérie",
+        "L’Égypte",
+        "La Tunisie",
+        "Le Maroc"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis un pays d’Afrique du Nord.",
+        "Je borde l’Atlantique et la Méditerranée.",
+        "Ma capitale est Rabat."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-021",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quelle est cette ville ?",
+      "choices": [
+        "Athènes",
+        "Le Caire",
+        "Istanbul",
+        "Ankara"
+      ],
+      "correct": 2,
+      "clues": [
+        "Je suis à cheval sur deux continents.",
+        "Le Bosphore me traverse.",
+        "On m’appelait Constantinople."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-022",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel est ce fleuve ?",
+      "choices": [
+        "Le Congo",
+        "Le Zambèze",
+        "Le Nil",
+        "Le Niger"
+      ],
+      "correct": 2,
+      "clues": [
+        "Je traverse plusieurs pays d’Afrique.",
+        "Les pharaons vivaient sur mes rives.",
+        "Je traverse Le Caire."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-001",
+      "category": "sciences",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quelle planète surnomme-t-on la planète rouge ?",
+      "choices": [
+        "Mars",
+        "Jupiter",
+        "Mercure",
+        "Vénus"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-002",
+      "category": "sciences",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Combien de pattes a une araignée ?",
+      "choices": [
+        "6",
+        "8",
+        "4",
+        "10"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-003",
+      "category": "sciences",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Combien de pattes a un insecte ?",
+      "choices": [
+        "6",
+        "8",
+        "4",
+        "10"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-004",
+      "category": "sciences",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel gaz respirons-nous pour vivre ?",
+      "choices": [
+        "L’azote",
+        "L’hélium",
+        "Le gaz carbonique",
+        "L’oxygène"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-005",
+      "category": "sciences",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "À quelle température l’eau gèle-t-elle ?",
+      "choices": [
+        "0 °C",
+        "−10 °C",
+        "4 °C",
+        "10 °C"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-006",
+      "category": "sciences",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Le Soleil est une étoile.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-007",
+      "category": "sciences",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quelle planète est la plus proche du Soleil ?",
+      "choices": [
+        "Mars",
+        "Vénus",
+        "Mercure",
+        "La Terre"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-008",
+      "category": "sciences",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de planètes compte le système solaire ?",
+      "choices": [
+        "7",
+        "10",
+        "9",
+        "8"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-009",
+      "category": "sciences",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quelle est la formule de l’eau ?",
+      "choices": [
+        "H₂O",
+        "NaCl",
+        "O₂",
+        "CO₂"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-010",
+      "category": "sciences",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "À combien de degrés l’eau bout-elle ?",
+      "choices": [
+        "120 °C",
+        "90 °C",
+        "100 °C",
+        "80 °C"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-011",
+      "category": "sciences",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quelle est la plus grande planète du système solaire ?",
+      "choices": [
+        "Saturne",
+        "La Terre",
+        "Jupiter",
+        "Neptune"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-012",
+      "category": "sciences",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel savant a étudié l’optique au Caire au XIe siècle ?",
+      "choices": [
+        "Ibn al-Haytham",
+        "Al-Razi",
+        "Ibn Sina",
+        "Al-Khwarizmi"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-013",
+      "category": "sciences",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel est le symbole chimique du fer ?",
+      "choices": [
+        "Ir",
+        "F",
+        "Fr",
+        "Fe"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-014",
+      "category": "sciences",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel est le symbole chimique de l’or ?",
+      "choices": [
+        "Ag",
+        "Or",
+        "Au",
+        "Go"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-015",
+      "category": "sciences",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien de chromosomes a une cellule humaine ?",
+      "choices": [
+        "23",
+        "46",
+        "48",
+        "44"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-016",
+      "category": "sciences",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quelle est la vitesse de la lumière ?",
+      "choices": [
+        "300 000 km/s",
+        "3 millions de km/s",
+        "3 000 km/s",
+        "30 000 km/s"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-017",
+      "category": "sciences",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel organe produit l’insuline ?",
+      "choices": [
+        "Les reins",
+        "L’estomac",
+        "Le foie",
+        "Le pancréas"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-018",
+      "category": "sciences",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien de temps met la lumière du Soleil pour nous atteindre ?",
+      "choices": [
+        "Environ 8 minutes",
+        "Environ 1 heure",
+        "Environ 8 secondes",
+        "Environ 1 jour"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-019",
+      "category": "sciences",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel est cet organe ?",
+      "choices": [
+        "Le foie",
+        "Le cerveau",
+        "Le cœur",
+        "Les poumons"
+      ],
+      "correct": 2,
+      "clues": [
+        "Je suis un organe vital.",
+        "Je bats environ 70 fois par minute au repos.",
+        "Je pompe le sang."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-020",
+      "category": "sciences",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quelle est cette planète ?",
+      "choices": [
+        "Neptune",
+        "Jupiter",
+        "Saturne",
+        "Mars"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je suis une planète gazeuse.",
+        "Je suis la plus grosse du système solaire.",
+        "Ma grande tache rouge est une tempête."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-001",
+      "category": "sport",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Combien de joueurs a une équipe de foot sur le terrain ?",
+      "choices": [
+        "10",
+        "12",
+        "9",
+        "11"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-002",
+      "category": "sport",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Dans quel sport marque-t-on dans un panier ?",
+      "choices": [
+        "Le basket",
+        "Le volley",
+        "Le handball",
+        "Le rugby"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-003",
+      "category": "sport",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quelle forme a un ballon de rugby ?",
+      "choices": [
+        "Ronde",
+        "Triangulaire",
+        "Ovale",
+        "Carrée"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-004",
+      "category": "sport",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel sport se pratique sur un tatami ?",
+      "choices": [
+        "Le judo",
+        "Le cyclisme",
+        "La natation",
+        "Le tennis"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-005",
+      "category": "sport",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de joueurs a une équipe de basket sur le terrain ?",
+      "choices": [
+        "6",
+        "4",
+        "7",
+        "5"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-006",
+      "category": "sport",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Les Jeux olympiques d’été ont lieu tous les…",
+      "choices": [
+        "4 ans",
+        "3 ans",
+        "2 ans",
+        "5 ans"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-007",
+      "category": "sport",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de joueurs a une équipe de volley sur le terrain ?",
+      "choices": [
+        "5",
+        "9",
+        "6",
+        "7"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-008",
+      "category": "sport",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien dure un match de foot, sans prolongations ?",
+      "choices": [
+        "90 minutes",
+        "120 minutes",
+        "100 minutes",
+        "80 minutes"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-009",
+      "category": "sport",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Dans quel sport dit-on « jeu, set et match » ?",
+      "choices": [
+        "Le judo",
+        "La boxe",
+        "Le golf",
+        "Le tennis"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-010",
+      "category": "sport",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quelle distance court-on dans un marathon ?",
+      "choices": [
+        "40 km",
+        "42,195 km",
+        "21,1 km",
+        "45 km"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-011",
+      "category": "sport",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien de joueurs a une équipe de handball sur le terrain ?",
+      "choices": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-012",
+      "category": "sport",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quelle ville a accueilli les Jeux olympiques de 2024 ?",
+      "choices": [
+        "Tokyo",
+        "Los Angeles",
+        "Londres",
+        "Paris"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-013",
+      "category": "sport",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui a gagné la Coupe du monde de football 2018 ?",
+      "choices": [
+        "La France",
+        "L’Allemagne",
+        "Le Brésil",
+        "La Croatie"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-014",
+      "category": "sport",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien de trous compte un parcours de golf ?",
+      "choices": [
+        "9",
+        "18",
+        "21",
+        "12"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-015",
+      "category": "sport",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "À quelle hauteur est un panier de basket ?",
+      "choices": [
+        "3,50 m",
+        "2,50 m",
+        "3,05 m",
+        "2,80 m"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-016",
+      "category": "sport",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel est ce sport ?",
+      "choices": [
+        "Le handball",
+        "Le water-polo",
+        "Le football américain",
+        "Le rugby"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis un sport d’équipe.",
+        "On me joue avec un ballon ovale.",
+        "Chaque équipe aligne quinze joueurs."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-017",
+      "category": "sport",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel est ce sport ?",
+      "choices": [
+        "Le judo",
+        "Le taekwondo",
+        "Le sumo",
+        "Le karaté"
+      ],
+      "correct": 0,
+      "clues": [
+        "Je suis un sport de combat.",
+        "Je suis né au Japon.",
+        "Mon nom veut dire « la voie de la souplesse »."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-001",
+      "category": "vie-quotidienne",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel appareil garde les aliments au frais ?",
+      "choices": [
+        "Le four",
+        "Le réfrigérateur",
+        "Le lave-vaisselle",
+        "Le micro-ondes"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-002",
+      "category": "vie-quotidienne",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Combien d’heures compte une journée ?",
+      "choices": [
+        "24",
+        "20",
+        "48",
+        "12"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-003",
+      "category": "vie-quotidienne",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "De quelle couleur est le feu qui autorise à passer ?",
+      "choices": [
+        "Rouge",
+        "Orange",
+        "Bleu",
+        "Vert"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-004",
+      "category": "vie-quotidienne",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Avec quoi mange-t-on la soupe ?",
+      "choices": [
+        "Une cuillère",
+        "Une fourchette",
+        "Un couteau",
+        "Des baguettes"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-005",
+      "category": "vie-quotidienne",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de centimes dans un euro ?",
+      "choices": [
+        "10",
+        "100",
+        "1 000",
+        "50"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-006",
+      "category": "vie-quotidienne",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel numéro appeler pour le SAMU ?",
+      "choices": [
+        "15",
+        "18",
+        "115",
+        "17"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-007",
+      "category": "vie-quotidienne",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de grammes dans un kilo ?",
+      "choices": [
+        "100",
+        "500",
+        "10 000",
+        "1 000"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-008",
+      "category": "vie-quotidienne",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de jours compte une année bissextile ?",
+      "choices": [
+        "364",
+        "365",
+        "366",
+        "367"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-009",
+      "category": "vie-quotidienne",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de semaines compte une année ?",
+      "choices": [
+        "48",
+        "52",
+        "56",
+        "50"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-010",
+      "category": "vie-quotidienne",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Sur quel arbre pousse la datte ?",
+      "choices": [
+        "Le figuier",
+        "Le cocotier",
+        "L’olivier",
+        "Le palmier"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-011",
+      "category": "vie-quotidienne",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien de litres dans un mètre cube ?",
+      "choices": [
+        "10",
+        "10 000",
+        "1 000",
+        "100"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-012",
+      "category": "vie-quotidienne",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien de chiffres a un numéro de téléphone français ?",
+      "choices": [
+        "11",
+        "10",
+        "9",
+        "8"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-013",
+      "category": "vie-quotidienne",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel est le numéro d’urgence européen ?",
+      "choices": [
+        "112",
+        "911",
+        "999",
+        "115"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-014",
+      "category": "vie-quotidienne",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien de secondes compte une journée ?",
+      "choices": [
+        "8 640",
+        "36 000",
+        "864 000",
+        "86 400"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-015",
+      "category": "vie-quotidienne",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "D’où vient le safran ?",
+      "choices": [
+        "D’un fruit",
+        "D’une écorce",
+        "D’une fleur",
+        "D’une racine"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-016",
+      "category": "vie-quotidienne",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel est ce fruit ?",
+      "choices": [
+        "La noix de coco",
+        "La datte",
+        "La figue",
+        "L’olive"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je suis un fruit sucré.",
+        "Je pousse sur un palmier.",
+        "On me mange souvent pour rompre le jeûne."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-017",
+      "category": "vie-quotidienne",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel est cet appareil ?",
+      "choices": [
+        "Le micro-ondes",
+        "Le four",
+        "Le grille-pain",
+        "La bouilloire"
+      ],
+      "correct": 0,
+      "clues": [
+        "Je suis dans la cuisine.",
+        "Je fonctionne avec des ondes.",
+        "Je réchauffe un plat en quelques minutes."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "islam-001",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Combien de prières obligatoires par jour ?",
+      "choices": [
+        "3",
+        "4",
+        "7",
+        "5"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-002",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Combien de piliers compte l’islam ?",
+      "choices": [
+        "5",
+        "4",
+        "6",
+        "7"
+      ],
+      "correct": 0,
+      "source": {
+        "label": "Sahih al-Bukhari 8",
+        "url": "https://sunnah.com/bukhari:8"
+      },
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-003",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "En quel mois les musulmans jeûnent-ils ?",
+      "choices": [
+        "Chawwal",
+        "Ramadan",
+        "Muharram",
+        "Rajab"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-004",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quelle est la première sourate du Coran ?",
+      "choices": [
+        "Al-Fatiha",
+        "Al-Ikhlas",
+        "An-Nas",
+        "Al-Baqara"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-005",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Dans quelle ville se trouve la Kaaba ?",
+      "choices": [
+        "Médine",
+        "Jérusalem",
+        "Le Caire",
+        "La Mecque"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-006",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel prophète a construit l’arche ?",
+      "choices": [
+        "Nouh (Noé)",
+        "Ibrahim",
+        "Moussa",
+        "Younous"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-007",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quelle prière fait-on à l’aube ?",
+      "choices": [
+        "Al-Icha",
+        "Al-Fajr",
+        "Al-Asr",
+        "Al-Maghrib"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-008",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "La Kaaba se trouve à Médine.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "La Kaaba se trouve à La Mecque.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-009",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de sourates compte le Coran ?",
+      "choices": [
+        "99",
+        "110",
+        "124",
+        "114"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-010",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quelle est la plus longue sourate ?",
+      "choices": [
+        "Al-Imran",
+        "Al-Baqara",
+        "Ya-Sin",
+        "An-Nisa"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-011",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Dans quelle grotte la révélation a-t-elle commencé ?",
+      "choices": [
+        "Thawr",
+        "Al-Kahf",
+        "Hira"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-012",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui fut le premier muezzin ?",
+      "choices": [
+        "Abou Bakr",
+        "Ali",
+        "Zayd ibn Haritha",
+        "Bilal ibn Rabah"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-013",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui fut le premier calife ?",
+      "choices": [
+        "Abou Bakr",
+        "Othman",
+        "Ali",
+        "Omar"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-014",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel prophète a été avalé par un grand poisson ?",
+      "choices": [
+        "Ayyoub",
+        "Younous (Jonas)",
+        "Yahya",
+        "Moussa"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-015",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Ramadan est le combientième mois de l’année hégirienne ?",
+      "choices": [
+        "Le 10e",
+        "Le 7e",
+        "Le 9e",
+        "Le 12e"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-016",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Comment s’appelle l’ablution sèche, sans eau ?",
+      "choices": [
+        "Le ghusl",
+        "L’istinja",
+        "Le wudu",
+        "Le tayammum"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-017",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quelle est la plus courte sourate ?",
+      "choices": [
+        "Al-Kawthar",
+        "An-Nas",
+        "Al-Asr",
+        "Al-Ikhlas"
+      ],
+      "correct": 0,
+      "explanation": "Al-Kawthar (sourate 108) compte trois versets.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-018",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quelle sourate ne commence pas par la basmala ?",
+      "choices": [
+        "Al-Fatiha",
+        "At-Tawba",
+        "Ya-Sin",
+        "Al-Ikhlas"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-019",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien de rak‘as compte la prière du Maghrib ?",
+      "choices": [
+        "4",
+        "2",
+        "3",
+        "5"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-020",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quelle fut la première grande bataille de l’islam ?",
+      "choices": [
+        "Al-Khandaq",
+        "Uhud",
+        "Badr",
+        "Hunayn"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-021",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel était l’ancien nom de Médine ?",
+      "choices": [
+        "Taïf",
+        "Tabouk",
+        "Yathrib",
+        "Khaybar"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-022",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quelle est la première mosquée bâtie par le Prophète ﷺ ?",
+      "choices": [
+        "La mosquée de Quba",
+        "Masjid al-Haram",
+        "Al-Aqsa",
+        "La mosquée du Prophète"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-023",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quelle femme est nommée dans le Coran ?",
+      "choices": [
+        "Aïcha",
+        "Fatima",
+        "Khadija",
+        "Maryam"
+      ],
+      "correct": 3,
+      "explanation": "Maryam est la seule femme citée par son nom ; une sourate porte son nom.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-024",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien de tours fait-on autour de la Kaaba au tawaf ?",
+      "choices": [
+        "5",
+        "3",
+        "7",
+        "10"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-025",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Dans quelle sourate se trouve le verset du Trône ?",
+      "choices": [
+        "Al-Imran",
+        "Al-Baqara",
+        "Al-Kahf",
+        "Ya-Sin"
+      ],
+      "correct": 1,
+      "source": {
+        "label": "Coran 2:255"
+      },
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-026",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Le jour d’Arafat tombe le combien de Dhul-Hijja ?",
+      "choices": [
+        "Le 9",
+        "Le 12",
+        "Le 1er",
+        "Le 10"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-027",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Moussa",
+        "Issa",
+        "Nouh",
+        "Ibrahim"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis un prophète.",
+        "J’ai bâti la Kaaba avec mon fils Ismaïl.",
+        "Allah m’a pris pour ami intime (Khalil)."
+      ],
+      "source": {
+        "label": "Coran 2:127 ; 4:125"
+      },
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-028",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Ammar ibn Yasir",
+        "Salman al-Farisi",
+        "Bilal ibn Rabah",
+        "Zayd ibn Haritha"
+      ],
+      "correct": 2,
+      "clues": [
+        "Je suis un compagnon du Prophète ﷺ.",
+        "Je venais d’Abyssinie.",
+        "J’ai été le premier muezzin."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-029",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quelle est cette sourate ?",
+      "choices": [
+        "Al-Imran",
+        "Al-Baqara",
+        "Al-Maïda",
+        "An-Nisa"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je suis une sourate de Médine.",
+        "Je suis la plus longue du Coran.",
+        "Le verset du Trône se trouve en moi."
+      ],
+      "source": {
+        "label": "Coran 2:255"
+      },
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-030",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Haroun",
+        "Ibrahim",
+        "Youssouf",
+        "Moussa"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis un prophète.",
+        "Allah m’a parlé au mont Tour.",
+        "J’ai traversé la mer avec mon peuple."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "hadiths-001",
+      "category": "hadiths",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Les actions valent selon…",
+      "choices": [
+        "des intentions",
+        "des efforts fournis",
+        "du regard des gens",
+        "des résultats"
+      ],
+      "correct": 0,
+      "source": {
+        "label": "Sahih al-Bukhari 1",
+        "url": "https://sunnah.com/bukhari:1"
+      },
+      "hadith": {
+        "collection": "bukhari",
+        "number": "1",
+        "grade": "Sahih",
+        "textFr": "Rapporté par 'Umar ibn Al-Khattab : J'ai entendu le Messager d'Allah (ﷺ) dire : « La récompense des actions dépend des intentions, et chacun sera récompensé selon son intention. Donc, celui qui a émigré pour obtenir des biens matériels ou pour épouser une femme, son émigration sera pour ce pour quoi il a émigré. »",
+        "textAr": "حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ ، قَالَ : حَدَّثَنَا سُفْيَانُ ، قَالَ : حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ الْأَنْصَارِيُّ ، قَالَ : أَخْبَرَنِي مُحَمَّدُ بْنُ إِبْرَاهِيمَ التَّيْمِيُّ ، أَنَّهُ سَمِعَ عَلْقَمَةَ بْنَ وَقَّاصٍ اللَّيْثِيَّ ، يَقُولُ : سَمِعْتُ عُمَرَ بْنَ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ عَلَى الْمِنْبَرِ، قَالَ : سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، يَقُولُ : \" إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ",
+        "translation": "fawazahmed0/hadith-api (édition française)"
+      },
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "hadiths-002",
+      "category": "hadiths",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Sur combien de piliers repose l’islam ?",
+      "choices": [
+        "3",
+        "5",
+        "7",
+        "6"
+      ],
+      "correct": 1,
+      "source": {
+        "label": "Sahih al-Bukhari 8",
+        "url": "https://sunnah.com/bukhari:8"
+      },
+      "hadith": {
+        "collection": "bukhari",
+        "number": "8",
+        "grade": "Sahih",
+        "textFr": "Rapporté par Ibn 'Umar : Le Messager d'Allah (ﷺ) a dit : L'islam repose sur cinq principes : 1. Attester qu'il n'y a de dieu qu'Allah et que Muhammad est le Messager d'Allah (ﷺ). 2. Accomplir les prières obligatoires avec sérieux et régularité. 3. Donner la Zakat (l'aumône obligatoire). 4. Faire le Hajj (le pèlerinage à La Mecque). 5. Jeûner pendant le mois de Ramadan",
+        "textAr": "حَدَّثَنَا عُبَيْدُ اللَّهِ بْنُ مُوسَى، قَالَ أَخْبَرَنَا حَنْظَلَةُ بْنُ أَبِي سُفْيَانَ، عَنْ عِكْرِمَةَ بْنِ خَالِدٍ، عَنِ ابْنِ عُمَرَ ـ رضى الله عنهما ـ قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ شَهَادَةِ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلاَةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ ‏\"‏‏.‏",
+        "translation": "fawazahmed0/hadith-api (édition française)"
+      },
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "hadiths-003",
+      "category": "hadiths",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Le croyant aime pour son frère…",
+      "choices": [
+        "la richesse",
+        "ce que ses parents aiment",
+        "ce qu’il aime pour lui-même",
+        "la réussite"
+      ],
+      "correct": 2,
+      "source": {
+        "label": "Sahih al-Bukhari 13",
+        "url": "https://sunnah.com/bukhari:13"
+      },
+      "hadith": {
+        "collection": "bukhari",
+        "number": "13",
+        "grade": "Sahih",
+        "textFr": "Rapporté par Anas : Le Prophète (ﷺ) a dit : Aucun de vous n'aura vraiment la foi tant qu'il n'aimera pas pour son frère (musulman) ce qu'il aime pour lui-même",
+        "textAr": "حَدَّثَنَا مُسَدَّدٌ، قَالَ حَدَّثَنَا يَحْيَى، عَنْ شُعْبَةَ، عَنْ قَتَادَةَ، عَنْ أَنَسٍ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم‏.‏ وَعَنْ حُسَيْنٍ الْمُعَلِّمِ، قَالَ حَدَّثَنَا قَتَادَةُ، عَنْ أَنَسٍ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ ‏\"‏‏.‏",
+        "translation": "fawazahmed0/hadith-api (édition française)"
+      },
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "hadiths-004",
+      "category": "hadiths",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui croit en Allah dit du bien ou…",
+      "choices": [
+        "faire une invocation",
+        "sourire",
+        "s’éloigner",
+        "se taire"
+      ],
+      "correct": 3,
+      "source": {
+        "label": "Sahih al-Bukhari 6018",
+        "url": "https://sunnah.com/bukhari:6018"
+      },
+      "hadith": {
+        "collection": "bukhari",
+        "number": "6018",
+        "grade": "Sahih",
+        "textFr": "Rapporté par Abu Huraira : Le Messager d’Allah (ﷺ) a dit : « Celui qui croit en Allah et au Jour dernier ne doit pas nuire à son voisin ; celui qui croit en Allah et au Jour dernier doit être généreux envers son invité ; et celui qui croit en Allah et au Jour dernier doit dire du bien ou se taire. »",
+        "textAr": "حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا أَبُو الأَحْوَصِ، عَنْ أَبِي حَصِينٍ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلاَ يُؤْذِ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيُكْرِمْ ضَيْفَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ ‏\"‏‏.‏",
+        "translation": "fawazahmed0/hadith-api (édition française)"
+      },
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "hadiths-005",
+      "category": "hadiths",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui est le vrai fort ?",
+      "choices": [
+        "Celui qui se maîtrise dans la colère",
+        "Celui qui ne recule jamais",
+        "Le plus riche",
+        "Celui qui gagne à la lutte"
+      ],
+      "correct": 0,
+      "source": {
+        "label": "Sahih al-Bukhari 6114",
+        "url": "https://sunnah.com/bukhari:6114"
+      },
+      "hadith": {
+        "collection": "bukhari",
+        "number": "6114",
+        "grade": "Sahih",
+        "textFr": "Rapporté par Abu Huraira : Le Messager d'Allah (ﷺ) a dit : « Le fort n’est pas celui qui l’emporte sur les autres par sa force, mais celui qui sait se maîtriser lorsqu’il est en colère. »",
+        "textAr": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ، أَخْبَرَنَا مَالِكٌ، عَنِ ابْنِ شِهَابٍ، عَنْ سَعِيدِ بْنِ الْمُسَيَّبِ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ ‏\"‏‏.‏",
+        "translation": "fawazahmed0/hadith-api (édition française)"
+      },
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "hadiths-006",
+      "category": "hadiths",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "La propreté, c’est quelle part de la foi ?",
+      "choices": [
+        "Le quart",
+        "La moitié",
+        "La totalité",
+        "Le tiers"
+      ],
+      "correct": 1,
+      "source": {
+        "label": "Sahih Muslim 223",
+        "url": "https://sunnah.com/muslim:223"
+      },
+      "hadith": {
+        "collection": "muslim",
+        "number": "223",
+        "grade": "Sahih",
+        "textFr": "Rapporté par Abu Malik al-Ash’ari رضي الله عنه : Le Messager d’Allah ﷺ a dit : « La propreté est la moitié de la foi. “Al-Hamdu Lillah” (la louange et la reconnaissance reviennent à Allah seul) remplit la balance, et “Subhan Allah” (Gloire à Allah) et “Al-Hamdu Lillah” remplissent ce qu’il y a entre les cieux et la terre. La prière est une lumière, l’aumône est une preuve (de la foi), la patience est une clarté, et le Coran est une preuve pour toi ou contre toi. Tous les hommes sortent le matin et se vendent eux-mêmes : certains se libèrent, d’autres se détruisent. »",
+        "textAr": "حَدَّثَنَا إِسْحَاقُ بْنُ مَنْصُورٍ، حَدَّثَنَا حَبَّانُ بْنُ هِلاَلٍ، حَدَّثَنَا أَبَانٌ، حَدَّثَنَا يَحْيَى، أَنَّ زَيْدًا، حَدَّثَهُ أَنَّ أَبَا سَلاَّمٍ حَدَّثَهُ عَنْ أَبِي مَالِكٍ الأَشْعَرِيِّ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ الطُّهُورُ شَطْرُ الإِيمَانِ وَالْحَمْدُ لِلَّهِ تَمْلأُ الْمِيزَانَ ‏.‏ وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ تَمْلآنِ - أَوْ تَمْلأُ - مَا بَيْنَ السَّمَوَاتِ وَالأَرْضِ وَالصَّلاَةُ نُورٌ وَالصَّدَقَةُ بُرْهَانٌ وَالصَّبْرُ ضِيَاءٌ وَالْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ كُلُّ النَّاسِ يَغْدُو فَبَائِعٌ نَفْسَهُ فَمُعْتِقُهَا أَوْ مُوبِقُهَا ‏\"‏ ‏.‏",
+        "translation": "fawazahmed0/hadith-api (édition française)"
+      },
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "hadiths-007",
+      "category": "hadiths",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Le musulman ne fait de mal à personne par…",
+      "choices": [
+        "son regard ni par ses pensées",
+        "son argent ni par ses biens",
+        "ses paroles ni par ses actes",
+        "ses voisins ni par sa famille"
+      ],
+      "correct": 2,
+      "source": {
+        "label": "Sahih al-Bukhari 10",
+        "url": "https://sunnah.com/bukhari:10"
+      },
+      "hadith": {
+        "collection": "bukhari",
+        "number": "10",
+        "grade": "Sahih",
+        "textFr": "Rapporté par 'Abdullah bin 'Amr : Le Prophète (ﷺ) a dit : Un musulman est celui qui ne fait de mal à aucun autre musulman, ni par ses paroles ni par ses actes. Et un Muhajir (émigrant) est celui qui abandonne tout ce qu'Allah a interdit",
+        "textAr": "حَدَّثَنَا آدَمُ بْنُ أَبِي إِيَاسٍ، قَالَ حَدَّثَنَا شُعْبَةُ، عَنْ عَبْدِ اللَّهِ بْنِ أَبِي السَّفَرِ، وَإِسْمَاعِيلَ، عَنِ الشَّعْبِيِّ، عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو ـ رضى الله عنهما ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ، وَالْمُهَاجِرُ مَنْ هَجَرَ مَا نَهَى اللَّهُ عَنْهُ ‏\"‏‏.‏ قَالَ أَبُو عَبْدِ اللَّهِ وَقَالَ أَبُو مُعَاوِيَةَ حَدَّثَنَا دَاوُدُ عَنْ عَامِرٍ قَالَ سَمِعْتُ عَبْدَ اللَّهِ عَنِ النَّبِيِّ صلى الله عليه وسلم‏.‏ وَقَالَ عَبْدُ الأَعْلَى عَنْ دَاوُدَ عَنْ عَامِرٍ عَنْ عَبْدِ اللَّهِ عَنِ النَّبِيِّ صلى الله عليه وسلم‏.‏",
+        "translation": "fawazahmed0/hadith-api (édition française)"
+      },
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "hadiths-008",
+      "category": "hadiths",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de mois sacrés compte l’année ?",
+      "choices": [
+        "2",
+        "3",
+        "12",
+        "4"
+      ],
+      "correct": 3,
+      "source": {
+        "label": "Sahih al-Bukhari 3197",
+        "url": "https://sunnah.com/bukhari:3197"
+      },
+      "hadith": {
+        "collection": "bukhari",
+        "number": "3197",
+        "grade": "Sahih",
+        "textFr": "Rapporté par Abu Bakra : Le Prophète (ﷺ) a dit : « Le temps est revenu à sa forme d’origine telle qu’elle était quand Allah a créé les cieux et la terre. L’année compte douze mois, dont quatre sont sacrés : trois se suivent, Dhul-Qa’da, Dhul-Hijja et Muharram, et (le quatrième est) Rajab de (la tribu de) Mudar, qui se trouve entre Jumada ath-Thaniyah et Sha’ban. »",
+        "textAr": "حَدَّثَنَا مُحَمَّدُ بْنُ الْمُثَنَّى، حَدَّثَنَا عَبْدُ الْوَهَّابِ، حَدَّثَنَا أَيُّوبُ، عَنْ مُحَمَّدِ بْنِ سِيرِينَ، عَنِ ابْنِ أَبِي بَكْرَةَ، عَنْ أَبِي بَكْرَةَ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ الزَّمَانُ قَدِ اسْتَدَارَ كَهَيْئَتِهِ يَوْمَ خَلَقَ السَّمَوَاتِ وَالأَرْضَ، السَّنَةُ اثْنَا عَشَرَ شَهْرًا، مِنْهَا أَرْبَعَةٌ حُرُمٌ، ثَلاَثَةٌ مُتَوَالِيَاتٌ ذُو الْقَعْدَةِ وَذُو الْحِجَّةِ وَالْمُحَرَّمُ، وَرَجَبُ مُضَرَ الَّذِي بَيْنَ جُمَادَى وَشَعْبَانَ ‏\"‏‏.‏",
+        "translation": "fawazahmed0/hadith-api (édition française)"
+      },
+      "review": {
+        "status": "approved",
+        "religious": true,
+        "reviewedBy": "CIMG",
+        "reviewedAt": "2026-12-06"
+      }
+    }
+  ]
+}
