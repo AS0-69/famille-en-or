@@ -72,12 +72,12 @@ export function HostRemote({ roomId }: { roomId: string }) {
       <header className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm text-encre-2">Télécommande</p>
-          <p className="truncate font-bold">{snapshot.title}</p>
+          <p className="truncate font-display text-xl font-bold text-or-clair">{snapshot.title}</p>
         </div>
-        <Pin pin={snapshot.pin} className="text-lg" />
+        <Pin pin={snapshot.pin} className="text-xl text-or-clair" />
       </header>
 
-      <p className="rounded-xl bg-vert-pale p-3 text-sm text-vert-fonce" data-testid="remote-hint">
+      <p className="rounded-xl bg-vert-voile p-3 text-sm text-vert-clair" data-testid="remote-hint">
         {hostHint(pub)}
       </p>
 
@@ -91,7 +91,7 @@ export function HostRemote({ roomId }: { roomId: string }) {
             Question {pub.classic.index + 1} sur {pub.classic.total}
           </p>
           <p className="mt-1 text-lg font-semibold leading-snug">{snapshot.questions[pub.classic.index]?.prompt}</p>
-          <p className="mt-3 rounded-lg bg-vert-pale px-3 py-2 font-semibold text-vert-fonce">Réponse : {snapshot.questions[pub.classic.index]?.choices[snapshot.questions[pub.classic.index].correct]}</p>
+          <p className="mt-3 rounded-lg bg-vert-voile px-3 py-2 font-semibold text-vert-clair">Réponse : {snapshot.questions[pub.classic.index]?.choices[snapshot.questions[pub.classic.index].correct]}</p>
           {pub.phase === 'open' && (
             <p className="mt-2 text-sm text-encre-2">
               {pub.classic.answeredCount} réponse{pub.classic.answeredCount > 1 ? 's' : ''} reçue{pub.classic.answeredCount > 1 ? 's' : ''}
@@ -102,7 +102,7 @@ export function HostRemote({ roomId }: { roomId: string }) {
 
       {pub.phase === 'lobby' && (
         <Card className="p-4">
-          <p className="text-3xl font-bold">{pub.players.filter(p => !p.kicked).length}</p>
+          <p className="font-display text-4xl font-bold text-or-clair">{pub.players.filter(p => !p.kicked).length}</p>
           <p className="text-encre-2">joueurs dans la salle</p>
         </Card>
       )}
@@ -113,7 +113,7 @@ export function HostRemote({ roomId }: { roomId: string }) {
             const canGive = pub.mode === 'family-feud' && (pub.phase === 'ff-faceoff' || pub.phase === 'ff-play');
             return (
               <li key={i}>
-                <button type="button" disabled={!canGive || busy} onClick={() => confirm(`Donner la main à ${t.name} ?`) && send({ type: 'ff-give-control', team: i })} className="flex w-full items-center justify-between gap-2 rounded-xl bg-surface px-3 py-2 text-left ring-1 ring-ligne enabled:active:bg-fond" style={{ boxShadow: `inset 4px 0 0 ${teamColor(i)}` }}>
+                <button type="button" disabled={!canGive || busy} onClick={() => confirm(`Donner la main à ${t.name} ?`) && send({ type: 'ff-give-control', team: i })} className="flex w-full items-center justify-between gap-2 rounded-xl bg-surface px-3 py-2 text-left ring-1 ring-ligne enabled:active:bg-surface-2" style={{ boxShadow: `inset 4px 0 0 ${teamColor(i)}` }}>
                   <span className="truncate text-sm font-semibold">{t.name}</span>
                   <span className="font-bold tabular-nums">{t.score.toLocaleString('fr-FR')}</span>
                 </button>
@@ -190,7 +190,7 @@ function FamilyRemote({ pub, snapshot, judge, busy, send }: { pub: PublicState; 
                 type="button"
                 disabled={done || !judge || busy}
                 onClick={() => send({ type: 'ff-reveal', index: i })}
-                className={cx('flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left ring-1 transition', done ? 'bg-fond text-encre-3 ring-transparent' : judge ? 'bg-surface ring-vert/40 active:bg-vert-pale' : 'bg-surface ring-ligne')}
+                className={cx('flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left ring-1 transition', done ? 'bg-white/5 text-encre-3 ring-transparent' : judge ? 'bg-surface ring-vert/40 active:bg-vert-voile' : 'bg-surface ring-ligne')}
                 data-testid={`remote-answer-${i}`}
               >
                 <Kbd>{i + 1}</Kbd>

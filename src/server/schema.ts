@@ -4,7 +4,7 @@
  * seuls les appels serveur (connexion Postgres) y ont accès.
  * Le script est idempotent ; incrémenter SCHEMA_VERSION à chaque modification.
  */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export const SCHEMA_SQL = /* sql */ `
 create schema if not exists quiz;
@@ -115,7 +115,7 @@ begin
 end $$;
 
 create or replace function quiz.allowed_avatar(p text) returns text language sql immutable as $$
-  select case when p = any (array['🌙','⭐','🌴','🐪','🌹','🍯','🌿','🍇','🫒','🌻','🐎','🦅','🐢','🦋','🌊','⛰️']) then p else '🌙' end;
+  select case when p = any (array['lanterne','croissant','coupole','minaret','palmier','tulipe','grenade','olivier','the','dallah','boussole','montagne']) then p else 'lanterne' end;
 $$;
 
 -- Diffusion Realtime (canal public). Renvoie false si Realtime n'est pas disponible :

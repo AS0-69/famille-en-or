@@ -7,8 +7,10 @@ import { getBackend } from '@/features/backend';
 import type { HostAccess } from '@/features/backend/types';
 import type { ContentSelection } from '@/features/content/catalog';
 import { DIFFICULTIES, type CatalogEntry, type Difficulty } from '@/features/content/types';
+import { customToClassic, customToSurvey, loadCustom, saveCustom, type CustomQuiz, type CustomSurvey } from '@/features/content/custom';
 import { DEFAULT_TEAM_NAMES, DIFFICULTY_RULES, MAX_TEAMS, type Format } from '@/features/game/types';
 import { unlockAudio } from '@/features/sound/sfx';
+import { CustomEditor } from './CustomEditor';
 
 type Mode = 'classic' | 'family-feud';
 
@@ -61,7 +63,15 @@ export function HostSetup() {
   const [teamNames, setTeamNames] = useState<string[]>(DEFAULT_TEAM_NAMES);
   const [strikes, setStrikes] = useState<number | null>(null);
   const [finalDouble, setFinalDouble] = useState(true);
-  const [creating, setCreating] = useState<string | null>(null);
+  const [picked, setPicked] = useState<Record<Mode, string[]>>({ 'family-feud': [], classic: [] });
+  const [allThemes, setAllThemes] = useState<Record<Mode, boolean>>({ 'family-feud': true, classic: true });
+  const [withMine, setWithMine] = useState<Record<Mode, boolean>>({ 'family-feud': false, classic: false });
+  const [mine, setMine] = useState<{ classic: CustomQuiz[]; 'family-feud': CustomSurvey[] }>(() => ({ classic: loadCustom('classic'), 'family-feud': loadCustom('family-feud') }));
+  const [editing, setEditing] = useState(false);
+  const [creating, setCreating] = useState(false);
+
+  // L'écran reste en mémoire quand on navigue (retour, « Nouvelle partie ») : on repart d'un état prêt.
+  useEffect(() => () => setCreating(false), []);
 
   useEffect(() => {
     backend.getHostAccess().then(setAccess);
@@ -80,17 +90,42 @@ export function HostSetup() {
   if (!access.serverReady) return <SetupNeeded />;
   if (!access.allowed) return <Unlock onDone={() => backend.getHostAccess().then(setAccess)} />;
 
+  const unit = mode === 'family-feud' ? 'sondages' : 'questions';
   const available = (c: CatalogEntry) => (mode === 'classic' && format === 'indices' ? c.clues : DIFFICULTIES.reduce((n, d) => n + c.counts[d], 0));
-  const total = categories.reduce((s, c) => s + available(c), 0);
+  const all = allThemes[mode];
+  const chosen = all ? categories : categories.filter(c => picked[mode].includes(c.id));
+  const myItems = mine[mode];
+  const useMine = withMine[mode] && myItems.length > 0;
+  const fromCatalog = chosen.reduce((s, c) => s + available(c), 0);
+  const ready = fromCatalog + (useMine ? myItems.length : 0) > 0;
+  const length = mode === 'classic' ? count : rounds;
 
-  async function launch(id: string, categoryIds: string[]) {
+  function toggleTheme(id: string) {
+    const current = allThemes[mode] ? [] : picked[mode];
+    const next = current.includes(id) ? current.filter(x => x !== id) : [...current, id];
+    setPicked({ ...picked, [mode]: next });
+    setAllThemes({ ...allThemes, [mode]: false });
+  }
+
+  function saveMine(items: CustomQuiz[] | CustomSurvey[]) {
+    saveCustom(mode, items as never);
+    setMine({ ...mine, [mode]: items });
+    if (items.length && !withMine[mode]) setWithMine({ ...withMine, [mode]: true });
+  }
+
+  async function launch() {
     unlockAudio();
     setError(null);
-    setCreating(id);
+    setCreating(true);
+    const categoryIds = all ? [] : chosen.map(c => c.id);
     const selection: ContentSelection = mode === 'classic' ? { mode, categories: categoryIds, difficulty, count, format } : { mode, categories: categoryIds, difficulty, rounds };
+    const custom = useMine
+      ? { questions: mode === 'classic' ? mine.classic.map(q => customToClassic(q, difficulty)) : mine['family-feud'].map(q => customToSurvey(q, difficulty)), only: !all && chosen.length === 0 }
+      : undefined;
     try {
       const { roomId } = await backend.createRoom({
         selection,
+        custom,
         settings: {
           difficulty,
           format: mode === 'classic' ? format : 'standard',
@@ -103,14 +138,16 @@ export function HostSetup() {
       router.push(`/animer/salon/${roomId}`);
     } catch (err) {
       setError((err as Error).message);
-      setCreating(null);
+      setCreating(false);
     }
   }
 
+  const summary = [all ? 'Tous les thèmes' : chosen.length ? `${chosen.length} thème${chosen.length > 1 ? 's' : ''}` : null, useMine ? `${myItems.length} question${myItems.length > 1 ? 's' : ''} perso` : null].filter(Boolean).join(' + ');
+
   return (
     <Shell>
-      <div className="mx-auto grid max-w-6xl gap-8">
-        <div className="grid gap-2 sm:grid-cols-2" role="tablist" aria-label="Choix du jeu">
+      <div className="mx-auto grid max-w-6xl gap-8 pb-28">
+        <div className="grid gap-3 sm:grid-cols-2" role="tablist" aria-label="Choix du jeu">
           {MODES.map(m => (
             <button
               key={m.id}
@@ -118,11 +155,11 @@ export function HostSetup() {
               role="tab"
               aria-selected={mode === m.id}
               onClick={() => setMode(m.id)}
-              className={cx('rounded-2xl p-5 text-left transition', mode === m.id ? 'bg-vert text-white shadow-[0_10px_30px_-14px_var(--color-vert)]' : 'bg-surface ring-1 ring-ligne hover:ring-encre-3')}
+              className={cx('rounded-2xl p-6 text-left transition', mode === m.id ? 'cadre-or bg-emeraude-nuit' : 'bg-surface/70 ring-1 ring-ligne hover:ring-or/50')}
               data-testid={`mode-${m.id}`}
             >
-              <span className="block text-2xl font-bold tracking-tight">{m.title}</span>
-              <span className={cx('mt-1 block', mode === m.id ? 'text-white/85' : 'text-encre-2')}>{m.text}</span>
+              <span className={cx('block font-display text-3xl font-bold', mode === m.id ? 'text-or-clair' : 'text-encre')}>{m.title}</span>
+              <span className="mt-1 block text-encre-2">{m.text}</span>
             </button>
           ))}
         </div>
@@ -140,15 +177,13 @@ export function HostSetup() {
                 testId="teams"
               />
             </Field>
-            {mode === 'family-feud' ? (
-              <Field label="Manches">
+            <Field label={mode === 'family-feud' ? 'Manches' : 'Questions'}>
+              {mode === 'family-feud' ? (
                 <Segmented value={rounds} onChange={setRounds} options={[3, 5, 8, 10].map(n => ({ value: n, label: String(n) }))} testId="length" />
-              </Field>
-            ) : (
-              <Field label="Questions">
+              ) : (
                 <Segmented value={count} onChange={setCount} options={[5, 10, 15, 20].map(n => ({ value: n, label: String(n) }))} testId="length" />
-              </Field>
-            )}
+              )}
+            </Field>
           </div>
 
           {mode === 'classic' && (
@@ -159,7 +194,7 @@ export function HostSetup() {
 
           <div className="grid gap-5 border-t border-ligne pt-5 lg:grid-cols-[1fr_auto]">
             <div>
-              <p className="text-sm font-semibold">Barème</p>
+              <p className="text-sm font-semibold text-or-clair">Barème</p>
               <ul className="mt-1.5 grid gap-1 text-sm text-encre-2" data-testid="scoring">
                 {scoringText(mode, difficulty, format, teams, effectiveStrikes, finalDouble).map(l => (
                   <li key={l}>{l}</li>
@@ -170,7 +205,7 @@ export function HostSetup() {
               <div className="flex flex-wrap items-end gap-4">
                 <label className="grid gap-1.5 text-sm font-semibold">
                   Erreurs avant le vol
-                  <select value={strikes ?? ''} onChange={e => setStrikes(e.target.value === '' ? null : Number(e.target.value))} className="h-10 rounded-xl bg-surface px-3 font-normal ring-1 ring-ligne ring-inset">
+                  <select value={strikes ?? ''} onChange={e => setStrikes(e.target.value === '' ? null : Number(e.target.value))} className="h-10 rounded-xl bg-surface-2 px-3 font-normal ring-1 ring-ligne ring-inset">
                     <option value="">Selon le niveau ({DIFFICULTY_RULES[difficulty].strikes})</option>
                     {[1, 2, 3, 4, 5].map(n => (
                       <option key={n} value={n}>
@@ -181,7 +216,7 @@ export function HostSetup() {
                   </select>
                 </label>
                 <label className="flex h-10 cursor-pointer items-center gap-2.5 text-sm font-semibold">
-                  <input type="checkbox" checked={finalDouble} onChange={e => setFinalDouble(e.target.checked)} className="h-5 w-5 accent-[var(--color-vert)]" />
+                  <input type="checkbox" checked={finalDouble} onChange={e => setFinalDouble(e.target.checked)} className="h-5 w-5 accent-[var(--color-or)]" />
                   Dernière manche doublée
                 </label>
               </div>
@@ -190,16 +225,16 @@ export function HostSetup() {
 
           {teams > 0 && (
             <details className="group border-t border-ligne pt-5">
-              <summary className="cursor-pointer list-none text-sm font-semibold text-vert hover:underline">
+              <summary className="cursor-pointer list-none text-sm font-semibold text-or-clair hover:underline">
                 <span className="group-open:hidden">Renommer les équipes</span>
                 <span className="hidden group-open:inline">Masquer les noms des équipes</span>
               </summary>
               <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 {Array.from({ length: teams }, (_, i) => (
-                  <label key={i} className="flex h-11 items-center gap-2.5 rounded-xl bg-fond pl-3 ring-1 ring-ligne ring-inset focus-within:ring-2 focus-within:ring-vert">
+                  <label key={i} className="flex h-11 items-center gap-2.5 rounded-xl bg-nuit/60 pl-3 ring-1 ring-ligne ring-inset focus-within:ring-2 focus-within:ring-or">
                     <span className="h-4 w-4 shrink-0 rounded-full" style={{ background: teamColor(i) }} aria-hidden />
                     <span className="sr-only">Nom de l’équipe {i + 1}</span>
-                    <input value={teamNames[i]} maxLength={24} onChange={e => setTeamNames(teamNames.map((n, j) => (j === i ? e.target.value : n)))} className="h-full w-full min-w-0 bg-transparent pr-3 font-semibold outline-none" />
+                    <input value={teamNames[i]} maxLength={24} onChange={e => setTeamNames(teamNames.map((n, j) => (j === i ? e.target.value : n)))} className="h-full w-full min-w-0 bg-transparent pr-3 font-semibold focus-visible:shadow-none" />
                   </label>
                 ))}
               </div>
@@ -209,69 +244,105 @@ export function HostSetup() {
 
         <section aria-labelledby="themes">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="themes" className="text-xl font-bold tracking-tight">
-              Choisis un thème pour lancer la partie
+            <h2 id="themes" className="font-display text-3xl font-bold text-or-clair">
+              Thèmes
             </h2>
-            <p className="text-sm text-encre-2">Les joueurs rejoignent ensuite avec un code et un QR code.</p>
+            <p className="text-sm text-encre-2">Choisis un ou plusieurs thèmes, et ajoute tes propres questions si tu veux.</p>
           </div>
-          {error && (
-            <p className="mb-4 rounded-xl bg-rouge-pale p-4 font-semibold text-rouge" role="alert">
-              {error}
-            </p>
-          )}
           {!catalog && !error ? (
             <p className="text-encre-2">Chargement des thèmes…</p>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <ThemeCard title="Tous les thèmes" detail={`${fr(total)} ${mode === 'family-feud' ? 'sondages' : 'questions'} mélangés`} featured busy={creating === '*'} disabled={!!creating || total === 0} onClick={() => launch('*', [])} testId="theme-all" />
+              <ThemeCard
+                title="Tous les thèmes"
+                detail={`${fr(categories.reduce((s, c) => s + available(c), 0))} ${unit} mélangés`}
+                selected={all}
+                onClick={() => {
+                  setAllThemes({ ...allThemes, [mode]: !all });
+                  setPicked({ ...picked, [mode]: [] });
+                }}
+                testId="theme-all"
+              />
+              <ThemeCard
+                title="Mes questions"
+                detail={myItems.length ? `${myItems.length} ${mode === 'family-feud' ? 'sondage' : 'question'}${myItems.length > 1 ? 's' : ''} ${mode === 'family-feud' ? 'écrit' : 'écrite'}${myItems.length > 1 ? 's' : ''} par toi` : 'Écris tes propres questions'}
+                selected={useMine}
+                onClick={() => (myItems.length ? setWithMine({ ...withMine, [mode]: !withMine[mode] }) : setEditing(true))}
+                action={{ label: myItems.length ? 'Modifier' : 'Créer', onClick: () => setEditing(true) }}
+                testId="theme-mine"
+              />
               {categories.map(c => {
                 const n = available(c);
-                const level = c.counts[difficulty];
                 return (
                   <ThemeCard
                     key={c.id}
                     title={c.title}
-                    detail={mode === 'classic' && format === 'indices' ? `${n} questions à indices` : `${n} ${mode === 'family-feud' ? 'sondages' : 'questions'}, dont ${level} en ${DIFFICULTY_RULES[difficulty].label.toLowerCase()}`}
-                    busy={creating === c.id}
-                    disabled={!!creating || n === 0}
-                    onClick={() => launch(c.id, [c.id])}
+                    detail={mode === 'classic' && format === 'indices' ? `${n} questions à indices` : `${n} ${unit}, dont ${c.counts[difficulty]} en ${DIFFICULTY_RULES[difficulty].label.toLowerCase()}`}
+                    selected={!all && picked[mode].includes(c.id)}
+                    disabled={n === 0}
+                    onClick={() => toggleTheme(c.id)}
                     testId={`theme-${c.id}`}
                   />
                 );
               })}
             </div>
           )}
-          <p className="mt-4 text-sm text-encre-3">S’il manque des questions du niveau choisi, la partie se complète avec le niveau voisin.</p>
+          <p className="mt-4 text-sm text-encre-3">S’il manque des questions du niveau choisi, la partie se complète avec le niveau voisin. Tes questions perso sont toutes jouées en premier choix, puis complétées par les thèmes choisis.</p>
         </section>
       </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-or/25 bg-nuit/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+          <div className="min-w-0">
+            <p className="font-display text-xl font-bold text-or-clair" data-testid="launch-summary">
+              {MODES.find(m => m.id === mode)!.title} : {summary || 'aucun thème choisi'}
+            </p>
+            <p className="text-sm text-encre-2">
+              {length} {mode === 'family-feud' ? 'manches' : 'questions'}, niveau {DIFFICULTY_RULES[difficulty].label.toLowerCase()}, {teams ? `${teams} équipes` : 'chacun pour soi'}
+            </p>
+          </div>
+          {error && (
+            <p className="rounded-xl bg-rouge-voile px-4 py-2 font-semibold text-rouge" role="alert">
+              {error}
+            </p>
+          )}
+          <Button size="xl" onClick={launch} disabled={creating || !ready} data-testid="launch">
+            {creating ? 'Création…' : 'Lancer la partie'}
+          </Button>
+        </div>
+      </div>
+
+      {editing && <CustomEditor mode={mode} items={myItems} onChange={saveMine} onClose={() => setEditing(false)} />}
     </Shell>
   );
 }
 
-function ThemeCard({ title, detail, featured, busy, disabled, onClick, testId }: { title: string; detail: string; featured?: boolean; busy: boolean; disabled: boolean; onClick: () => void; testId: string }) {
+function ThemeCard({ title, detail, selected, disabled, onClick, action, testId }: { title: string; detail: string; selected: boolean; disabled?: boolean; onClick: () => void; action?: { label: string; onClick: () => void }; testId: string }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className={cx(
-        'group flex min-h-28 flex-col justify-between rounded-2xl p-5 text-left transition disabled:cursor-not-allowed disabled:opacity-50',
-        featured ? 'bg-vert-nuit text-white hover:bg-vert-fonce' : 'bg-surface ring-1 ring-ligne hover:ring-2 hover:ring-vert',
-      )}
-      data-testid={testId}
-    >
-      <span className="text-lg font-bold leading-snug tracking-tight">{title}</span>
-      <span className="mt-3 flex items-end justify-between gap-3">
-        <span className={cx('text-sm', featured ? 'text-white/75' : 'text-encre-2')}>{detail}</span>
-        <span className={cx('shrink-0 rounded-lg px-2.5 py-1 text-sm font-semibold transition', featured ? 'bg-white/15' : 'bg-vert-pale text-vert group-hover:bg-vert group-hover:text-white')}>{busy ? 'Création…' : 'Lancer'}</span>
+    <div className={cx('relative flex min-h-28 flex-col rounded-2xl transition', selected ? 'bg-or-voile ring-2 ring-or' : 'bg-surface/80 ring-1 ring-ligne hover:ring-or/50', disabled && 'opacity-40')}>
+      <button type="button" onClick={onClick} disabled={disabled} aria-pressed={selected} className="flex flex-1 flex-col justify-between rounded-2xl p-5 pr-12 text-left disabled:cursor-not-allowed" data-testid={testId}>
+        <span className="font-display text-xl font-bold leading-snug">{title}</span>
+        <span className={cx('mt-3 text-sm text-encre-2', action && 'pr-16')}>{detail}</span>
+      </button>
+      <span className={cx('pointer-events-none absolute right-4 top-4 grid h-6 w-6 place-items-center rounded-full', selected ? 'or-brosse text-sombre' : 'ring-1 ring-ligne')} aria-hidden>
+        {selected && (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m5 12 5 5 9-10" />
+          </svg>
+        )}
       </span>
-    </button>
+      {action && (
+        <button type="button" onClick={action.onClick} className="absolute bottom-4 right-4 rounded-lg bg-white/10 px-2.5 py-1 text-sm font-semibold text-or-clair hover:bg-white/15" data-testid={`${testId}-edit`}>
+          {action.label}
+        </button>
+      )}
+    </div>
   );
 }
 
 function Segmented<T extends string | number>({ value, onChange, options, testId }: { value: T; onChange: (v: T) => void; options: Array<{ value: T; label: string }>; testId?: string }) {
   return (
-    <div className="flex flex-wrap gap-1 rounded-xl bg-fond p-1 ring-1 ring-ligne ring-inset" role="radiogroup" data-testid={testId}>
+    <div className="flex flex-wrap gap-1 rounded-xl bg-nuit/60 p-1 ring-1 ring-ligne ring-inset" role="radiogroup" data-testid={testId}>
       {options.map(o => (
         <button
           key={String(o.value)}
@@ -279,7 +350,7 @@ function Segmented<T extends string | number>({ value, onChange, options, testId
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
-          className={cx('h-9 min-w-10 flex-auto whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition', value === o.value ? 'bg-surface text-encre shadow-[0_1px_3px_rgb(20_35_29/0.15)] ring-1 ring-ligne' : 'text-encre-2 hover:text-encre')}
+          className={cx('h-9 min-w-10 flex-auto whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition', value === o.value ? 'or-brosse text-sombre shadow-[0_6px_14px_-8px_var(--color-or)]' : 'text-encre-2 hover:bg-white/5 hover:text-encre')}
         >
           {o.label}
         </button>
@@ -305,9 +376,14 @@ function Shell({ children }: { children: ReactNode }) {
         <Link href="/" aria-label="Accueil">
           <Logo />
         </Link>
-        <SoundToggle />
+        <div className="flex items-center gap-2">
+          <Link href="/" className="rounded-xl px-3 py-2 text-sm font-semibold text-encre-2 hover:bg-white/5 hover:text-encre">
+            Accueil
+          </Link>
+          <SoundToggle />
+        </div>
       </header>
-      <main className="px-5 pb-20">{children}</main>
+      <main className="px-5 pb-10">{children}</main>
     </div>
   );
 }
@@ -328,9 +404,9 @@ function Unlock({ onDone }: { onDone: () => void }) {
     <Shell>
       <Card className="mx-auto max-w-sm">
         <form onSubmit={submit} className="grid gap-4">
-          <h1 className="text-2xl font-bold tracking-tight">Espace animateur</h1>
+          <h1 className="font-display text-3xl font-bold text-or-clair">Espace animateur</h1>
           <p className="text-encre-2">Saisis le code animateur de la CIMG. Il reste mémorisé sur cet appareil pendant 30 jours.</p>
-          <input type="password" required autoFocus autoComplete="current-password" value={code} onChange={e => setCode(e.target.value)} aria-label="Code animateur" className="h-12 rounded-xl bg-surface px-4 text-lg ring-1 ring-ligne ring-inset outline-none focus:ring-2 focus:ring-vert" />
+          <input type="password" required autoFocus autoComplete="current-password" value={code} onChange={e => setCode(e.target.value)} aria-label="Code animateur" className="h-12 rounded-xl bg-nuit/60 px-4 text-lg ring-1 ring-ligne ring-inset" />
           {error && (
             <p className="font-semibold text-rouge" role="alert">
               {error}
@@ -349,7 +425,7 @@ function SetupNeeded() {
   return (
     <Shell>
       <Card className="mx-auto max-w-2xl">
-        <h1 className="text-2xl font-bold tracking-tight">La base de données n’est pas encore reliée</h1>
+        <h1 className="font-display text-3xl font-bold text-or-clair">La base de données n’est pas encore reliée</h1>
         <p className="mt-3 text-encre-2">Les variables publiques de Supabase sont présentes, mais le serveur ne trouve pas la connexion Postgres.</p>
         <ol className="mt-5 grid list-decimal gap-2 pl-6">
           <li>Dans Vercel, ouvrez le projet, onglet Storage, et vérifiez que la base Supabase est bien connectée à ce projet.</li>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/lexend';
+import '@fontsource-variable/reem-kufi';
 import '@fontsource/amiri/400.css';
 import '@fontsource/amiri/700.css';
 import './globals.css';
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f3f4ef',
+  themeColor: '#061b15',
   width: 'device-width',
   initialScale: 1,
 };

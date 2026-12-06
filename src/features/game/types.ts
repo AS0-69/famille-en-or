@@ -40,7 +40,7 @@ export interface Settings {
   maxPlayers: number;
 }
 
-export const DEFAULT_TEAM_NAMES = ['Équipe Verte', 'Équipe Or', 'Équipe Bleue', 'Équipe Rouge', 'Équipe Violette', 'Équipe Turquoise', 'Équipe Rose', 'Équipe Olive'];
+export const DEFAULT_TEAM_NAMES = ['Équipe Verte', 'Équipe Or', 'Équipe Bleue', 'Équipe Rouge', 'Équipe Violette', 'Équipe Turquoise', 'Équipe Grenat', 'Équipe Olive'];
 
 /**
  * Barème, identique pour tous et affiché aux joueurs :

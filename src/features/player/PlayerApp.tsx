@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { ANSWER_COLORS, Button, Countdown, cx, DemoBanner, formatSeconds, Initials, ordinal, PausedOverlay, Pin, Shape, SHAPE_NAMES, Spinner, teamColor, useNow } from '@/components/ui';
+import { AVATAR_ART, AvatarArt } from '@/components/avatars';
+import { ANSWER_COLORS, Avatar, Button, Countdown, cx, DemoBanner, formatSeconds, ordinal, PausedOverlay, Pin, Shape, SHAPE_NAMES, Spinner, teamColor, useNow } from '@/components/ui';
 import type { PlayerSession } from '@/features/backend';
 import { getBackend } from '@/features/backend';
 import { BUZZ_ANSWER_MS, ranking, remainingMs, teamRanking } from '@/features/game/engine';
@@ -21,7 +22,7 @@ export function PlayerApp({ pin }: { pin: string }) {
   return <Playing pub={pub} session={session} />;
 }
 
-type Me = Pick<PublicPlayer, 'nickname' | 'team'> & { score?: number };
+type Me = Pick<PublicPlayer, 'nickname' | 'team' | 'avatar'> & { score?: number };
 
 function Frame({ children, pub, me }: { children: ReactNode; pub?: PublicState; me?: Me }) {
   const teamName = pub && me && me.team !== null ? pub.teams[me.team]?.name : null;
@@ -30,9 +31,9 @@ function Frame({ children, pub, me }: { children: ReactNode; pub?: PublicState; 
     <div className="flex min-h-dvh flex-col">
       {getBackend().kind === 'demo' && <DemoBanner />}
       {me && (
-        <header className="flex items-center justify-between gap-3 border-b border-ligne bg-surface px-4 py-3">
+        <header className="flex items-center justify-between gap-3 border-b border-or/20 bg-nuit/60 px-4 py-3">
           <span className="inline-flex min-w-0 items-center gap-2.5">
-            <Initials name={me.nickname} team={me.team} size={36} />
+            <Avatar avatar={me.avatar} team={me.team} size={38} />
             <span className="min-w-0 leading-tight">
               <span className="block truncate font-semibold">{me.nickname}</span>
               {teamName && (
@@ -43,7 +44,7 @@ function Frame({ children, pub, me }: { children: ReactNode; pub?: PublicState; 
             </span>
           </span>
           {showScore && (
-            <span className="rounded-lg bg-fond px-3 py-1.5 font-bold tabular-nums ring-1 ring-ligne" data-testid="my-score">
+            <span className="rounded-lg bg-or-voile px-3 py-1.5 font-display text-lg font-bold tabular-nums text-or-clair ring-1 ring-or/40" data-testid="my-score">
               {fr(me.score!)} pts
             </span>
           )}
@@ -58,6 +59,7 @@ function Frame({ children, pub, me }: { children: ReactNode; pub?: PublicState; 
 
 function JoinForm({ pin, error, busy, onJoin }: { pin: string; error: string | null; busy: boolean; onJoin: (n: string, a: string) => void }) {
   const [nickname, setNickname] = useState('');
+  const [avatar, setAvatar] = useState<string>(() => AVATARS[Math.floor(Math.random() * AVATARS.length)]);
   const [local, setLocal] = useState<string | null>(null);
 
   function submit(e: FormEvent) {
@@ -65,7 +67,7 @@ function JoinForm({ pin, error, busy, onJoin }: { pin: string; error: string | n
     const check = checkNickname(nickname);
     if (!check.ok) return setLocal(check.reason);
     setLocal(null);
-    onJoin(check.value, AVATARS[0]);
+    onJoin(check.value, avatar);
   }
 
   return (
@@ -73,14 +75,25 @@ function JoinForm({ pin, error, busy, onJoin }: { pin: string; error: string | n
       <form onSubmit={submit} className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-5 pb-10">
         <div className="text-center">
           <p className="text-sm text-encre-2">Partie</p>
-          <Pin pin={pin} className="text-4xl" />
+          <Pin pin={pin} className="text-5xl text-or-clair" />
         </div>
         <label className="grid gap-2">
           <span className="font-semibold">Ton prénom ou pseudo</span>
-          <input autoFocus required maxLength={NICKNAME_MAX} autoComplete="nickname" value={nickname} onChange={e => setNickname(e.target.value)} className="h-14 w-full rounded-xl bg-surface px-4 text-xl ring-1 ring-ligne ring-inset outline-none focus:ring-2 focus:ring-vert" placeholder="Ex. : Yasmine" />
+          <input autoFocus required maxLength={NICKNAME_MAX} autoComplete="nickname" value={nickname} onChange={e => setNickname(e.target.value)} className="h-14 w-full rounded-xl bg-surface px-4 text-xl ring-1 ring-ligne ring-inset placeholder:text-encre-3" placeholder="Ex. : Hamza" />
         </label>
+        <fieldset>
+          <legend className="mb-2 font-semibold">Ton emblème</legend>
+          <div className="grid grid-cols-6 gap-2">
+            {AVATARS.map(a => (
+              <button key={a} type="button" onClick={() => setAvatar(a)} aria-pressed={avatar === a} aria-label={AVATAR_ART[a].label} title={AVATAR_ART[a].label} className={cx('grid aspect-square place-items-center rounded-full p-2.5 transition', avatar === a ? 'or-brosse text-sombre ring-2 ring-or-clair ring-offset-2 ring-offset-fond' : 'bg-surface-2 text-encre-2 ring-1 ring-ligne hover:text-encre')} data-testid={`avatar-${a}`}>
+                <AvatarArt id={a} />
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-sm text-encre-3">{AVATAR_ART[avatar as keyof typeof AVATAR_ART]?.label}</p>
+        </fieldset>
         {(local || error) && (
-          <p className="rounded-xl bg-rouge-pale p-3 font-semibold text-rouge" role="alert">
+          <p className="rounded-xl bg-rouge-voile p-3 font-semibold text-rouge" role="alert">
             {local || error}
           </p>
         )}
@@ -108,7 +121,7 @@ function Playing({ pub, session }: { pub: PublicState; session: PlayerSession })
     );
 
   return (
-    <Frame pub={pub} me={me ?? { nickname: session.nickname, team: null }}>
+    <Frame pub={pub} me={me ?? { nickname: session.nickname, avatar: session.avatar, team: null }}>
       {!me ? (
         <Centered title="Connexion…" text="L’écran de la salle valide ton entrée." spinner />
       ) : pub.phase === 'lobby' ? (
@@ -129,7 +142,7 @@ function Centered({ title, text, spinner, tone, children, testId }: { title: str
   return (
     <div className="flex flex-1 animate-in flex-col items-center justify-center gap-3 text-center" data-testid={testId}>
       {spinner && <div className="h-10 w-10 animate-spin rounded-full border-[3px] border-ligne border-t-vert" />}
-      <p className={cx('text-3xl font-bold tracking-tight', tone === 'good' && 'text-vert', tone === 'bad' && 'text-rouge')}>{title}</p>
+      <p className={cx('font-display text-4xl font-bold', tone === 'good' ? 'text-or-clair' : tone === 'bad' ? 'text-rouge' : 'text-encre')}>{title}</p>
       {text && <p className="max-w-xs text-lg text-encre-2">{text}</p>}
       {children}
     </div>
@@ -140,8 +153,10 @@ function Lobby({ pub, me }: { pub: PublicState; me: PublicPlayer }) {
   const count = pub.players.filter(p => !p.kicked).length;
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center" data-testid="player-lobby">
-      <Initials name={me.nickname} team={me.team} size={96} />
-      <p className="text-3xl font-bold tracking-tight">Tu es dans la partie</p>
+      <div className="arche cadre-or grid place-items-center bg-emeraude-nuit px-8 pb-6 pt-10">
+        <Avatar avatar={me.avatar} team={me.team} size={104} />
+      </div>
+      <p className="font-display text-4xl font-bold text-or-clair">Tu es dans la partie</p>
       {me.team !== null && pub.teams[me.team] && (
         <span className="rounded-full px-5 py-2 text-xl font-semibold text-white" style={{ background: teamColor(me.team) }}>
           {pub.teams[me.team].name}
@@ -220,7 +235,7 @@ function ClassicPlayer({ pub, session, me }: { pub: PublicState; session: Player
     <div className="flex items-center justify-between gap-3">
       <p className="text-sm text-encre-2">
         Question {c.index + 1} sur {c.total}
-        {c.variant === 'rapide' && <span className="ml-2 rounded-md bg-or-pale px-2 py-0.5 font-semibold text-encre">Rapide × 1,5</span>}
+        {c.variant === 'rapide' && <span className="ml-2 rounded-md bg-or-voile px-2 py-0.5 font-semibold text-or-clair">Rapide × 1,5</span>}
       </p>
       {pub.phase === 'open' && <Countdown remaining={myTurn && c.buzz.deadline ? Math.max(0, c.buzz.deadline - now) : remaining} total={myTurn ? BUZZ_ANSWER_MS : q.timeLimitMs} size={52} />}
     </div>
@@ -252,7 +267,7 @@ function ClassicPlayer({ pub, session, me }: { pub: PublicState; session: Player
           <p className="text-xl font-semibold leading-snug">{q.prompt}</p>
           {myTurn ? (
             <>
-              <p className="text-center text-xl font-bold text-vert">À toi ! Choisis vite.</p>
+              <p className="text-center text-xl font-bold text-or-clair">À toi ! Choisis vite.</p>
               <ChoiceGrid choices={q.choices} onChoose={choose} />
             </>
           ) : c.buzz.locked.includes(me.id) ? (
@@ -296,10 +311,10 @@ function ClassicPlayer({ pub, session, me }: { pub: PublicState; session: Player
     if (result && result.choice >= 0)
       return (
         <div className={cx('-mx-4 -my-5 flex flex-1 animate-in flex-col items-center justify-center gap-3 px-6 text-center text-white', result.correct ? 'bg-vert' : 'bg-rouge')} data-testid="player-result">
-          <p className="text-5xl font-bold tracking-tight">{result.correct ? 'Bonne réponse' : 'Raté'}</p>
+          <p className="font-display text-5xl font-bold">{result.correct ? 'Bonne réponse' : 'Raté'}</p>
           {result.correct ? (
             <>
-              <p className="text-6xl font-bold tabular-nums">+{fr(result.points)}</p>
+              <p className="font-display text-7xl font-bold tabular-nums">+{fr(result.points)}</p>
               {c.variant !== 'buzzer' && <p className="text-lg text-white/85">Répondu en {formatSeconds(result.ms)}</p>}
             </>
           ) : (
@@ -314,7 +329,7 @@ function ClassicPlayer({ pub, session, me }: { pub: PublicState; session: Player
   const list = ranking(pub.players);
   const rank = list.findIndex(p => p.id === me.id) + 1;
   const teamRank = me.team !== null ? teamRanking(pub.teams).indexOf(me.team) + 1 : 0;
-  return <Centered title={rank ? `${ordinal(rank)} sur ${list.length}` : 'Classement'} text={teamRank ? `Ton équipe est ${ordinal(teamRank)}.` : 'Regarde le classement sur l’écran.'} />;
+  return <Centered title={rank ? `${ordinal(rank)} sur ${list.length}` : 'Classement'} text={teamRank ? `Ton équipe est ${ordinal(teamRank, true)}.` : 'Regarde le classement sur l’écran.'} />;
 }
 
 function FamilyPlayer({ pub, session, me }: { pub: PublicState; session: PlayerSession; me: PublicPlayer }) {
@@ -368,12 +383,12 @@ function FamilyPlayer({ pub, session, me }: { pub: PublicState; session: PlayerS
       <div className="text-center">
         <p className="text-sm text-encre-2">
           Manche {f.index + 1} sur {f.total}
-          {f.multiplier > 1 && <span className="ml-2 rounded-md bg-or-pale px-2 py-0.5 font-semibold text-encre">Points × {f.multiplier}</span>}
+          {f.multiplier > 1 && <span className="ml-2 rounded-md bg-or-voile px-2 py-0.5 font-semibold text-or-clair">Points × {f.multiplier}</span>}
         </p>
         <p className="mt-1 text-2xl font-bold leading-snug tracking-tight">{f.prompt}</p>
         {pub.phase !== 'ff-round-end' && (
           <p className="mt-2 text-sm text-encre-2">
-            Cagnotte <b className="text-encre">{f.pot}</b>
+            Cagnotte <b className="font-display text-base text-or-clair">{f.pot}</b>
             {f.strikes > 0 && (
               <span className="ml-3 font-semibold text-rouge">
                 {f.strikes} erreur{f.strikes > 1 ? 's' : ''}
@@ -393,18 +408,35 @@ function FamilyPlayer({ pub, session, me }: { pub: PublicState; session: PlayerS
 }
 
 function FinalRank({ pub, me }: { pub: PublicState; me: PublicPlayer }) {
+  let title: string;
+  let text: string;
+  let winner = false;
   if (pub.teams.length > 0) {
     const order = teamRanking(pub.teams);
     const myRank = me.team !== null ? order.indexOf(me.team) + 1 : 0;
-    return (
-      <Centered tone={myRank === 1 ? 'good' : undefined} title={`${pub.teams[order[0]].name} gagne`} text={myRank ? `Ton équipe termine ${ordinal(myRank)}.` : undefined}>
-        <p className="mt-2 text-encre-2">Merci d’avoir joué. Barak Allahou fikoum.</p>
-      </Centered>
-    );
+    winner = myRank === 1;
+    title = `${pub.teams[order[0]].name} gagne`;
+    text = myRank ? `Ton équipe termine ${ordinal(myRank, true)}.` : '';
+  } else {
+    const list = ranking(pub.players);
+    const rank = list.findIndex(p => p.id === me.id) + 1;
+    winner = rank === 1;
+    title = `${ordinal(rank)} sur ${list.length}`;
+    text = `${fr(me.score)} points.`;
   }
-  const list = ranking(pub.players);
-  const rank = list.findIndex(p => p.id === me.id) + 1;
-  return <Centered tone={rank === 1 ? 'good' : undefined} title={`${ordinal(rank)} sur ${list.length}`} text={`${fr(me.score)} points. Merci d’avoir joué. Barak Allahou fikoum.`} />;
+  return (
+    <Centered tone={winner ? 'good' : undefined} title={title} text={text} testId="final-rank">
+      <p className="font-arabic text-3xl text-or" lang="ar" dir="rtl">
+        بَارَكَ اللَّهُ فِيكُمْ
+      </p>
+      <p className="text-encre-2">Merci d’avoir joué.</p>
+      <Link href="/" className="mt-4 w-full max-w-xs">
+        <Button size="lg" className="w-full" data-testid="back-home">
+          Retour à l’accueil
+        </Button>
+      </Link>
+    </Centered>
+  );
 }
 
 /** Garde l'écran du téléphone allumé pendant la partie (si le navigateur le permet). */

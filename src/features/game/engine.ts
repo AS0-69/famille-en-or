@@ -5,7 +5,7 @@
  */
 import type { ClassicQuestion, SurveyQuestion } from '@/features/content/types';
 import { findAnswer, normalizeText } from './matching';
-import { checkNickname, isAllowedAvatar } from './nickname';
+import { checkNickname, DEFAULT_AVATAR, isAllowedAvatar } from './nickname';
 import {
   DEFAULT_SETTINGS,
   DEFAULT_TEAM_NAMES,
@@ -142,7 +142,7 @@ function reduceInner(state: GameState, e: GameEvent, now: number): GameState {
       const check = validateJoin(state, e.playerId, e.nickname);
       if (!check.ok) return state;
       const existing = state.players[e.playerId];
-      const avatar = isAllowedAvatar(e.avatar) ? e.avatar : (existing?.avatar ?? '🌙');
+      const avatar = isAllowedAvatar(e.avatar) ? e.avatar : (existing?.avatar ?? DEFAULT_AVATAR);
       const player: Player = existing
         ? { ...existing, nickname: check.nickname, avatar }
         : { id: e.playerId, nickname: check.nickname, avatar, team: smallestTeam(state), score: 0, joinedAt: e.at ?? now, kicked: false, eliminated: false };

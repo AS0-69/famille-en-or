@@ -40,7 +40,10 @@ export function checkNickname(raw: string): NicknameCheck {
 }
 
 /** Galerie fixe : ni photos, ni visages humains. */
-export const AVATARS = ['🌙', '⭐', '🌴', '🐪', '🌹', '🍯', '🌿', '🍇', '🫒', '🌻', '🐎', '🦅', '🐢', '🦋', '🌊', '⛰️'] as const;
+/** Identifiants des avatars illustrés (dessins dans src/components/avatars.tsx, liste reprise par la base). */
+export const AVATARS = ['lanterne', 'croissant', 'coupole', 'minaret', 'palmier', 'tulipe', 'grenade', 'olivier', 'the', 'dallah', 'boussole', 'montagne'] as const;
+export type AvatarId = (typeof AVATARS)[number];
+export const DEFAULT_AVATAR: AvatarId = 'lanterne';
 
 export function isAllowedAvatar(a: string): boolean {
   return (AVATARS as readonly string[]).includes(a);

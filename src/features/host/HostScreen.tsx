@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { QRCodeSVG } from 'qrcode.react';
 import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { ANSWER_COLORS, Button, Card, Countdown, cx, Initials, Kbd, Logo, PausedOverlay, Pin, Shape, SoundToggle, Spinner, teamColor, useNow } from '@/components/ui';
+import { ANSWER_COLORS, Button, Card, Countdown, cx, Avatar, Kbd, Logo, PausedOverlay, Pin, Shape, SoundToggle, Spinner, teamColor, useNow } from '@/components/ui';
 import { getBackend } from '@/features/backend';
 import { BUZZ_ANSWER_MS, INTRO_MS, pointsFor, ranking, remainingMs, teamRanking, toPublic } from '@/features/game/engine';
 import { DIFFICULTY_RULES, type ClassicState, type FamilyState, type GameState, type HostCommand, type PublicPlayer, type PublicState } from '@/features/game/types';
@@ -78,10 +78,10 @@ export function HostScreen({ roomId }: { roomId: string }) {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
-      <header className="flex shrink-0 items-center justify-between gap-6 border-b border-ligne bg-surface px-6 py-3 lg:px-10">
+      <header className="flex shrink-0 items-center justify-between gap-6 border-b border-or/20 bg-nuit/50 px-6 py-3 lg:px-10">
         <Logo size={40} sub={null} />
         <div className="min-w-0 text-center">
-          <p className="truncate text-xl font-bold tracking-tight">{state.title}</p>
+          <p className="truncate font-display text-2xl font-bold text-or-clair">{state.title}</p>
           <p className="text-sm text-encre-2">{subtitle(state)}</p>
         </div>
         <div className="flex items-center gap-4">
@@ -125,21 +125,21 @@ function Lobby({ state, pub, joinUrl, command }: { state: GameState; pub: Public
   const teams = state.settings.teamCount;
   return (
     <div className="grid flex-1 gap-8 xl:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
-      <Card className="flex flex-col items-center justify-center gap-5 text-center">
+      <div className="arche cadre-or flex flex-col items-center justify-center gap-5 bg-emeraude-nuit px-8 pb-8 pt-20 text-center">
         <p className="text-2xl text-encre-2">
           Sur votre téléphone, allez sur
           <br />
           <span className="font-bold text-encre">{host}</span>
         </p>
-        <div className="rounded-2xl bg-fond px-8 py-4 ring-1 ring-ligne" data-testid="room-pin">
-          <Pin pin={state.pin} className="whitespace-nowrap text-[clamp(3.5rem,5.6vw,6rem)]" />
+        <div data-testid="room-pin">
+          <Pin pin={state.pin} className="whitespace-nowrap text-[clamp(3.5rem,5.8vw,6.5rem)] leading-none text-or-clair" />
         </div>
-        <div className="rounded-2xl bg-white p-3 ring-1 ring-ligne">{joinUrl && <QRCodeSVG value={joinUrl} size={200} marginSize={0} fgColor="#14231d" />}</div>
+        <div className="rounded-2xl bg-white p-3">{joinUrl && <QRCodeSVG value={joinUrl} size={190} marginSize={0} fgColor="#061b15" />}</div>
         <p className="text-encre-2">ou scannez le QR code</p>
-      </Card>
+      </div>
 
       <div className="flex min-h-0 flex-col gap-4">
-        <p className="text-3xl font-bold tracking-tight">
+        <p className="font-display text-4xl font-bold">
           {players.length} joueur{players.length > 1 ? 's' : ''} dans la salle
         </p>
         {teams > 0 ? (
@@ -147,9 +147,10 @@ function Lobby({ state, pub, joinUrl, command }: { state: GameState; pub: Public
             {Array.from({ length: teams }, (_, t) => {
               const members = players.filter(p => p.team === t);
               return (
-                <div key={t} className="rounded-2xl bg-surface p-4 ring-1 ring-ligne" style={{ boxShadow: `inset 0 4px 0 ${teamColor(t)}` }}>
+                <div key={t} className="rounded-2xl bg-surface/90 p-4 ring-1 ring-ligne" style={{ boxShadow: `inset 0 4px 0 ${teamColor(t)}` }}>
                   <p className="mb-3 flex items-center justify-between gap-2 text-lg font-bold">
-                    <span className="truncate" style={{ color: teamColor(t) }}>
+                    <span className="flex min-w-0 items-center gap-2 truncate font-display text-xl">
+                      <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: teamColor(t) }} aria-hidden />
                       {state.settings.teamNames[t]}
                     </span>
                     <span className="text-encre-3">{members.length}</span>
@@ -166,7 +167,7 @@ function Lobby({ state, pub, joinUrl, command }: { state: GameState; pub: Public
             })}
           </div>
         ) : (
-          <div className="flex-1 rounded-2xl bg-surface p-5 ring-1 ring-ligne">
+          <div className="flex-1 rounded-2xl bg-surface/90 p-5 ring-1 ring-ligne">
             {players.length === 0 ? (
               <p className="grid h-full min-h-40 place-items-center text-xl text-encre-3">Les joueurs apparaîtront ici dès qu’ils entreront le code.</p>
             ) : (
@@ -188,9 +189,9 @@ function Lobby({ state, pub, joinUrl, command }: { state: GameState; pub: Public
 
 function PlayerChip({ player, onClick, onKick, hint }: { player: PublicPlayer; onClick?: () => void; onKick?: () => void; hint?: string }) {
   return (
-    <span className="group inline-flex animate-in items-center rounded-full bg-fond py-1 pl-1 pr-1 ring-1 ring-ligne">
-      <button type="button" onClick={onClick} title={hint} disabled={!onClick} className="inline-flex items-center gap-2 rounded-full pr-2 text-lg font-semibold enabled:hover:text-vert">
-        <Initials name={player.nickname} team={player.team} size={30} />
+    <span className="group inline-flex animate-in items-center rounded-full bg-surface-2 py-1 pl-1 pr-1 ring-1 ring-ligne">
+      <button type="button" onClick={onClick} title={hint} disabled={!onClick} className="inline-flex items-center gap-2 rounded-full pr-2 text-lg font-semibold enabled:hover:text-or-clair">
+        <Avatar avatar={player.avatar} team={player.team} size={34} />
         {player.nickname}
       </button>
       {onKick && (
@@ -228,15 +229,15 @@ function Scoreboard({ state, pub, command }: { state: GameState; pub: PublicStat
             disabled={!canGive}
             onClick={() => command({ type: 'ff-give-control', team: i })}
             title={canGive ? `Donner la main à ${t.name}` : undefined}
-            className={cx('relative flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl text-left ring-1 transition', compact ? 'flex-col items-start gap-0 px-3 py-2' : 'px-4 py-2.5', lit ? 'text-white ring-transparent' : 'bg-surface ring-ligne', canGive && !lit && 'hover:ring-2 hover:ring-encre-3', tried && 'opacity-45')}
+            className={cx('relative flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl text-left ring-1 transition', compact ? 'flex-col items-start gap-0 px-3 py-2' : 'px-4 py-2.5', lit ? 'animate-glow text-white ring-or-clair' : 'bg-surface/90 ring-ligne', canGive && !lit && 'hover:ring-2 hover:ring-or/60', tried && 'opacity-45')}
             style={lit ? { background: teamColor(i) } : { boxShadow: `inset 5px 0 0 ${teamColor(i)}` }}
             data-testid={`team-score-${i}`}
           >
             <span className="min-w-0 flex-1">
-              <span className={cx('block truncate font-bold leading-tight', compact ? 'text-base' : 'text-lg')}>{t.name}</span>
+              <span className={cx('block truncate font-display font-bold leading-tight', compact ? 'text-lg' : 'text-xl')}>{t.name}</span>
               <span className={cx('block text-xs', lit ? 'text-white/80' : 'text-encre-2')}>{label}</span>
             </span>
-            <span className={cx('font-bold tabular-nums', compact ? 'text-3xl' : 'text-4xl')} data-score>
+            <span className={cx('font-display font-bold tabular-nums', compact ? 'text-3xl' : 'text-5xl', !lit && 'text-or-clair')} data-score>
               {fr(t.score)}
             </span>
           </button>
@@ -262,7 +263,7 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
   return (
     <div className="flex flex-1 flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3 text-lg">
-        <span className="font-semibold text-encre-2">
+        <span className="font-display text-xl font-semibold text-or">
           Question {state.index + 1} sur {state.questions.length}
         </span>
         <span className="flex flex-wrap items-center gap-2">
@@ -288,7 +289,7 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
 
       {state.phase === 'intro' && (
         <div className="mx-auto mt-6 h-2 w-full max-w-2xl overflow-hidden rounded-full bg-ligne">
-          <div className="h-full origin-left bg-vert" style={{ animation: `grow ${INTRO_MS}ms linear forwards` }} />
+          <div className="h-full origin-left bg-or" style={{ animation: `grow ${INTRO_MS}ms linear forwards` }} />
           <style>{'@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}'}</style>
         </div>
       )}
@@ -298,8 +299,8 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
           {Array.from({ length: c.question?.clueCount ?? 0 }, (_, i) => {
             const text = c.question?.clues[i];
             return (
-              <li key={i} className={cx('flex items-center gap-4 rounded-xl px-5 py-3 text-2xl', text ? 'animate-in bg-surface font-semibold ring-1 ring-ligne' : 'bg-encre/5 text-encre-3')}>
-                <span className="w-24 shrink-0 text-base font-semibold text-vert">Indice {i + 1}</span>
+              <li key={i} className={cx('flex items-center gap-4 rounded-xl px-5 py-3 text-2xl', text ? 'animate-in bg-surface font-semibold ring-1 ring-ligne' : 'bg-white/5 text-encre-3')}>
+                <span className="w-24 shrink-0 text-base font-semibold text-or-clair">Indice {i + 1}</span>
                 <span>{text ?? '…'}</span>
               </li>
             );
@@ -331,7 +332,7 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
               const isCorrect = reveal && i === reveal.correct;
               const dim = reveal && !isCorrect;
               return (
-                <div key={i} className={cx('relative flex min-h-28 items-center gap-5 rounded-2xl px-6 py-5 text-3xl font-semibold text-white transition duration-500 xl:text-4xl', dim && 'opacity-25 grayscale', isCorrect && 'ring-[6px] ring-encre ring-offset-4 ring-offset-fond')} style={{ background: ANSWER_COLORS[i] }}>
+                <div key={i} className={cx('relative flex min-h-28 items-center gap-5 rounded-2xl px-6 py-5 text-3xl font-semibold text-white transition duration-500 xl:text-4xl', dim && 'opacity-25 grayscale', isCorrect && 'ring-[6px] ring-or-clair ring-offset-4 ring-offset-fond')} style={{ background: ANSWER_COLORS[i] }}>
                   <Shape index={i} className="h-10 w-10 shrink-0 opacity-90" />
                   <span className="flex-1 leading-tight">{choice}</span>
                   {reveal && <span className="rounded-lg bg-black/25 px-3 py-1 text-2xl tabular-nums">{reveal.counts[i]}</span>}
@@ -348,7 +349,7 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
             <Card className="py-5">
               {reveal.hadith && (
                 <>
-                  <p className="line-clamp-2 font-arabic text-3xl leading-loose text-vert-fonce" dir="rtl" lang="ar">
+                  <p className="line-clamp-2 font-arabic text-3xl leading-loose text-or-clair" dir="rtl" lang="ar">
                     {reveal.hadith.textAr}
                   </p>
                   <p className="mt-2 line-clamp-3 text-2xl leading-relaxed">{reveal.hadith.textFr}</p>
@@ -375,7 +376,7 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
 }
 
 function Tag({ children, tone }: { children: ReactNode; tone?: 'gold' | 'red' }) {
-  return <span className={cx('rounded-full px-3.5 py-1 text-base font-semibold', tone === 'gold' ? 'bg-or-pale text-encre ring-1 ring-or/40' : tone === 'red' ? 'bg-rouge-pale text-rouge' : 'bg-surface text-encre ring-1 ring-ligne')}>{children}</span>;
+  return <span className={cx('rounded-full px-3.5 py-1 text-base font-semibold', tone === 'gold' ? 'bg-or-voile text-or-clair ring-1 ring-or/40' : tone === 'red' ? 'bg-rouge-voile text-rouge ring-1 ring-rouge/40' : 'bg-surface text-encre ring-1 ring-ligne')}>{children}</span>;
 }
 
 function Leaderboard({ pub, title }: { pub: PublicState; title: string }) {
@@ -384,27 +385,27 @@ function Leaderboard({ pub, title }: { pub: PublicState; title: string }) {
   return (
     <div className={cx('mx-auto grid w-full flex-1 content-center gap-10', pub.teams.length ? 'max-w-6xl lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]' : 'max-w-3xl')}>
       <div>
-        <h2 className="mb-5 text-3xl font-bold tracking-tight">{title}</h2>
+        <h2 className="mb-5 font-display text-4xl font-bold text-or-clair">{title}</h2>
         <ol className="grid gap-2">
           {top.map((p, i) => (
-            <li key={p.id} className={cx('flex animate-in items-center gap-4 rounded-xl px-5 py-3 text-2xl ring-1', i === 0 ? 'bg-vert-pale ring-vert/30' : 'bg-surface ring-ligne')} style={{ animationDelay: `${i * 50}ms` }}>
+            <li key={p.id} className={cx('flex animate-in items-center gap-4 rounded-xl px-5 py-3 text-2xl ring-1', i === 0 ? 'bg-or-voile ring-or/50' : 'bg-surface/90 ring-ligne')} style={{ animationDelay: `${i * 50}ms` }}>
               <span className="w-8 text-center font-bold text-encre-2">{i + 1}</span>
-              <Initials name={p.nickname} team={p.team} size={40} />
+              <Avatar avatar={p.avatar} team={p.team} size={40} />
               <span className={cx('flex-1 truncate font-semibold', p.eliminated && 'text-encre-3 line-through')}>{p.nickname}</span>
-              <span className="font-bold tabular-nums">{fr(p.score)}</span>
+              <span className="font-display font-bold tabular-nums text-or-clair">{fr(p.score)}</span>
             </li>
           ))}
         </ol>
       </div>
       {pub.teams.length > 0 && (
         <div>
-          <h2 className="mb-5 text-3xl font-bold tracking-tight">Équipes</h2>
+          <h2 className="mb-5 font-display text-4xl font-bold text-or-clair">Équipes</h2>
           <ol className="grid gap-2">
             {teams.map((t, i) => (
               <li key={t} className="flex animate-in items-center gap-4 rounded-xl px-5 py-3 text-2xl text-white" style={{ background: teamColor(t), animationDelay: `${i * 50}ms` }}>
                 <span className="w-6 font-bold text-white/80">{i + 1}</span>
                 <span className="flex-1 truncate font-semibold">{pub.teams[t].name}</span>
-                <span className="font-bold tabular-nums">{fr(pub.teams[t].score)}</span>
+                <span className="font-display font-bold tabular-nums">{fr(pub.teams[t].score)}</span>
               </li>
             ))}
           </ol>
@@ -427,10 +428,10 @@ function FamilyStage({ state, pub, command }: { state: FamilyState; pub: PublicS
   return (
     <div className="flex flex-1 flex-col gap-5">
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-lg">
-        <span className="font-semibold text-encre-2">
+        <span className="font-display text-xl font-semibold text-or">
           Manche {state.index + 1} sur {state.questions.length}
         </span>
-        <span className="rounded-full bg-vert-pale px-5 py-1.5 text-xl font-semibold text-vert-fonce" data-testid="ff-status">
+        <span className="rounded-full bg-or-voile px-5 py-1.5 text-xl font-semibold text-or-clair ring-1 ring-or/40" data-testid="ff-status">
           {statusLine(state, pub)}
         </span>
         <span className="flex items-center justify-end gap-3">
@@ -443,7 +444,7 @@ function FamilyStage({ state, pub, command }: { state: FamilyState; pub: PublicS
         {q.prompt}
       </h2>
 
-      <div className="mx-auto mb-1 w-full max-w-6xl rounded-3xl bg-vert-nuit p-4 shadow-[0_20px_50px_-24px_var(--color-vert-nuit)] sm:p-5">
+      <div className="cadre-or mx-auto mb-2 w-full max-w-6xl rounded-3xl bg-emeraude-nuit p-4 sm:p-5">
         <ol className={cx('grid gap-2.5', twoCols && 'grid-cols-2')}>
           {f.slots.map((slot, i) => {
             const shown = slot.text !== null;
@@ -456,13 +457,13 @@ function FamilyStage({ state, pub, command }: { state: FamilyState; pub: PublicS
                   title={shown ? undefined : `Valider la réponse ${i + 1} (touche ${i + 1})`}
                   className={cx(
                     'flex h-[clamp(3rem,7vh,4.5rem)] w-full items-center gap-4 rounded-xl px-4 text-left text-[clamp(1.5rem,3.4vh,2rem)] font-semibold transition',
-                    shown ? cx('animate-flip [animation-delay:var(--flip-delay)]', slot.earned ? 'bg-white text-encre' : 'bg-white/10 text-white/70') : 'bg-vert-fonce text-white enabled:hover:bg-vert',
+                    shown ? cx('animate-flip [animation-delay:var(--flip-delay)]', slot.earned ? 'bg-ivoire text-sombre' : 'bg-white/5 text-encre-2') : 'bg-gradient-to-b from-emeraude to-[#0a3a2c] text-white ring-1 ring-inset ring-or/15 enabled:hover:ring-or/60',
                   )}
                   data-testid={`slot-${i}`}
                 >
-                  <span className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-full text-xl font-bold', shown ? (slot.earned ? 'bg-vert-pale text-vert' : 'bg-white/10') : 'bg-or-clair text-vert-nuit')}>{i + 1}</span>
+                  <span className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-full text-xl font-bold', shown ? (slot.earned ? 'bg-sombre/10 text-sombre' : 'bg-white/10') : 'or-brosse text-sombre')}>{i + 1}</span>
                   <span className="flex-1 truncate">{slot.text ?? ''}</span>
-                  {slot.points !== null && <span className={cx('w-16 rounded-lg py-1 text-center text-2xl font-bold tabular-nums', slot.earned ? 'bg-or-pale text-encre' : 'text-white/60')}>{slot.points}</span>}
+                  {slot.points !== null && <span className={cx('w-16 rounded-lg py-1 text-center text-2xl font-bold tabular-nums', slot.earned ? 'or-brosse font-display text-sombre' : 'font-display text-encre-2')}>{slot.points}</span>}
                 </button>
               </li>
             );
@@ -473,12 +474,12 @@ function FamilyStage({ state, pub, command }: { state: FamilyState; pub: PublicS
           <span className="text-lg" data-testid="pot">
             {showPot ? (
               <>
-                Cagnotte <b className="ml-1 text-3xl text-or-clair tabular-nums">{f.pot}</b>
+                Cagnotte <b className="ml-1 font-display text-4xl text-or-clair tabular-nums">{f.pot}</b>
               </>
             ) : (
               f.roundWinner !== null && (
                 <>
-                  {pub.teams[f.roundWinner]?.name} <b className="ml-1 text-3xl text-or-clair tabular-nums">+{f.roundPoints}</b>
+                  {pub.teams[f.roundWinner]?.name} <b className="ml-1 font-display text-4xl text-or-clair tabular-nums">+{f.roundPoints}</b>
                 </>
               )
             )}
@@ -532,14 +533,14 @@ function Podium({ state, pub }: { state: GameState; pub: PublicState }) {
   const heights = ['h-40', 'h-56', 'h-28'];
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-8">
-      <h2 className="text-center text-6xl font-bold tracking-tight">{top[0] ? `${top[0].label} l’emporte` : 'Fin de la partie'}</h2>
+      <h2 className="text-center font-display text-7xl font-bold text-or-clair">{top[0] ? `${top[0].label} l’emporte` : 'Fin de la partie'}</h2>
       <div className="flex items-end gap-4">
         {order.map((p, i) =>
           p ? (
             <div key={p.key} className="flex w-60 animate-in flex-col items-center gap-2" style={{ animationDelay: `${[200, 400, 0][i]}ms` }}>
-              <span className="max-w-full truncate text-2xl font-bold">{p.label}</span>
+              <span className="max-w-full truncate font-display text-3xl font-bold">{p.label}</span>
               <span className="text-lg tabular-nums text-encre-2">{fr(p.score)} points</span>
-              <div className={cx('grid w-full place-items-center rounded-t-2xl text-6xl font-bold text-white', heights[i])} style={{ background: p.color }}>
+              <div className={cx('arche grid w-full place-items-center pt-6 font-display text-7xl font-bold text-white shadow-[inset_0_2px_0_rgb(255_255_255/0.25)]', heights[i], i === 1 && 'ring-2 ring-or-clair')} style={{ background: p.color }}>
                 {[2, 1, 3][i]}
               </div>
             </div>
@@ -553,7 +554,7 @@ function Podium({ state, pub }: { state: GameState; pub: PublicState }) {
           Meilleur joueur : <b className="text-encre">{players[0].nickname}</b>, {fr(players[0].score)} points
         </p>
       )}
-      <p className="font-arabic text-4xl text-vert" dir="rtl" lang="ar">
+      <p className="font-arabic text-5xl text-or" dir="rtl" lang="ar">
         بَارَكَ اللَّهُ فِيكُمْ
       </p>
     </div>
@@ -568,7 +569,7 @@ function ControlBar({ state, pub, command, onRemote }: { state: GameState; pub: 
   const playing = state.phase !== 'lobby' && state.phase !== 'podium';
   const judge = canJudge(pub);
   return (
-    <footer className="relative z-[60] flex shrink-0 items-center gap-4 border-t border-ligne bg-surface px-6 py-3 lg:px-10">
+    <footer className="relative z-[60] flex shrink-0 items-center gap-4 border-t border-or/20 bg-nuit/80 px-6 py-3 lg:px-10">
       <div className="flex shrink-0 items-center gap-1">
         {playing && (
           <Button variant="secondary" size="sm" onClick={() => command(paused ? { type: 'resume' } : { type: 'pause' })}>
@@ -612,24 +613,24 @@ function RemoteDialog({ url, onClose }: { url: string; onClose: () => void }) {
   const [shown, setShown] = useState(false);
   const demo = getBackend().kind === 'demo';
   return (
-    <div className="fixed inset-0 z-[70] grid place-items-center bg-encre/40 p-6 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="remote-title" onClick={onClose}>
+    <div className="fixed inset-0 z-[70] grid place-items-center bg-black/60 p-6 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="remote-title" onClick={onClose}>
       <div className="w-full max-w-lg" onClick={e => e.stopPropagation()}>
         <Card>
-          <h2 id="remote-title" className="text-2xl font-bold tracking-tight">
+          <h2 id="remote-title" className="font-display text-3xl font-bold text-or-clair">
             Télécommande sur téléphone
           </h2>
           <p className="mt-2 text-encre-2">Pilotez la partie depuis votre téléphone : réponses attendues, validation, erreurs, buzzers et passage à la suite. Ce lien donne le contrôle de la partie : ne le partagez pas.</p>
           {demo ? (
-            <p className="mt-4 rounded-xl bg-or-pale p-3 text-sm">En mode démo, la télécommande s’ouvre dans un autre onglet de ce navigateur.</p>
+            <p className="mt-4 rounded-xl bg-or-voile p-3 text-sm">En mode démo, la télécommande s’ouvre dans un autre onglet de ce navigateur.</p>
           ) : shown ? (
             <div className="mt-5 grid place-items-center gap-3">
-              <div className="rounded-2xl bg-white p-3 ring-1 ring-ligne">
-                <QRCodeSVG value={url} size={220} marginSize={0} fgColor="#14231d" />
+              <div className="rounded-2xl bg-white p-3">
+                <QRCodeSVG value={url} size={220} marginSize={0} fgColor="#061b15" />
               </div>
               <p className="text-sm text-encre-2">Scannez, puis fermez cette fenêtre.</p>
             </div>
           ) : (
-            <div className="mt-5 rounded-xl bg-rouge-pale p-4 text-sm">
+            <div className="mt-5 rounded-xl bg-rouge-voile p-4 text-sm">
               Le QR code sera visible par toute la salle si l’écran est projeté. Coupez l’image du vidéoprojecteur avant de l’afficher.
               <Button variant="secondary" size="sm" className="mt-3 w-full" onClick={() => setShown(true)}>
                 Afficher le QR code
@@ -637,7 +638,7 @@ function RemoteDialog({ url, onClose }: { url: string; onClose: () => void }) {
             </div>
           )}
           <div className="mt-5 flex justify-between gap-3">
-            <a href={url} target="_blank" rel="noopener" className="inline-flex h-11 items-center rounded-xl px-3 font-semibold text-vert hover:bg-vert-pale">
+            <a href={url} target="_blank" rel="noopener" className="inline-flex h-11 items-center rounded-xl px-3 font-semibold text-or-clair hover:bg-vert-voile">
               Ouvrir dans un onglet
             </a>
             <Button variant="secondary" onClick={onClose}>

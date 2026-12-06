@@ -11,10 +11,10 @@ function run<S extends ClassicState | FamilyState>(state: S, events: Array<[Game
   return events.reduce((s, [e, t]) => reduce(s, e, t), state);
 }
 const T0 = 1_000_000;
-const join = (id: string, nickname: string): [GameEvent, number] => [{ type: 'join', playerId: id, nickname, avatar: '🌙' }, T0];
+const join = (id: string, nickname: string): [GameEvent, number] => [{ type: 'join', playerId: id, nickname, avatar: 'lanterne' }, T0];
 
 function classic(variants?: Variant[], settings: Partial<Settings> = {}, questions = [mcq('q1'), mcq('q2', 0)]) {
-  return run(createClassicState({ roomId: 'r', pin: '123456', title: 'Test', questions, variants, settings, now: T0 }), [join('a', 'Amina'), join('b', 'Bilal'), [{ type: 'start' }, T0]]);
+  return run(createClassicState({ roomId: 'r', pin: '123456', title: 'Test', questions, variants, settings, now: T0 }), [join('a', 'Anas'), join('b', 'Bilal'), [{ type: 'start' }, T0]]);
 }
 const open = (s: ClassicState) => reduce(s, { type: 'tick' }, T0 + INTRO_MS);
 const OPEN = T0 + INTRO_MS;
@@ -141,7 +141,7 @@ describe('variantes de manches', () => {
 
 describe('équipes au quiz classique', () => {
   it('répartit les joueurs ; le score d’équipe est la moyenne de ses joueurs', () => {
-    let s = run(createClassicState({ roomId: 'r', pin: '123456', title: 'Test', questions: [mcq('q1')], settings: { teamCount: 2 }, now: T0 }), [join('a', 'Amina'), join('b', 'Bilal'), join('c', 'Chaima'), [{ type: 'start' }, T0]]);
+    let s = run(createClassicState({ roomId: 'r', pin: '123456', title: 'Test', questions: [mcq('q1')], settings: { teamCount: 2 }, now: T0 }), [join('a', 'Anas'), join('b', 'Bilal'), join('c', 'Ismail'), [{ type: 'start' }, T0]]);
     s = open(s);
     s = run(s, [
       [{ type: 'answer', playerId: 'a', choice: 1, at: OPEN }, OPEN],
@@ -155,7 +155,7 @@ describe('équipes au quiz classique', () => {
 
 describe('Famille en or', () => {
   const qs = [survey('s1', [['Fraise', 50], ['Cerise', 30], ['Framboise', 20]]), survey('s2', [['Orange', 60], ['Citron', 40]])];
-  const ff = (teamCount = 2, settings: Partial<Settings> = {}, players = ['Amina', 'Bilal', 'Chaïma']) =>
+  const ff = (teamCount = 2, settings: Partial<Settings> = {}, players = ['Anas', 'Bilal', 'Ismaïl']) =>
     run(createFamilyState({ roomId: 'r', pin: '654321', title: 'Test', questions: qs, now: T0, settings: { teamCount, maxStrikes: 3, finalDouble: false, ...settings } }), [
       ...players.map((n, i) => join(String.fromCharCode(97 + i), n)),
       [{ type: 'start' }, T0],
@@ -163,7 +163,7 @@ describe('Famille en or', () => {
     ]);
 
   it('les buzzers ne répondent qu’une fois ouverts par l’animateur', () => {
-    let s = run(createFamilyState({ roomId: 'r', pin: '654321', title: 'Test', questions: qs, now: T0, settings: { teamCount: 2 } }), [join('a', 'Amina'), join('b', 'Bilal'), [{ type: 'start' }, T0]]);
+    let s = run(createFamilyState({ roomId: 'r', pin: '654321', title: 'Test', questions: qs, now: T0, settings: { teamCount: 2 } }), [join('a', 'Anas'), join('b', 'Bilal'), [{ type: 'start' }, T0]]);
     s = reduce(s, { type: 'buzz', playerId: 'a' }, T0 + 1);
     expect(s.buzzWinner).toBeNull();
     s = run(s, [[{ type: 'ff-open-buzzers' }, T0 + 2], [{ type: 'buzz', playerId: 'b' }, T0 + 3], [{ type: 'buzz', playerId: 'a' }, T0 + 4]]);
@@ -171,7 +171,7 @@ describe('Famille en or', () => {
   });
 
   it('répartit les joueurs sur 8 équipes au maximum', () => {
-    const names = ['Amina', 'Bilal', 'Chaima', 'Dounia', 'Elias', 'Farah', 'Ghali', 'Hiba', 'Ilyes', 'Jade'];
+    const names = ['Anas', 'Bilal', 'Ismail', 'Driss', 'Elias', 'Farid', 'Ghali', 'Hicham', 'Ilyes', 'Jade'];
     const s = ff(12, {}, names);
     expect(s.settings.teamCount).toBe(8);
     expect(s.teamScores).toHaveLength(8);
@@ -187,7 +187,7 @@ describe('Famille en or', () => {
   });
 
   it('face-à-face à quatre équipes : après une erreur, les autres équipes peuvent buzzer', () => {
-    let s = ff(4, {}, ['Amina', 'Bilal', 'Chaima', 'Dounia']);
+    let s = ff(4, {}, ['Anas', 'Bilal', 'Ismail', 'Driss']);
     s = run(s, [[{ type: 'buzz', playerId: 'a' }, T0 + 1], [{ type: 'guess', playerId: 'a', text: 'banane' }, T0 + 2]]);
     expect([s.phase, s.faceoffTried, s.buzzWinner, s.buzzOpen]).toEqual(['ff-faceoff', [0], null, true]);
     expect(reduce(s, { type: 'buzz', playerId: 'a' }, T0 + 3).buzzWinner).toBeNull(); // déjà tenté
@@ -196,7 +196,7 @@ describe('Famille en or', () => {
   });
 
   it('vol à quatre équipes : la première équipe qui buzze tente le vol', () => {
-    let s = ff(4, { maxStrikes: 1 }, ['Amina', 'Bilal', 'Chaima', 'Dounia']);
+    let s = ff(4, { maxStrikes: 1 }, ['Anas', 'Bilal', 'Ismail', 'Driss']);
     s = run(s, [
       [{ type: 'buzz', playerId: 'a' }, T0 + 1],
       [{ type: 'guess', playerId: 'a', text: 'fraise' }, T0 + 2],

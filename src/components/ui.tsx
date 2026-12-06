@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { useEffect, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { isMuted, setMuted, subscribeMuted, unlockAudio } from '@/features/sound/sfx';
+import { AVATAR_ART, AvatarArt } from './avatars';
 
 export function cx(...parts: Array<string | false | null | undefined>) {
   return parts.filter(Boolean).join(' ');
@@ -10,25 +11,25 @@ export function cx(...parts: Array<string | false | null | undefined>) {
 /* --------------------------------- Couleurs --------------------------------- */
 
 export const TEAM_COLORS = ['var(--color-eq-0)', 'var(--color-eq-1)', 'var(--color-eq-2)', 'var(--color-eq-3)', 'var(--color-eq-4)', 'var(--color-eq-5)', 'var(--color-eq-6)', 'var(--color-eq-7)'];
-export const teamColor = (team: number | null | undefined) => (team === null || team === undefined ? 'var(--color-encre-2)' : TEAM_COLORS[team % TEAM_COLORS.length]);
+export const teamColor = (team: number | null | undefined) => (team === null || team === undefined ? 'var(--color-emeraude)' : TEAM_COLORS[team % TEAM_COLORS.length]);
 export const ANSWER_COLORS = ['var(--color-rep-0)', 'var(--color-rep-1)', 'var(--color-rep-2)', 'var(--color-rep-3)'];
 export const SHAPE_NAMES = ['triangle', 'losange', 'rond', 'carré'];
 
 /* --------------------------------- Boutons --------------------------------- */
 
-type Variant = 'primary' | 'secondary' | 'danger' | 'quiet' | 'dark';
+type Variant = 'primary' | 'secondary' | 'danger' | 'quiet' | 'success';
 
 export function Button({ variant = 'primary', size = 'md', className, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: 'sm' | 'md' | 'lg' | 'xl' }) {
   return (
     <button
       {...props}
       className={cx(
-        'inline-flex select-none items-center justify-center gap-2.5 rounded-xl font-semibold transition-[background-color,box-shadow,transform] duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-40',
-        variant === 'primary' && 'bg-vert text-white shadow-[0_1px_0_rgb(0_0_0/0.12),0_6px_16px_-8px_var(--color-vert)] hover:bg-vert-fonce',
-        variant === 'secondary' && 'bg-surface text-encre ring-1 ring-ligne ring-inset hover:bg-fond',
-        variant === 'danger' && 'bg-rouge text-white shadow-[0_6px_16px_-8px_var(--color-rouge)] hover:brightness-95',
-        variant === 'dark' && 'bg-encre text-white hover:bg-vert-nuit',
-        variant === 'quiet' && 'text-encre-2 hover:bg-encre/5 hover:text-encre',
+        'inline-flex select-none items-center justify-center gap-2.5 rounded-xl font-semibold transition-[background-color,box-shadow,transform,filter] duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-40',
+        variant === 'primary' && 'or-brosse text-sombre shadow-[inset_0_1px_0_rgb(255_255_255/0.45),0_10px_24px_-12px_var(--color-or)] hover:brightness-110',
+        variant === 'success' && 'bg-vert text-white shadow-[0_10px_24px_-12px_var(--color-vert)] hover:brightness-110',
+        variant === 'secondary' && 'bg-surface text-encre ring-1 ring-ligne ring-inset hover:bg-surface-2',
+        variant === 'danger' && 'bg-rouge text-white shadow-[0_10px_24px_-12px_var(--color-rouge)] hover:brightness-110',
+        variant === 'quiet' && 'text-encre-2 hover:bg-white/5 hover:text-encre',
         size === 'sm' && 'h-9 px-3.5 text-sm',
         size === 'md' && 'h-11 px-5 text-base',
         size === 'lg' && 'h-14 px-7 text-lg',
@@ -41,21 +42,21 @@ export function Button({ variant = 'primary', size = 'md', className, ...props }
 
 /** Touche clavier associée à une action de l'écran de la salle. */
 export function Kbd({ children, onDark }: { children: ReactNode; onDark?: boolean }) {
-  return <kbd className={cx('rounded-md px-1.5 py-0.5 font-sans text-xs font-semibold', onDark ? 'bg-white/20 text-white' : 'bg-encre/8 text-encre-2')}>{children}</kbd>;
+  return <kbd className={cx('rounded-md px-1.5 py-0.5 font-sans text-xs font-semibold', onDark ? 'bg-black/20 text-current' : 'bg-white/10 text-encre-2')}>{children}</kbd>;
 }
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cx('rounded-2xl bg-surface p-6 shadow-[0_1px_2px_rgb(20_35_29/0.06)] ring-1 ring-ligne', className)}>{children}</div>;
+  return <div className={cx('rounded-2xl bg-surface/90 p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.04),0_20px_40px_-28px_rgb(0_0_0/0.9)] ring-1 ring-ligne', className)}>{children}</div>;
 }
 
 export function Logo({ size = 40, sub = 'Mosquée Bleue, Villefranche-sur-Saône' }: { size?: number; sub?: string | null }) {
   return (
     <span className="inline-flex items-center gap-3">
-      <span className="overflow-hidden rounded-xl bg-white ring-1 ring-ligne" style={{ width: size, height: size }}>
+      <span className="overflow-hidden rounded-xl bg-white ring-1 ring-or/50" style={{ width: size, height: size }}>
         <Image src="/brand/croissant.png" alt="" width={size} height={size} priority />
       </span>
       <span className="leading-tight">
-        <span className="block text-lg font-bold tracking-tight">Quiz CIMG</span>
+        <span className="block font-display text-xl font-bold text-or-clair">Quiz CIMG</span>
         {sub && <span className="block text-xs text-encre-2">{sub}</span>}
       </span>
     </span>
@@ -79,16 +80,10 @@ export function Shape({ index, className = 'h-7 w-7' }: { index: number; classNa
 
 /* --------------------------------- Joueurs --------------------------------- */
 
-export function initials(name: string) {
-  const words = name.trim().split(/[\s'’-]+/).filter(Boolean);
-  const letters = words.length > 1 ? words[0][0] + words[1][0] : name.trim().slice(0, 2);
-  return letters.toUpperCase();
-}
-
-export function Initials({ name, team, size = 36 }: { name: string; team: number | null; size?: number }) {
+export function Avatar({ avatar, team, size = 36, className }: { avatar: string; team: number | null; size?: number; className?: string }) {
   return (
-    <span className="grid shrink-0 place-items-center rounded-full font-semibold text-white" style={{ width: size, height: size, fontSize: size * 0.38, background: teamColor(team) }} aria-hidden>
-      {initials(name)}
+    <span className={cx('grid shrink-0 place-items-center rounded-full text-ivoire ring-1 ring-white/15', className)} style={{ width: size, height: size, padding: size * 0.17, background: teamColor(team) }} title={AVATAR_ART[avatar as keyof typeof AVATAR_ART]?.label} aria-hidden>
+      <AvatarArt id={avatar} />
     </span>
   );
 }
@@ -110,7 +105,7 @@ export function SoundToggle({ className }: { className?: string }) {
       }}
       aria-pressed={!muted}
       title={muted ? 'Activer le son' : 'Couper le son'}
-      className={cx('grid h-10 w-10 place-items-center rounded-xl text-encre-2 ring-1 ring-ligne ring-inset hover:bg-surface hover:text-encre', className)}
+      className={cx('grid h-10 w-10 place-items-center rounded-xl text-encre-2 ring-1 ring-ligne ring-inset hover:bg-surface-2 hover:text-encre', className)}
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none" />
@@ -142,10 +137,10 @@ export function Countdown({ remaining, total, size = 120 }: { remaining: number;
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }} role="timer" aria-label={`${seconds} secondes restantes`}>
       <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
-        <circle cx="50" cy="50" r={r} fill="var(--color-surface)" stroke="var(--color-ligne)" strokeWidth="8" />
-        <circle cx="50" cy="50" r={r} fill="none" stroke={urgent ? 'var(--color-rouge)' : 'var(--color-vert)'} strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - ratio)} style={{ transition: 'stroke-dashoffset 0.25s linear' }} />
+        <circle cx="50" cy="50" r={r} fill="var(--color-emeraude-nuit)" stroke="var(--color-ligne)" strokeWidth="8" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke={urgent ? 'var(--color-rouge)' : 'var(--color-or)'} strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - ratio)} style={{ transition: 'stroke-dashoffset 0.25s linear' }} />
       </svg>
-      <span className={cx('absolute inset-0 grid place-items-center font-bold tabular-nums', urgent && 'text-rouge')} style={{ fontSize: size * 0.36 }}>
+      <span className={cx('absolute inset-0 grid place-items-center font-display font-bold tabular-nums', urgent && 'text-rouge')} style={{ fontSize: size * 0.4 }}>
         {seconds}
       </span>
     </div>
@@ -154,12 +149,12 @@ export function Countdown({ remaining, total, size = 120 }: { remaining: number;
 
 export function PausedOverlay({ large = false }: { large?: boolean }) {
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-fond/95 p-6 text-center backdrop-blur-sm" role="status">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-nuit/95 p-6 text-center backdrop-blur-sm" role="status">
       <div className="animate-in">
-        <p className={cx('font-arabic text-vert', large ? 'text-6xl' : 'text-4xl')} lang="ar" dir="rtl">
+        <p className={cx('font-arabic text-or', large ? 'text-6xl' : 'text-4xl')} lang="ar" dir="rtl">
           الصَّلَاة
         </p>
-        <p className={cx('mt-4 font-bold tracking-tight', large ? 'text-7xl' : 'text-4xl')}>Pause</p>
+        <p className={cx('mt-4 font-display font-bold', large ? 'text-8xl' : 'text-5xl')}>Pause</p>
         <p className={cx('mt-3 text-encre-2', large ? 'text-3xl' : 'text-lg')}>La partie reprend dans un instant.</p>
       </div>
     </div>
@@ -170,7 +165,7 @@ export function Spinner({ label }: { label: string }) {
   return (
     <div className="grid min-h-dvh place-items-center p-6 text-center" role="status">
       <div>
-        <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-[3px] border-ligne border-t-vert" />
+        <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-[3px] border-ligne border-t-or" />
         <p className="text-encre-2">{label}</p>
       </div>
     </div>
@@ -179,7 +174,7 @@ export function Spinner({ label }: { label: string }) {
 
 export function DemoBanner() {
   return (
-    <div className="bg-or-pale px-4 py-2 text-center text-sm text-encre ring-1 ring-or/30">
+    <div className="bg-or-voile px-4 py-2 text-center text-sm text-or-clair ring-1 ring-or/30">
       <b>Mode démo</b> : l’écran de la salle et les joueurs doivent être des onglets du même navigateur. Reliez Supabase pour jouer avec les téléphones.
     </div>
   );
@@ -187,7 +182,7 @@ export function DemoBanner() {
 
 export function Pin({ pin, className }: { pin: string; className?: string }) {
   return (
-    <span className={cx('font-bold tabular-nums tracking-[0.08em]', className)}>
+    <span className={cx('font-display font-bold tabular-nums tracking-[0.06em]', className)}>
       {pin.slice(0, 3)}
       <span className="inline-block w-[0.3em]" aria-hidden />
       {pin.slice(3)}
@@ -195,8 +190,8 @@ export function Pin({ pin, className }: { pin: string; className?: string }) {
   );
 }
 
-export function ordinal(rank: number) {
-  return rank === 1 ? '1er' : `${rank}e`;
+export function ordinal(rank: number, feminine = false) {
+  return rank === 1 ? (feminine ? '1re' : '1er') : `${rank}e`;
 }
 
 export function formatSeconds(ms: number) {

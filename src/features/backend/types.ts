@@ -1,4 +1,4 @@
-import type { CatalogEntry } from '@/features/content/types';
+import type { CatalogEntry, ClassicQuestion, SurveyQuestion } from '@/features/content/types';
 import type { ContentSelection } from '@/features/content/catalog';
 import type { JoinCheck } from '@/features/game/engine';
 import type { GameState, HostCommand, PlayerAction, PublicState, Settings } from '@/features/game/types';
@@ -43,6 +43,8 @@ export type JoinResult = { ok: true; session: PlayerSession } | { ok: false; rea
 export interface CreateRoomInput {
   selection: ContentSelection;
   settings: Partial<Settings>;
+  /** Questions personnalisées de l'animateur ; `only` : sans questions du catalogue. */
+  custom?: { questions: ClassicQuestion[] | SurveyQuestion[]; only: boolean };
 }
 
 export interface HostAccess {

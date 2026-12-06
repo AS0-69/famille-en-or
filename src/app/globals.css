@@ -1,45 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  /* Fond clair et sobre, encre vert profond, vert de la mosquée en couleur principale, or en touche rare. */
-  --color-fond: #f3f4ef;
-  --color-surface: #ffffff;
-  --color-encre: #14231d;
-  --color-encre-2: #4e5c55;
-  --color-encre-3: #7b8780;
-  --color-ligne: #dde1d9;
-  --color-vert: #0e7c5b;
-  --color-vert-fonce: #0a5c44;
-  --color-vert-nuit: #0c3d2f;
-  --color-vert-pale: #e2f0ea;
-  --color-or: #b8862a;
-  --color-or-clair: #e9c77b;
-  --color-or-pale: #f7eedb;
-  --color-rouge: #c93c3c;
-  --color-rouge-pale: #f9e4e2;
+  /* Plateau du soir : émeraude profond, or brossé, ivoire. */
+  --color-nuit: #03110c;
+  --color-fond: #061b15;
+  --color-surface: #0b2920;
+  --color-surface-2: #11372b;
+  --color-ligne: #1f4a3b;
+  --color-encre: #f5eedd;
+  --color-encre-2: #bcc6b8;
+  --color-encre-3: #83958a;
+  --color-sombre: #13110a;
+  --color-ivoire: #f7f0de;
+  --color-or: #d9ac4f;
+  --color-or-clair: #f1d696;
+  --color-or-fonce: #a57b27;
+  --color-or-voile: #2e2914;
+  --color-vert: #27b081;
+  --color-vert-clair: #8fe0bf;
+  --color-vert-voile: #0f3a2c;
+  --color-emeraude: #0d4635;
+  --color-emeraude-nuit: #072a20;
+  --color-rouge: #df5147;
+  --color-rouge-voile: #3b1a17;
 
-  /* Réponses du quiz : couleur + forme, texte blanc (contraste AA). */
-  --color-rep-0: #0e7c5b;
-  --color-rep-1: #a35f00;
-  --color-rep-2: #2459c9;
-  --color-rep-3: #c93c3c;
+  /* Réponses du quiz : couleur + forme, texte blanc. */
+  --color-rep-0: #17855f;
+  --color-rep-1: #a8700f;
+  --color-rep-2: #2d5fc4;
+  --color-rep-3: #c13f36;
 
-  /* Équipes : couleurs foncées, texte blanc. */
-  --color-eq-0: #0e7c5b;
-  --color-eq-1: #a35f00;
-  --color-eq-2: #2459c9;
-  --color-eq-3: #c93c3c;
-  --color-eq-4: #6d45c2;
-  --color-eq-5: #0b7486;
-  --color-eq-6: #b0366f;
-  --color-eq-7: #557a16;
+  /* Équipes : texte blanc. */
+  --color-eq-0: #17855f;
+  --color-eq-1: #a8700f;
+  --color-eq-2: #2d5fc4;
+  --color-eq-3: #c13f36;
+  --color-eq-4: #7a4fc9;
+  --color-eq-5: #12808f;
+  --color-eq-6: #96294c;
+  --color-eq-7: #5e8a1c;
 
   --font-sans: "Lexend Variable", system-ui, sans-serif;
+  --font-display: "Reem Kufi Variable", "Lexend Variable", system-ui, sans-serif;
   --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
 
-  --animate-in: enter 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-in: enter 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   --animate-flip: flip 0.5s cubic-bezier(0.3, 0.8, 0.3, 1.05) both;
   --animate-shake: shake 0.4s ease-in-out both;
+  --animate-glow: glow 1.8s ease-in-out infinite;
 
   @keyframes enter {
     from { transform: translateY(8px); opacity: 0; }
@@ -54,33 +62,72 @@
     25%, 75% { transform: translateX(-8px); }
     50% { transform: translateX(8px); }
   }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-or) 45%, transparent); }
+    50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-or) 0%, transparent); }
+  }
 }
 
 html {
   -webkit-tap-highlight-color: transparent;
+  background: var(--color-nuit);
 }
 
+/* Fond de plateau : un projecteur doré au-dessus de la scène, sans motif. */
 body {
   font-family: var(--font-sans);
   color: var(--color-encre);
-  background: var(--color-fond);
-  font-feature-settings: "tnum" 0;
+  background:
+    radial-gradient(70rem 34rem at 50% -14rem, color-mix(in srgb, var(--color-or) 16%, transparent), transparent 70%),
+    radial-gradient(80rem 40rem at 50% 115%, #0c3a2c, transparent 70%),
+    var(--color-fond);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.005em;
+  word-spacing: 0.14em;
 }
 
 .font-arabic {
   font-family: var(--font-arabic);
 }
 
+/* Arche : la forme signature (mihrab), pour les panneaux d'honneur. */
+.arche {
+  border-radius: 999px 999px 1.25rem 1.25rem / 11rem 11rem 1.25rem 1.25rem;
+}
+
+/* Cadre doré du plateau. */
+.cadre-or {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-or) 70%, transparent),
+    0 0 0 6px var(--color-emeraude-nuit),
+    0 0 0 7px color-mix(in srgb, var(--color-or) 35%, transparent),
+    0 30px 60px -30px rgb(0 0 0 / 0.8);
+}
+
+.or-brosse {
+  background: linear-gradient(180deg, var(--color-or-clair) 0%, var(--color-or) 45%, var(--color-or-fonce) 100%);
+}
+
 :focus-visible {
-  outline: 3px solid var(--color-or);
+  outline: 3px solid var(--color-or-clair);
   outline-offset: 3px;
 }
 
 /* Les champs ont leur propre anneau de focus. */
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+textarea:focus-visible {
   outline: none;
-  box-shadow: inset 0 0 0 2px var(--color-vert);
+  box-shadow: inset 0 0 0 2px var(--color-or);
+}
+
+select option {
+  background: var(--color-surface);
+  color: var(--color-encre);
 }
 
 @media (prefers-reduced-motion: reduce) {

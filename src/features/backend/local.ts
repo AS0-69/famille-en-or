@@ -6,7 +6,7 @@
 import type { CatalogEntry } from '@/features/content/types';
 import type { GameState, HostCommand, PublicState } from '@/features/game/types';
 import type { JoinCheck } from '@/features/game/engine';
-import { fetchContent, initialState, randomId, randomPin, readJson, writeJson } from './bootstrap';
+import { buildContent, initialState, randomId, randomPin, readJson, writeJson } from './bootstrap';
 import type { Backend, CreateRoomInput, HostSession, JoinResult, PlayerSession, ReceivedAction, RemoteSession } from './types';
 
 type Message =
@@ -203,8 +203,9 @@ export function createLocalBackend(): Backend {
       if (!res.ok) throw new Error('Catalogue indisponible.');
       return res.json();
     },
-    async createRoom({ selection, settings }: CreateRoomInput) {
-      const { title, questions, variants } = await fetchContent(selection);
+    async createRoom(input: CreateRoomInput) {
+      const { selection, settings } = input;
+      const { title, questions, variants } = await buildContent(input);
       const pin = randomPin();
       const state = initialState({ roomId: pin, pin, title, selection, questions, variants, settings, now: Date.now() });
       writeJson(localStorage, snapshotKey(pin), state);

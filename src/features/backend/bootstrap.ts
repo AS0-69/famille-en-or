@@ -2,6 +2,8 @@ import type { ClassicQuestion, SurveyQuestion } from '@/features/content/types';
 import type { ContentSelection } from '@/features/content/catalog';
 import { createClassicState, createFamilyState } from '@/features/game/engine';
 import type { GameState, Settings, Variant } from '@/features/game/types';
+import { customVariant, mergeQuestions } from '@/features/content/custom';
+import type { CreateRoomInput } from './types';
 
 export function initialState(args: {
   roomId: string;
@@ -52,4 +54,25 @@ export async function fetchContent(selection: ContentSelection, hostToken?: stri
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error ?? 'Contenu indisponible.');
   return data as { title: string; questions: ClassicQuestion[] | SurveyQuestion[]; variants?: Variant[] };
+}
+
+/** Questions de la partie : catalogue du serveur et questions personnalisées de l'animateur. */
+export async function buildContent(input: CreateRoomInput, hostToken?: string | null): Promise<{ title: string; questions: ClassicQuestion[] | SurveyQuestion[]; variants?: Variant[] }> {
+  const { selection, custom } = input;
+  const mine = custom?.questions ?? [];
+  const limit = selection.mode === 'classic' ? selection.count : selection.rounds;
+  const fetched = custom?.only ? null : await fetchContent(selection, hostToken);
+  if (!mine.length) {
+    if (!fetched) throw new Error('Aucune question personnalisée.');
+    return fetched;
+  }
+  const base = fetched ? (fetched.questions as Array<ClassicQuestion | SurveyQuestion>).map((question, i) => ({ question, variant: fetched.variants?.[i] })) : [];
+  const variant = selection.mode === 'classic' ? customVariant(selection.format) : undefined;
+  const merged = mergeQuestions<ClassicQuestion | SurveyQuestion>(mine, base, variant, limit);
+  const title = custom?.only ? 'Mes questions' : selection.mode === 'classic' ? 'Quiz' : 'Une famille en or';
+  return {
+    title,
+    questions: merged.map(m => m.question) as ClassicQuestion[] | SurveyQuestion[],
+    variants: selection.mode === 'classic' ? merged.map(m => m.variant ?? 'standard') : undefined,
+  };
 }

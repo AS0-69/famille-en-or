@@ -6,7 +6,7 @@
 import { createClient, type RealtimeChannel, type SupabaseClient } from '@supabase/supabase-js';
 import type { CatalogEntry } from '@/features/content/types';
 import type { GameState, HostCommand, PublicState } from '@/features/game/types';
-import { fetchContent, initialState, readJson, writeJson } from './bootstrap';
+import { buildContent, initialState, readJson, writeJson } from './bootstrap';
 import { SUPABASE_KEY, SUPABASE_URL } from './config';
 import type { Backend, CreateRoomInput, HostSession, JoinResult, PlayerSession, ReceivedAction, RemoteSession } from './types';
 
@@ -274,9 +274,10 @@ export function createOnlineBackend(): Backend {
     async getCatalog(): Promise<CatalogEntry[]> {
       return api('/api/catalog');
     },
-    async createRoom({ selection, settings }: CreateRoomInput) {
+    async createRoom(input: CreateRoomInput) {
+      const { selection, settings } = input;
       await syncClock();
-      const { title, questions, variants } = await fetchContent(selection, hostToken());
+      const { title, questions, variants } = await buildContent(input, hostToken());
       const room = await api<{ roomId: string; pin: string; hostSecret: string }>('/api/rooms', { hostToken: hostToken() ?? undefined, mode: selection.mode, title, maxPlayers: settings.maxPlayers ?? 150 });
       localStorage.setItem(hostSecretKey(room.roomId), room.hostSecret);
       const state = initialState({ roomId: room.roomId, pin: room.pin, title, selection, questions, variants, settings, now: serverNow() });
