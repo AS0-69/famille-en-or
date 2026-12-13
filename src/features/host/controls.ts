@@ -13,6 +13,7 @@ export function mainAction(pub: PublicState): MainAction | null {
   if (pub.mode === 'classic' && pub.classic) {
     const c = pub.classic;
     if (pub.phase === 'intro') return { label: 'Afficher les réponses', command: { type: 'next' }, key: 'Espace' };
+    if (pub.phase === 'open' && c.variant === 'qui-suis-je' && !c.buzz.current && (c.question?.clues.length ?? 0) < (c.question?.clueCount ?? 0)) return { label: 'Indice suivant', command: { type: 'next-clue' }, key: 'Espace' };
     if (pub.phase === 'open') return { label: 'Révéler la réponse', command: { type: 'reveal' }, key: 'Espace' };
     if (pub.phase === 'reveal') return { label: 'Voir le classement', command: { type: 'next' }, key: 'Espace' };
     if (pub.phase === 'leaderboard') return { label: c.index + 1 < c.total ? 'Question suivante' : 'Voir le podium', command: { type: 'next' }, key: 'Espace' };
@@ -46,7 +47,7 @@ export function hostHint(pub: PublicState): string {
     if (pub.phase === 'intro') return 'Lisez la question à voix haute. Les réponses s’affichent automatiquement.';
     if (pub.phase === 'open') {
       if (c.variant === 'buzzer') return c.buzz.current ? `${player(c.buzz.current)?.nickname ?? 'Un joueur'} répond sur son téléphone.` : 'Buzzers ouverts : le premier qui appuie répond seul.';
-      if (c.variant === 'qui-suis-je') return c.buzz.current ? `${player(c.buzz.current)?.nickname ?? 'Un joueur'} choisit sa réponse sur son téléphone.` : 'Un nouvel indice toutes les 10 secondes. Le premier qui buzze répond ; une erreur bloque son équipe.';
+      if (c.variant === 'qui-suis-je') return c.buzz.current ? `${player(c.buzz.current)?.nickname ?? 'Un joueur'} choisit sa réponse sur son téléphone.` : 'Lisez l’indice à voix haute. « Indice suivant » quand la salle sèche ; le premier qui buzze répond.';
       if (c.variant === 'vrai-faux') return 'Lisez l’affirmation à voix haute. Les joueurs répondent vrai ou faux sur leur téléphone.';
       return 'Les joueurs répondent sur leur téléphone. La réponse se révèle à la fin du temps.';
     }

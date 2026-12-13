@@ -364,9 +364,9 @@
       ],
       "correct": 2,
       "clues": [
-        "Je suis un animal du désert.",
-        "Je peux rester longtemps sans boire.",
-        "J’ai une ou deux bosses."
+        "Mes pieds larges m’empêchent de m’enfoncer dans le sable.",
+        "Je peux rester des jours sans boire.",
+        "J’ai une ou deux bosses sur le dos."
       ],
       "review": {
         "status": "approved",
@@ -387,9 +387,9 @@
       ],
       "correct": 3,
       "clues": [
-        "Je suis un monument de Paris.",
-        "Je mesure environ 330 mètres.",
-        "On m’a construite pour l’Exposition universelle de 1889."
+        "On me repeint environ tous les sept ans.",
+        "On m’a construite pour l’Exposition universelle de 1889.",
+        "Je suis le monument le plus célèbre de Paris."
       ],
       "review": {
         "status": "approved",
@@ -698,8 +698,8 @@
       ],
       "correct": 1,
       "clues": [
-        "Je suis un sultan ottoman.",
-        "J’ai pris Constantinople à 21 ans.",
+        "Je suis devenu sultan pour de bon à 19 ans.",
+        "En 1453, j’ai pris une ville que l’on disait imprenable.",
         "On me surnomme Fatih, le Conquérant."
       ],
       "review": {
@@ -721,8 +721,8 @@
       ],
       "correct": 0,
       "clues": [
-        "Je suis né près de Boukhara au Xe siècle.",
-        "J’ai écrit le Canon de la médecine.",
+        "Je suis né près de Boukhara à la fin du Xe siècle.",
+        "Mon Canon de la médecine a été étudié en Europe pendant des siècles.",
         "En Occident, on m’appelle Avicenne."
       ],
       "review": {
@@ -744,9 +744,9 @@
       ],
       "correct": 3,
       "clues": [
-        "Je suis une ville d’Andalousie.",
-        "Ma grande mosquée est devenue une cathédrale.",
-        "J’étais la capitale des Omeyyades d’Espagne."
+        "Au Xe siècle, j’étais l’une des plus grandes villes d’Europe.",
+        "Ma grande mosquée aux arches rouges et blanches est célèbre.",
+        "J’étais la capitale des Omeyyades d’al-Andalus."
       ],
       "review": {
         "status": "approved",
@@ -1108,8 +1108,8 @@
       ],
       "correct": 3,
       "clues": [
-        "Je suis un pays d’Afrique du Nord.",
-        "Je borde l’Atlantique et la Méditerranée.",
+        "Le détroit de Gibraltar me sépare de l’Europe.",
+        "On y trouve Fès, Marrakech et Casablanca.",
         "Ma capitale est Rabat."
       ],
       "review": {
@@ -1131,9 +1131,9 @@
       ],
       "correct": 2,
       "clues": [
-        "Je suis à cheval sur deux continents.",
-        "Le Bosphore me traverse.",
-        "On m’appelait Constantinople."
+        "Je ne suis pas la capitale, mais la plus grande ville de mon pays.",
+        "La mosquée Sultan Ahmet s’élève chez moi.",
+        "Le Bosphore me traverse."
       ],
       "review": {
         "status": "approved",
@@ -1154,8 +1154,8 @@
       ],
       "correct": 2,
       "clues": [
-        "Je traverse plusieurs pays d’Afrique.",
-        "Les pharaons vivaient sur mes rives.",
+        "Je suis l’un des plus longs fleuves du monde.",
+        "Je coule du sud vers le nord jusqu’à la Méditerranée.",
         "Je traverse Le Caire."
       ],
       "review": {
@@ -1499,9 +1499,9 @@
       ],
       "correct": 2,
       "clues": [
-        "Je suis un organe vital.",
+        "Je pèse environ 300 grammes.",
         "Je bats environ 70 fois par minute au repos.",
-        "Je pompe le sang."
+        "Je pompe le sang dans tout le corps."
       ],
       "review": {
         "status": "approved",
@@ -1522,9 +1522,9 @@
       ],
       "correct": 1,
       "clues": [
-        "Je suis une planète gazeuse.",
-        "Je suis la plus grosse du système solaire.",
-        "Ma grande tache rouge est une tempête."
+        "J’ai des dizaines de lunes.",
+        "Ma grande tache rouge est une tempête géante.",
+        "Je suis la plus grosse planète du système solaire."
       ],
       "review": {
         "status": "approved",
@@ -1815,9 +1815,9 @@
       ],
       "correct": 3,
       "clues": [
-        "Je suis un sport d’équipe.",
-        "On me joue avec un ballon ovale.",
-        "Chaque équipe aligne quinze joueurs."
+        "Je suis né dans une école anglaise au XIXe siècle.",
+        "À la main, on ne peut me passer le ballon qu’en arrière.",
+        "On me joue avec un ballon ovale."
       ],
       "review": {
         "status": "approved",
@@ -1838,9 +1838,9 @@
       ],
       "correct": 0,
       "clues": [
-        "Je suis un sport de combat.",
-        "Je suis né au Japon.",
-        "Mon nom veut dire « la voie de la souplesse »."
+        "Mon nom veut dire « la voie de la souplesse ».",
+        "Je suis né au Japon à la fin du XIXe siècle.",
+        "On me pratique en kimono, avec une ceinture de couleur."
       ],
       "review": {
         "status": "approved",
@@ -2131,9 +2131,9 @@
       ],
       "correct": 1,
       "clues": [
-        "Je suis un fruit sucré.",
-        "Je pousse sur un palmier.",
-        "On me mange souvent pour rompre le jeûne."
+        "Je pousse en grappes, tout en haut d’un arbre.",
+        "Le Prophète ﷺ rompait souvent son jeûne avec moi.",
+        "Je suis le fruit du palmier."
       ],
       "review": {
         "status": "approved",
@@ -2154,8 +2154,8 @@
       ],
       "correct": 0,
       "clues": [
-        "Je suis dans la cuisine.",
-        "Je fonctionne avec des ondes.",
+        "On m’a inventé presque par hasard dans les années 1940.",
+        "Je fais vibrer l’eau contenue dans les aliments.",
         "Je réchauffe un plat en quelques minutes."
       ],
       "review": {
@@ -2653,9 +2653,9 @@
       ],
       "correct": 3,
       "clues": [
-        "Je suis un prophète.",
-        "J’ai bâti la Kaaba avec mon fils Ismaïl (AS).",
-        "Allah m’a pris pour ami intime (Khalil)."
+        "Mon peuple m’a jeté dans le feu, et il est devenu fraîcheur.",
+        "Allah m’a pris pour ami intime (Khalil).",
+        "J’ai bâti la Kaaba avec mon fils Ismail (AS)."
       ],
       "source": {
         "label": "Coran 2:127 ; 4:125"
@@ -2679,8 +2679,8 @@
       ],
       "correct": 2,
       "clues": [
-        "Je suis un compagnon du Prophète ﷺ.",
-        "Je venais d’Abyssinie.",
+        "Sous une pierre brûlante, je répétais « Ahad, Ahad ».",
+        "Abu Bakr (RA) m’a acheté pour me libérer.",
         "J’ai été le premier muezzin."
       ],
       "review": {
@@ -2702,9 +2702,9 @@
       ],
       "correct": 1,
       "clues": [
-        "Je suis une sourate de Médine.",
-        "Je suis la plus longue du Coran.",
-        "Le verset du Trône se trouve en moi."
+        "Je contiens le plus long verset du Coran.",
+        "Le verset du Trône se trouve en moi.",
+        "Je suis la plus longue sourate du Coran."
       ],
       "source": {
         "label": "Coran 2:255"
@@ -2728,9 +2728,9 @@
       ],
       "correct": 3,
       "clues": [
-        "Je suis un prophète.",
+        "J’ai grandi dans le palais de Pharaon.",
         "Allah m’a parlé au mont Tour.",
-        "J’ai traversé la mer avec mon peuple."
+        "La mer s’est ouverte devant mon peuple et moi."
       ],
       "review": {
         "status": "proposed",
@@ -3296,8 +3296,8 @@
       ],
       "correct": 2,
       "clues": [
-        "Je suis un prophète.",
-        "J’ai appelé mon peuple pendant très longtemps.",
+        "J’ai appelé mon peuple pendant 950 ans.",
+        "Mon propre fils a refusé de me suivre.",
         "J’ai construit une arche avant le déluge."
       ],
       "review": {
@@ -3319,9 +3319,9 @@
       ],
       "correct": 0,
       "clues": [
-        "Je suis un prophète.",
+        "Une sourate entière raconte mon histoire, « la plus belle des histoires ».",
         "Mes frères m’ont jeté dans un puits.",
-        "Je suis devenu ministre en Égypte."
+        "Fils de Yaqub (AS), je suis devenu ministre en Égypte."
       ],
       "review": {
         "status": "proposed",
@@ -3342,9 +3342,9 @@
       ],
       "correct": 2,
       "clues": [
-        "Je suis un prophète et un roi.",
-        "Mon père était aussi prophète et roi.",
-        "Le vent et les djinns m’obéissaient."
+        "Une fourmi a averti les siennes de mon passage.",
+        "Le vent et les djinns m’obéissaient.",
+        "Je suis le fils de Dawud (AS)."
       ],
       "review": {
         "status": "proposed",
@@ -4942,9 +4942,9 @@
       ],
       "correct": 3,
       "clues": [
-        "Je suis un prophète.",
+        "Les anges se sont prosternés devant moi sur ordre d’Allah.",
         "Allah m’a créé d’argile.",
-        "Je suis le père de l’humanité."
+        "Je suis le premier homme, le père de l’humanité."
       ],
       "review": {
         "status": "proposed",
@@ -4965,9 +4965,9 @@
       ],
       "correct": 3,
       "clues": [
-        "Je suis un prophète.",
-        "Ma mère s’appelle Maryam (AS).",
-        "J’ai parlé alors que j’étais au berceau."
+        "J’ai annoncé la venue d’un messager nommé Ahmad.",
+        "J’ai parlé alors que j’étais encore au berceau.",
+        "Ma mère s’appelle Maryam (AS)."
       ],
       "review": {
         "status": "proposed",
@@ -4988,7 +4988,7 @@
       ],
       "correct": 1,
       "clues": [
-        "Je suis un prophète.",
+        "On m’appelle aussi Dhun-Nun.",
         "J’ai quitté mon peuple avant l’heure.",
         "J’ai invoqué Allah dans le ventre d’un grand poisson."
       ],
@@ -5011,9 +5011,9 @@
       ],
       "correct": 2,
       "clues": [
-        "Je suis un prophète.",
-        "Mon père est Ibrahim (AS).",
-        "J’ai aidé mon père à élever la Kaaba."
+        "Ma mère Hajar a couru entre Safa et Marwa pour me trouver de l’eau.",
+        "L’eau de Zamzam a jailli pour moi.",
+        "J’ai aidé mon père Ibrahim (AS) à élever la Kaaba."
       ],
       "review": {
         "status": "proposed",
@@ -5034,9 +5034,9 @@
       ],
       "correct": 3,
       "clues": [
-        "Je suis un prophète.",
+        "J’ai invoqué Allah : « Le mal m’a touché, et Tu es le plus Miséricordieux ».",
         "J’ai perdu mes biens, ma santé et mes enfants.",
-        "Je suis l’exemple de la patience."
+        "Je suis l’exemple même de la patience."
       ],
       "review": {
         "status": "proposed",
@@ -5057,7 +5057,7 @@
       ],
       "correct": 1,
       "clues": [
-        "Je suis un prophète et un roi.",
+        "Le fer devenait souple entre mes mains.",
         "Jeune, j’ai vaincu Jalut.",
         "J’ai reçu le Zabur."
       ],
@@ -5080,8 +5080,8 @@
       ],
       "correct": 3,
       "clues": [
-        "Je suis un compagnon du Prophète ﷺ.",
-        "J’étais avec lui dans la grotte de Thawr.",
+        "On m’a surnommé as-Siddiq, le véridique.",
+        "J’étais avec le Prophète ﷺ dans la grotte de Thawr.",
         "Je suis devenu le premier calife."
       ],
       "review": {
@@ -5103,7 +5103,7 @@
       ],
       "correct": 1,
       "clues": [
-        "Je suis un compagnon du Prophète ﷺ.",
+        "Après ma conversion, les musulmans ont pu prier ouvertement à la Kaaba.",
         "On m’appelle al-Faruq.",
         "J’ai été le deuxième calife."
       ],
@@ -5126,8 +5126,8 @@
       ],
       "correct": 1,
       "clues": [
-        "Je suis un cousin du Prophète ﷺ.",
-        "J’ai épousé Fatima (RA).",
+        "Enfant, j’ai été l’un des tout premiers à embrasser l’islam.",
+        "J’ai épousé Fatima (RA), la fille du Prophète ﷺ.",
         "J’ai été le quatrième calife."
       ],
       "review": {
@@ -5149,7 +5149,7 @@
       ],
       "correct": 3,
       "clues": [
-        "Je faisais du commerce à La Mecque.",
+        "J’ai confié mes caravanes à un jeune homme réputé honnête.",
         "J’ai été la première à croire au message.",
         "Je suis la première épouse du Prophète ﷺ."
       ],
@@ -5172,7 +5172,7 @@
       ],
       "correct": 3,
       "clues": [
-        "Je suis un oncle du Prophète ﷺ.",
+        "J’ai embrassé l’islam pour défendre mon neveu insulté.",
         "On m’appelait le lion d’Allah.",
         "Je suis tombé en martyr à Uhud."
       ],
@@ -5195,8 +5195,8 @@
       ],
       "correct": 2,
       "clues": [
-        "Je suis un compagnon du Prophète ﷺ.",
         "J’ai combattu contre les musulmans à Uhud.",
+        "J’ai embrassé l’islam peu avant la conquête de La Mecque.",
         "On m’a surnommé l’épée d’Allah."
       ],
       "review": {
@@ -5218,7 +5218,7 @@
       ],
       "correct": 2,
       "clues": [
-        "J’ai accueilli des émigrés.",
+        "Les tribus des Aws et des Khazraj y vivaient.",
         "Mon ancien nom est Yathrib.",
         "On y trouve la mosquée du Prophète ﷺ."
       ],
@@ -5241,7 +5241,7 @@
       ],
       "correct": 3,
       "clues": [
-        "Je suis près de La Mecque.",
+        "On y trouve le mont de la Miséricorde.",
         "Les pèlerins s’y tiennent le 9 Dhul-Hijja.",
         "Le Prophète ﷺ y a fait son sermon d’adieu."
       ],
@@ -5264,7 +5264,7 @@
       ],
       "correct": 2,
       "clues": [
-        "Je suis apparu en plein désert.",
+        "Je suis à quelques dizaines de mètres de la Kaaba.",
         "J’ai jailli pour Hajar et Ismail (AS).",
         "Les pèlerins boivent mon eau à La Mecque."
       ],
@@ -5287,9 +5287,9 @@
       ],
       "correct": 0,
       "clues": [
-        "Je suis un mois du calendrier hégirien.",
+        "Une de mes nuits vaut mieux que mille mois.",
         "La révélation du Coran a commencé pendant moi.",
-        "On jeûne du lever au coucher du soleil."
+        "On jeûne en moi du lever au coucher du soleil."
       ],
       "review": {
         "status": "proposed",
@@ -5310,9 +5310,101 @@
       ],
       "correct": 1,
       "clues": [
-        "Je relie l’Europe et l’Asie.",
+        "En anglais, mon nom est aussi celui d’un oiseau.",
         "Le Bosphore traverse ma plus grande ville.",
         "Ma capitale est Ankara."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-024",
+      "category": "culture-generale",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Qu’est-ce que c’est ?",
+      "choices": [
+        "L’éclair",
+        "Le halo",
+        "L’aurore boréale",
+        "L’arc-en-ciel"
+      ],
+      "correct": 3,
+      "clues": [
+        "J’apparais quand le soleil et la pluie se rencontrent.",
+        "On compte sept couleurs en moi.",
+        "Je dessine un arc dans le ciel."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-025",
+      "category": "culture-generale",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qu’est-ce que c’est ?",
+      "choices": [
+        "Le un",
+        "Le dix",
+        "Le zéro",
+        "L’infini"
+      ],
+      "correct": 2,
+      "clues": [
+        "Les savants indiens puis arabes m’ont fait connaître.",
+        "Mon nom vient de l’arabe « sifr », le vide.",
+        "Je suis le chiffre qui ne vaut rien."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-026",
+      "category": "culture-generale",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qu’est-ce que c’est ?",
+      "choices": [
+        "Le lait",
+        "Le cacao",
+        "Le thé",
+        "Le café"
+      ],
+      "correct": 3,
+      "clues": [
+        "Des soufis du Yémen me buvaient pour veiller la nuit.",
+        "Les Ottomans m’ont fait connaître en Europe.",
+        "On me boit noir, souvent le matin."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-027",
+      "category": "culture-generale",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qu’est-ce que c’est ?",
+      "choices": [
+        "L’astrolabe",
+        "Le sablier",
+        "Le sextant",
+        "La boussole"
+      ],
+      "correct": 0,
+      "clues": [
+        "Les savants musulmans m’ont perfectionné.",
+        "Je permets de lire la position des étoiles.",
+        "Je servais à trouver l’heure et la direction de La Mecque."
       ],
       "review": {
         "status": "approved",
@@ -5326,16 +5418,292 @@
       "type": "mcq",
       "prompt": "Qui suis-je ?",
       "choices": [
+        "Nur ad-Din",
+        "Soliman le Magnifique",
+        "Baybars",
+        "Salah ad-Din"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis né à Tikrit, en Irak.",
+        "J’ai fondé la dynastie ayyoubide.",
+        "J’ai repris Jérusalem en 1187."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-027",
+      "category": "histoire",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
         "Selim Ier",
-        "Mehmed II",
         "Osman Ier",
+        "Mehmed II",
         "Soliman le Magnifique"
+      ],
+      "correct": 3,
+      "clues": [
+        "J’ai régné 46 ans, plus que tout autre sultan ottoman.",
+        "L’architecte Sinan m’a bâti une grande mosquée à Istanbul.",
+        "En Occident, on m’appelle le Magnifique."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-028",
+      "category": "histoire",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Al-Khwarizmi",
+        "Al-Biruni",
+        "Ibn Sina",
+        "Ibn Khaldun"
+      ],
+      "correct": 0,
+      "clues": [
+        "J’ai travaillé à la Maison de la sagesse de Bagdad.",
+        "Le mot « algorithme » vient de mon nom.",
+        "Le mot « algèbre » vient du titre de mon livre."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-032",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel est ce pays ?",
+      "choices": [
+        "Oman",
+        "L’Arabie saoudite",
+        "Le Yémen",
+        "La Jordanie"
       ],
       "correct": 1,
       "clues": [
-        "Je suis un sultan ottoman.",
-        "On m’appelle le Conquérant.",
-        "J’ai pris Constantinople en 1453."
+        "Je suis le plus grand pays de la péninsule arabique.",
+        "Ma capitale est Riyad.",
+        "La Mecque et Médine sont chez moi."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-033",
+      "category": "geographie",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel est ce pays ?",
+      "choices": [
+        "Le Bangladesh",
+        "Les Philippines",
+        "L’Indonésie",
+        "La Malaisie"
+      ],
+      "correct": 2,
+      "clues": [
+        "Je suis formé de milliers d’îles.",
+        "Ma capitale est Jakarta.",
+        "Je compte plus de musulmans que tout autre pays."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-027",
+      "category": "sciences",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quelle est cette planète ?",
+      "choices": [
+        "Vénus",
+        "Mercure",
+        "Mars",
+        "La Terre"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis la troisième planète en partant du Soleil.",
+        "J’ai un seul satellite naturel.",
+        "Je suis la seule planète connue où il y a de la vie."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-028",
+      "category": "sciences",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qu’est-ce que c’est ?",
+      "choices": [
+        "L’air",
+        "L’eau",
+        "Le sel",
+        "Le pétrole"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je couvre environ 70 % de la surface de la Terre.",
+        "Je bous à 100 °C et je gèle à 0 °C.",
+        "Ma formule chimique est H₂O."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-029",
+      "category": "sciences",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quels sont ces organes ?",
+      "choices": [
+        "L’estomac",
+        "Les reins",
+        "Le foie",
+        "Les poumons"
+      ],
+      "correct": 3,
+      "clues": [
+        "Nous sommes deux, et celui de gauche est un peu plus petit.",
+        "Nous contenons des millions d’alvéoles.",
+        "Nous permettons de respirer."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-030",
+      "category": "sciences",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Ibn al-Haytham",
+        "Al-Jazari",
+        "Ibn Sina",
+        "Al-Khwarizmi"
+      ],
+      "correct": 0,
+      "clues": [
+        "Je suis né à Bassora vers l’an 965.",
+        "J’ai étudié la lumière et la vision.",
+        "On me considère comme le père de l’optique."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-022",
+      "category": "sport",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel est ce sport ?",
+      "choices": [
+        "Le football",
+        "Le rugby",
+        "Le handball",
+        "Le basket"
+      ],
+      "correct": 0,
+      "clues": [
+        "Je suis le sport le plus suivi au monde.",
+        "Ma Coupe du monde a lieu tous les quatre ans.",
+        "On me joue au pied avec un ballon rond."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-023",
+      "category": "sport",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel est ce sport ?",
+      "choices": [
+        "La lutte",
+        "L’escrime",
+        "Le tir à l’arc",
+        "Le javelot"
+      ],
+      "correct": 2,
+      "clues": [
+        "Le Prophète ﷺ a encouragé ma pratique.",
+        "Je demande calme et précision.",
+        "On vise une cible avec une flèche."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-024",
+      "category": "sport",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel est ce sport ?",
+      "choices": [
+        "La course à pied",
+        "L’équitation",
+        "La natation",
+        "Le tir à l’arc"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je fais partie des sports recommandés dans la tradition musulmane.",
+        "On me pratique avec un animal.",
+        "On saute des obstacles à cheval."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-025",
+      "category": "sport",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel est ce sport ?",
+      "choices": [
+        "Le judo",
+        "La boxe",
+        "La lutte à l’huile",
+        "Le sumo"
+      ],
+      "correct": 2,
+      "clues": [
+        "Mon tournoi le plus célèbre a lieu à Edirne depuis des siècles.",
+        "Les lutteurs portent une culotte de cuir.",
+        "Les lutteurs s’enduisent d’huile d’olive."
       ],
       "review": {
         "status": "approved",
@@ -5349,20 +5717,271 @@
       "type": "mcq",
       "prompt": "Qu’est-ce que c’est ?",
       "choices": [
-        "La figue",
-        "La datte",
-        "L’olive",
-        "La noix de coco"
+        "Le jus d’orange",
+        "Le thé",
+        "Le café",
+        "Le lait"
       ],
       "correct": 1,
       "clues": [
-        "Je pousse sur un palmier.",
-        "Je suis sucrée et riche en énergie.",
-        "On me mange souvent pour rompre le jeûne."
+        "On me prépare dans une double théière.",
+        "On me sert dans un petit verre en forme de tulipe.",
+        "Je suis la boisson préférée en Turquie."
       ],
       "review": {
         "status": "approved",
         "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-023",
+      "category": "vie-quotidienne",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Qu’est-ce que c’est ?",
+      "choices": [
+        "Le sirop d’érable",
+        "Le miel",
+        "Le sucre",
+        "La confiture"
+      ],
+      "correct": 1,
+      "clues": [
+        "Une sourate porte le nom de l’insecte qui me fabrique.",
+        "Je peux me conserver très longtemps.",
+        "Les abeilles me fabriquent."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-024",
+      "category": "vie-quotidienne",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qu’est-ce que c’est ?",
+      "choices": [
+        "Le chapelet",
+        "Le siwak",
+        "Le peigne",
+        "Le kohl"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je suis une petite branche d’arbre.",
+        "Le Prophète ﷺ m’utilisait souvent.",
+        "Je sers à se nettoyer les dents."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-025",
+      "category": "vie-quotidienne",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qu’est-ce que c’est ?",
+      "choices": [
+        "Le chapelet",
+        "Le collier",
+        "Le siwak",
+        "Le bracelet"
+      ],
+      "correct": 0,
+      "clues": [
+        "J’ai souvent 33 ou 99 grains.",
+        "On me fait glisser entre les doigts.",
+        "Je sers à compter les invocations."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sira-028",
+      "category": "sira",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Asma (RA)",
+        "Fatima (RA)",
+        "Hafsa (RA)",
+        "Aïcha (RA)"
+      ],
+      "correct": 1,
+      "clues": [
+        "Le Prophète ﷺ a dit que j’étais une partie de lui.",
+        "Je suis la fille du Prophète ﷺ et de Khadija (RA).",
+        "J’ai épousé Ali (RA) ; je suis la mère d’al-Hasan et d’al-Husayn."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-029",
+      "category": "sira",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Umar (RA)",
+        "Ali (RA)",
+        "Talha (RA)",
+        "Uthman (RA)"
+      ],
+      "correct": 3,
+      "clues": [
+        "On m’appelle Dhu an-Nurayn, « l’homme aux deux lumières ».",
+        "J’ai épousé deux filles du Prophète ﷺ.",
+        "J’ai été le troisième calife."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sport-026",
+      "category": "sport",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Le Prophète ﷺ a encouragé le tir à l’arc.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "explanation": "Hadith rapporté par Muslim.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-027",
+      "category": "sport",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "La lutte à l’huile est le sport traditionnel de la Turquie.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "explanation": "Son tournoi de Kırkpınar, à Edirne, existe depuis le XIVe siècle.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-026",
+      "category": "vie-quotidienne",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Le miel est cité dans le Coran.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "explanation": "Dans la sourate An-Nahl, « Les Abeilles ».",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-027",
+      "category": "vie-quotidienne",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Le siwak sert à se laver les cheveux.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Il sert à se nettoyer les dents.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "hadiths-009",
+      "category": "hadiths",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Selon un hadith, les actions ne valent que par les intentions.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "explanation": "Premier hadith du recueil d’al-Bukhari.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "hadiths-010",
+      "category": "hadiths",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Selon un hadith, l’islam est bâti sur cinq piliers.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "explanation": "Al-Bukhari et Muslim.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "hadiths-011",
+      "category": "hadiths",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Le croyant doit aimer pour son frère ce qu’il aime pour lui-même.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "explanation": "Al-Bukhari et Muslim.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "hadiths-012",
+      "category": "hadiths",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Selon un hadith, mieux vaut parler que se taire, toujours.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "« Que celui qui croit en Allah et au Jour dernier dise du bien ou se taise » (al-Bukhari et Muslim).",
+      "review": {
+        "status": "proposed",
+        "religious": true
       }
     }
   ]

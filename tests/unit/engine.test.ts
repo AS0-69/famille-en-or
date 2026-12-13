@@ -312,3 +312,42 @@ describe('qui suis-je ?', () => {
     expect(s.players.c.score).toBe(1000);
   });
 });
+
+describe('qui suis-je ? : indices au clic', () => {
+  const who = (id: string): ClassicQuestion => mcq(id, 2, { prompt: 'Qui suis-je ?', clues: ['Indice 1', 'Indice 2', 'Indice 3'] });
+  const game = (clueMode: 'auto' | 'manual') => {
+    const base = createClassicState({ roomId: 'r', pin: '123456', title: 'T', questions: [who('w1')], variants: ['qui-suis-je'], settings: { format: 'qui-suis-je', clueMode }, now: T0 });
+    return open(run(base, [join('a', 'Anas'), join('b', 'Bilal'), [{ type: 'start' }, T0]]));
+  };
+
+  it('automatique : « indice suivant » dévoile tout de suite et relance les 10 s', () => {
+    let s = game('auto');
+    s = reduce(s, { type: 'next-clue' }, OPEN + 2000);
+    expect(toPublic(s).classic?.question?.clues).toHaveLength(2);
+    expect(s.phaseEndsAt).toBe(OPEN + 2000 + 20_000);
+    s = reduce(s, { type: 'tick' }, OPEN + 2000 + 9000);
+    expect(s.clueStep).toBe(1);
+    s = reduce(s, { type: 'tick' }, OPEN + 2000 + 10_500);
+    expect(s.clueStep).toBe(2);
+    // Buzz au 3e indice : un tiers du barème.
+    s = run(s, [[{ type: 'buzz', playerId: 'a', at: OPEN + 13_000 }, OPEN + 13_000], [{ type: 'answer', playerId: 'a', choice: 2, at: OPEN + 14_000 }, OPEN + 14_000]]);
+    expect(s.players.a.score).toBe(333);
+  });
+
+  it('au clic : pas de minuteur, les indices n’avancent qu’à la demande, jamais pendant une réponse', () => {
+    let s = game('manual');
+    expect(s.phaseEndsAt).toBeNull();
+    s = reduce(s, { type: 'tick' }, OPEN + 60_000);
+    expect(s.phase).toBe('open');
+    expect(s.clueStep).toBe(0);
+    s = reduce(s, { type: 'next-clue' }, OPEN + 61_000);
+    expect(s.clueStep).toBe(1);
+    s = reduce(s, { type: 'buzz', playerId: 'b', at: OPEN + 62_000 }, OPEN + 62_000);
+    expect(reduce(s, { type: 'next-clue' }, OPEN + 63_000).clueStep).toBe(1);
+    s = run(s, [[{ type: 'answer', playerId: 'b', choice: 0, at: OPEN + 64_000 }, OPEN + 64_000], [{ type: 'tick' }, OPEN + 200_000]]);
+    expect(s.phase).toBe('open');
+    s = run(s, [[{ type: 'buzz', playerId: 'a', at: OPEN + 201_000 }, OPEN + 201_000], [{ type: 'answer', playerId: 'a', choice: 2, at: OPEN + 202_000 }, OPEN + 202_000]]);
+    expect(s.phase).toBe('reveal');
+    expect(s.players.a.score).toBe(667);
+  });
+});

@@ -37,7 +37,7 @@ const FORMATS: Array<{ id: Format; title: string }> = [
 
 const fr = (n: number) => n.toLocaleString('fr-FR');
 
-function scoringText(game: Game, difficulty: Difficulty, format: Format, teams: number, strikes: number, finalDouble: boolean): string[] {
+function scoringText(game: Game, difficulty: Difficulty, format: Format, teams: number, strikes: number, finalDouble: boolean, clueMode: 'auto' | 'manual' = 'auto'): string[] {
   const r = DIFFICULTY_RULES[difficulty];
   if (game === 'vrai-faux') {
     return [
@@ -47,7 +47,7 @@ function scoringText(game: Game, difficulty: Difficulty, format: Format, teams: 
   }
   if (game === 'qui-suis-je') {
     return [
-      'Un nouvel indice toutes les 10 secondes. Le premier qui buzze choisit la réponse sur son téléphone.',
+      clueMode === 'auto' ? 'Un nouvel indice toutes les 10 secondes, ou tout de suite d’un clic. Le premier qui buzze choisit la réponse sur son téléphone.' : 'L’animateur dévoile chaque indice d’un clic, sans minuteur. Le premier qui buzze choisit la réponse sur son téléphone.',
       `Buzz au 1er indice : ${fr(r.base)} points, au 2e : ${fr(Math.round((r.base * 2) / 3))}, au 3e : ${fr(Math.round(r.base / 3))}.`,
       teams > 0 ? 'Une erreur bloque toute l’équipe pour cette question. Les points des joueurs s’additionnent dans l’équipe.' : 'Une erreur et on ne peut plus buzzer sur cette question.',
     ];
@@ -84,6 +84,7 @@ export function HostSetup() {
   const [teamNames, setTeamNames] = useState<string[]>(DEFAULT_TEAM_NAMES);
   const [strikes, setStrikes] = useState<number | null>(null);
   const [finalDouble, setFinalDouble] = useState(true);
+  const [clueMode, setClueMode] = useState<'auto' | 'manual'>('auto');
   const [picked, setPicked] = useState<Record<Game, string[]>>(() => byGame(() => []));
   const [allThemes, setAllThemes] = useState<Record<Game, boolean>>(() => byGame(() => true));
   const [withMine, setWithMine] = useState<Record<Game, boolean>>(() => byGame(() => false));
@@ -155,6 +156,7 @@ export function HostSetup() {
           teamCount: teams,
           teamNames: teamNames.slice(0, teams).map((n, i) => n.trim() || DEFAULT_TEAM_NAMES[i]),
           finalDouble,
+          clueMode,
           ...(strikes !== null ? { maxStrikes: strikes } : {}),
         },
       });
@@ -214,6 +216,20 @@ export function HostSetup() {
             </Field>
           </div>
 
+          {game === 'qui-suis-je' && (
+            <Field label="Indices">
+              <Segmented
+                value={clueMode}
+                onChange={setClueMode}
+                options={[
+                  { value: 'auto', label: 'Toutes les 10 secondes (ou au clic)' },
+                  { value: 'manual', label: 'Seulement au clic de l’animateur' },
+                ]}
+                testId="clue-mode"
+              />
+            </Field>
+          )}
+
           {game === 'classic' && (
             <Field label="Déroulé">
               <Segmented value={format} onChange={setFormat} options={FORMATS.map(f => ({ value: f.id, label: f.title }))} testId="format" />
@@ -224,7 +240,7 @@ export function HostSetup() {
             <div>
               <p className="text-sm font-semibold text-or-clair">Barème</p>
               <ul className="mt-1.5 grid gap-1 text-sm text-encre-2" data-testid="scoring">
-                {scoringText(game, difficulty, playFormat, teams, effectiveStrikes, finalDouble).map(l => (
+                {scoringText(game, difficulty, playFormat, teams, effectiveStrikes, finalDouble, clueMode).map(l => (
                   <li key={l}>{l}</li>
                 ))}
               </ul>

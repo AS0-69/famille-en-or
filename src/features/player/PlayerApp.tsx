@@ -248,7 +248,7 @@ function ClassicPlayer({ pub, session, me }: { pub: PublicState; session: Player
         Question {c.index + 1} sur {c.total}
         {c.variant === 'rapide' && <span className="ml-2 rounded-md bg-or-voile px-2 py-0.5 font-semibold text-or-clair">Rapide × 1,5</span>}
       </p>
-      {pub.phase === 'open' && <Countdown remaining={myTurn && c.buzz.deadline ? Math.max(0, c.buzz.deadline - now) : remaining} total={myTurn ? BUZZ_ANSWER_MS : q.timeLimitMs} size={52} />}
+      {pub.phase === 'open' && (myTurn || pub.phaseEndsAt !== null || pub.paused) && <Countdown remaining={myTurn && c.buzz.deadline ? Math.max(0, c.buzz.deadline - now) : remaining} total={myTurn ? BUZZ_ANSWER_MS : q.timeLimitMs} size={52} />}
     </div>
   );
   const err = error && (

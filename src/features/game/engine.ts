@@ -41,7 +41,8 @@ export function normalizeSettings(mode: 'classic' | 'family-feud', partial: Part
   else teamCount = teamCount < 2 ? 0 : Math.min(teamCount, MAX_TEAMS);
   const teamNames = Array.from({ length: teamCount }, (_, i) => (s.teamNames?.[i] ?? '').trim().slice(0, 24) || DEFAULT_TEAM_NAMES[i]);
   const maxStrikes = partial.maxStrikes ?? DIFFICULTY_RULES[s.difficulty].strikes;
-  return { ...s, teamCount, teamNames, maxStrikes: Math.min(Math.max(Math.round(maxStrikes), 0), 10) };
+  const clueMode = s.clueMode === 'manual' ? 'manual' : 'auto';
+  return { ...s, teamCount, teamNames, clueMode, maxStrikes: Math.min(Math.max(Math.round(maxStrikes), 0), 10) };
 }
 
 interface CreateOptions {
@@ -211,9 +212,13 @@ function clueCount(state: ClassicState): number {
   return hasClues(state.variants[state.index]) ? (state.questions[state.index]?.clues?.length ?? 0) : 0;
 }
 
+/** Qui suis-je ? avec indices « au clic » : seul l'animateur fait avancer les indices, sans minuteur. */
+const manualClues = (state: ClassicState) => state.variants[state.index] === 'qui-suis-je' && state.settings.clueMode === 'manual';
+
 function clueStepAt(state: ClassicState, at: number): number {
   const n = clueCount(state);
   if (!n) return 0;
+  if (manualClues(state)) return state.clueStep;
   const step = timeLimitMs(state) / n;
   return Math.min(n - 1, Math.max(0, Math.floor((at - state.phaseStartedAt) / step)));
 }
@@ -246,7 +251,7 @@ function goIntro(state: ClassicState, index: number, now: number): ClassicState 
 }
 
 function goOpen(state: ClassicState, now: number): ClassicState {
-  return { ...state, phase: 'open', phaseStartedAt: now, phaseEndsAt: now + timeLimitMs(state), clueStep: 0 };
+  return { ...state, phase: 'open', phaseStartedAt: now, phaseEndsAt: manualClues(state) ? null : now + timeLimitMs(state), clueStep: 0 };
 }
 
 function goReveal(state: ClassicState, now: number): ClassicState {
@@ -290,7 +295,7 @@ function reduceClassic(state: ClassicState, e: GameEvent, now: number): ClassicS
       if (state.phase === 'intro' && state.phaseEndsAt !== null && now >= state.phaseEndsAt) return goOpen(state, now);
       if (state.phase !== 'open') return state;
       let s = state;
-      if (hasClues(variant)) {
+      if (hasClues(variant) && !manualClues(s)) {
         const step = clueStepAt(s, now);
         if (step !== s.clueStep) s = { ...s, clueStep: step };
       }
@@ -307,10 +312,21 @@ function reduceClassic(state: ClassicState, e: GameEvent, now: number): ClassicS
       const p = state.players[e.playerId];
       if (!eligible(state, p) || state.buzz.locked.includes(p.id)) return state;
       const deadline = now + BUZZ_ANSWER_MS;
-      return { ...state, buzz: { ...state.buzz, current: p.id, deadline, at: e.at ?? now }, phaseEndsAt: Math.max(state.phaseEndsAt ?? 0, deadline) };
+      return { ...state, buzz: { ...state.buzz, current: p.id, deadline, at: e.at ?? now }, phaseEndsAt: state.phaseEndsAt === null ? null : Math.max(state.phaseEndsAt, deadline) };
+    }
+    case 'next-clue': {
+      // L'animateur dévoile l'indice suivant sans attendre (pas pendant qu'un joueur répond).
+      const n = clueCount(state);
+      if (state.phase !== 'open' || !n || state.buzz.current || state.clueStep >= n - 1) return state;
+      const step = state.clueStep + 1;
+      if (manualClues(state)) return { ...state, clueStep: step };
+      // Mode automatique : on avance l'horloge des indices, le prochain arrive 10 s plus tard.
+      const limit = timeLimitMs(state);
+      const phaseStartedAt = now - (step * limit) / n;
+      return { ...state, clueStep: step, phaseStartedAt, phaseEndsAt: phaseStartedAt + limit };
     }
     case 'answer': {
-      if (state.phase !== 'open' || state.phaseEndsAt === null) return state;
+      if (state.phase !== 'open') return state;
       const p = state.players[e.playerId];
       if (!eligible(state, p)) return state;
       const q = state.questions[state.index];
@@ -324,7 +340,7 @@ function reduceClassic(state: ClassicState, e: GameEvent, now: number): ClassicS
         const s = { ...state, answers, buzz: { current: null, deadline: null, at: null, locked: lockAfterMiss(state, p.id) } };
         return everyoneDone(s) ? goReveal(s, now) : s;
       }
-      if (state.answers[p.id] || at > state.phaseEndsAt + GRACE_MS) return state;
+      if (state.answers[p.id] || state.phaseEndsAt === null || at > state.phaseEndsAt + GRACE_MS) return state;
       const answered = { ...state, answers: { ...state.answers, [p.id]: { choice: e.choice, at, ms: Math.max(0, at - state.phaseStartedAt), correct, points: correct ? pointsFor(state, at) : 0 } } };
       return everyoneDone(answered) ? goReveal(answered, now) : answered;
     }

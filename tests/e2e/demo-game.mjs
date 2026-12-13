@@ -318,6 +318,15 @@ await shot(host, 'qsj-03-revelation');
 await main(host).filter({ hasText: 'Voir le classement' }).click();
 const teamScore = Number((await host.getByTestId('team-score-1').locator('[data-score]').textContent()).replace(/\D/g, ''));
 ok(teamScore === won, 'score d’équipe = somme des points de ses joueurs');
+await main(host).filter({ hasText: 'Question suivante' }).click();
+await host.getByTestId('clue-1').filter({ hasText: 'Cliquer pour dévoiler' }).waitFor();
+await host.getByTestId('clue-1').click();
+await w1.getByTestId('phone-clues').locator('li', { hasText: '2.' }).waitFor();
+ok(true, 'un clic sur l’indice suivant le dévoile tout de suite, aussi sur les téléphones');
+await main(host).filter({ hasText: 'Indice suivant' }).click();
+await w1.getByTestId('phone-clues').locator('li', { hasText: '3.' }).waitFor();
+await shot(host, 'qsj-04-trois-indices');
+ok(true, 'bouton « Indice suivant » (touche Espace)');
 await Promise.all([w1.close(), w2.close(), w3.close()]);
 
 await browser.close();

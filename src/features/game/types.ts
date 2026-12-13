@@ -38,6 +38,8 @@ export interface Settings {
   /** Durée imposée en secondes (null = celle du niveau de difficulté). */
   timeLimit: number | null;
   maxPlayers: number;
+  /** Qui suis-je ? : indices dévoilés toutes les 10 s, ou par l'animateur seulement. */
+  clueMode?: 'auto' | 'manual';
 }
 
 export const DEFAULT_TEAM_NAMES = ['Équipe Verte', 'Équipe Or', 'Équipe Bleue', 'Équipe Rouge', 'Équipe Violette', 'Équipe Turquoise', 'Équipe Grenat', 'Équipe Olive'];
@@ -64,6 +66,7 @@ export const DEFAULT_SETTINGS: Settings = {
   format: 'standard',
   timeLimit: null,
   maxPlayers: 150,
+  clueMode: 'auto',
 };
 
 export interface ClassicAnswer {
@@ -152,6 +155,7 @@ export type HostCommand =
   | { type: 'start' }
   | { type: 'next' }
   | { type: 'reveal' }
+  | { type: 'next-clue' }
   | { type: 'pause' }
   | { type: 'resume' }
   | { type: 'tick' }

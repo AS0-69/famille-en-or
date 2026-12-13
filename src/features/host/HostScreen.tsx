@@ -51,6 +51,7 @@ export function HostScreen({ roomId }: { roomId: string }) {
         const n = Number(e.key);
         if (n >= 1 && n <= 9) send({ type: 'ff-reveal', index: n - 1 });
       } else if (key === 'r') send({ type: 'reveal' });
+      else if (key === 'i') send({ type: 'next-clue' });
     },
     [state, send],
   );
@@ -103,7 +104,7 @@ export function HostScreen({ roomId }: { roomId: string }) {
         ) : state.phase === 'podium' ? (
           <Podium state={state} pub={pub} />
         ) : state.mode === 'classic' ? (
-          <ClassicStage state={state} pub={pub} now={now} />
+          <ClassicStage state={state} pub={pub} now={now} command={send} />
         ) : (
           <FamilyStage state={state} pub={pub} command={send} />
         )}
@@ -249,7 +250,7 @@ function Scoreboard({ state, pub, command }: { state: GameState; pub: PublicStat
 
 /* ------------------------------ Quiz classique ------------------------------ */
 
-function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicState; now: number }) {
+function ClassicStage({ state, pub, now, command }: { state: ClassicState; pub: PublicState; now: number; command: (c: HostCommand) => void }) {
   const c = pub.classic!;
   const q = state.questions[state.index];
   const reveal = c.reveal;
@@ -259,7 +260,7 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
   const buzzer = c.buzz.current ? pub.players.find(p => p.id === c.buzz.current) : null;
 
   if (state.phase === 'leaderboard') return <Leaderboard pub={pub} title={`Classement après ${state.index + 1} question${state.index ? 's' : ''} sur ${state.questions.length}`} />;
-  if (variant === 'qui-suis-je' && state.phase !== 'intro') return <WhoStage state={state} pub={pub} now={now} />;
+  if (variant === 'qui-suis-je' && state.phase !== 'intro') return <WhoStage state={state} pub={pub} now={now} command={command} />;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-[clamp(0.5rem,2vh,1.25rem)]">
@@ -392,12 +393,15 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
 }
 
 /** Qui suis-je ? : les indices au centre, puis qui a la parole ou la réponse. */
-function WhoStage({ state, pub, now }: { state: ClassicState; pub: PublicState; now: number }) {
+function WhoStage({ state, pub, now, command }: { state: ClassicState; pub: PublicState; now: number; command: (c: HostCommand) => void }) {
   const c = pub.classic!;
   const q = state.questions[state.index];
   const reveal = c.reveal;
   const winner = reveal ? pub.players.find(p => reveal.results[p.id]?.correct) : null;
   const total = c.question?.clueCount ?? q.clues?.length ?? 3;
+  const shown = c.question?.clues.length ?? 0;
+  const remaining = remainingMs(pub, now);
+  const canAdvance = state.phase === 'open' && !c.buzz.current;
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-[clamp(0.5rem,2vh,1.25rem)]">
       <div className="flex flex-wrap items-center justify-between gap-3 text-lg">
@@ -406,24 +410,33 @@ function WhoStage({ state, pub, now }: { state: ClassicState; pub: PublicState; 
         </span>
         {state.phase === 'open' && <Tag>Vaut {fr(pointsFor(state, now))} points</Tag>}
       </div>
-      <h2 className="text-center font-display text-[clamp(2rem,min(4vw,7vh),3.5rem)] font-bold text-or-clair" data-testid="question-prompt">
+      <h2 className="text-center font-display text-[clamp(1.75rem,min(3.4vw,6vh),3rem)] font-bold leading-tight text-or-clair" data-testid="question-prompt">
         {q.prompt}
       </h2>
-      <ol className="mx-auto grid w-full max-w-5xl gap-[clamp(0.4rem,1.2vh,0.75rem)]" data-testid="clues">
+      <ol className="mx-auto grid w-full max-w-6xl gap-[clamp(0.4rem,1.2vh,0.75rem)]" data-testid="clues">
         {Array.from({ length: total }, (_, i) => {
           const text = reveal ? q.clues?.[i] : c.question?.clues[i];
+          const next = !text && i === shown && canAdvance;
           return (
-            <li key={i} className={cx('flex items-center gap-4 rounded-2xl px-5 py-[clamp(0.5rem,1.8vh,1rem)] text-[clamp(1.3rem,min(2.5vw,4.2vh),2.25rem)]', text ? 'animate-in bg-surface font-semibold ring-1 ring-ligne' : 'bg-white/5 text-encre-3')}>
-              <span className="grid h-[clamp(2rem,5vh,2.75rem)] w-[clamp(2rem,5vh,2.75rem)] shrink-0 place-items-center rounded-full or-brosse font-display text-lg font-bold text-sombre">{i + 1}</span>
-              <span>{text ?? '…'}</span>
+            <li key={i}>
+              <button
+                type="button"
+                disabled={!next}
+                onClick={() => command({ type: 'next-clue' })}
+                className={cx('flex w-full items-center gap-4 rounded-2xl px-5 py-[clamp(0.4rem,1.4vh,0.85rem)] text-left text-[clamp(1.1rem,min(2.1vw,3.6vh),2rem)] leading-snug', text ? 'animate-in bg-surface font-semibold ring-1 ring-ligne' : 'bg-white/5 text-encre-3', next && 'ring-1 ring-or/40 hover:bg-or-voile hover:text-or-clair')}
+                data-testid={`clue-${i}`}
+              >
+                <span className="grid h-[clamp(2rem,5vh,2.75rem)] w-[clamp(2rem,5vh,2.75rem)] shrink-0 place-items-center rounded-full or-brosse font-display text-lg font-bold text-sombre">{i + 1}</span>
+                <span>{text ?? (next ? 'Cliquer pour dévoiler l’indice' : '…')}</span>
+              </button>
             </li>
           );
         })}
       </ol>
-      <div className="mx-auto mt-auto grid w-full max-w-5xl grid-cols-[auto_1fr] items-center gap-6">
-        <div className="w-[clamp(90px,16vh,130px)]">{state.phase === 'open' && <Countdown remaining={remainingMs(pub, now) ?? 0} total={c.question?.timeLimitMs ?? 1} size={Math.round(Math.min(130, Math.max(90, (typeof window === 'undefined' ? 900 : window.innerHeight) * 0.15)))} />}</div>
+      <div className="mx-auto mt-auto grid w-full max-w-6xl grid-cols-[auto_1fr] items-center gap-6">
+        <div className="w-[clamp(90px,16vh,130px)]">{state.phase === 'open' && remaining !== null && <Countdown remaining={remaining} total={c.question?.timeLimitMs ?? 1} size={Math.round(Math.min(130, Math.max(90, (typeof window === 'undefined' ? 900 : window.innerHeight) * 0.15)))} />}</div>
         {reveal ? (
-          <div className="cadre-or flex min-h-[clamp(5rem,16vh,9rem)] animate-in flex-col items-center justify-center gap-1 rounded-3xl bg-emeraude-nuit px-6 text-center" data-testid="who-answer">
+          <div className="cadre-or flex min-h-[clamp(4.5rem,14vh,8rem)] animate-in flex-col items-center justify-center gap-1 rounded-3xl bg-emeraude-nuit px-6 py-2 text-center" data-testid="who-answer">
             <span className="text-lg text-encre-2">La réponse</span>
             <span className="font-display text-[clamp(2rem,min(4.5vw,8vh),4rem)] font-bold leading-tight text-or-clair">{q.choices[reveal.correct]}</span>
             <span className="text-lg text-encre-2">{winner ? `Trouvé par ${winner.nickname}, +${fr(reveal.results[winner.id].points)} points` : 'Personne n’a trouvé.'}</span>
@@ -446,7 +459,7 @@ function WhoBuzzPanel({ pub, state }: { pub: PublicState; state: ClassicState })
   const lockedPlayers = teamGame ? [] : pub.players.filter(p => c.buzz.locked.includes(p.id));
   const locked = [...lockedTeams.map(t => t.name), ...lockedPlayers.map(p => p.nickname)];
   return (
-    <div className="cadre-or flex min-h-[clamp(5rem,16vh,9rem)] flex-col items-center justify-center gap-2 rounded-3xl bg-emeraude-nuit px-6 py-3 text-center" data-testid="who-panel">
+    <div className="cadre-or flex min-h-[clamp(4.5rem,14vh,8rem)] flex-col items-center justify-center gap-2 rounded-3xl bg-emeraude-nuit px-6 py-2 text-center" data-testid="who-panel">
       {buzzer ? (
         <>
           <span className="flex items-center gap-3">
@@ -729,6 +742,11 @@ function ControlBar({ state, pub, command, onRemote }: { state: GameState; pub: 
         {judge && (
           <Button variant="danger" size="lg" onClick={() => command({ type: 'ff-strike' })}>
             Erreur <Kbd onDark>X</Kbd>
+          </Button>
+        )}
+        {main?.command.type === 'next-clue' && (
+          <Button variant="secondary" size="lg" onClick={() => command({ type: 'reveal' })}>
+            Révéler la réponse <Kbd>R</Kbd>
           </Button>
         )}
         {main && (

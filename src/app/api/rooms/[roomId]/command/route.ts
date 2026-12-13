@@ -3,7 +3,7 @@ import { db } from '@/server/db';
 import { bad, broadcastFallback, json, route, UUID } from '@/server/http';
 
 const Command = z.discriminatedUnion('type', [
-  z.object({ type: z.enum(['start', 'next', 'reveal', 'pause', 'resume', 'end', 'ff-strike', 'ff-open-buzzers']) }),
+  z.object({ type: z.enum(['start', 'next', 'reveal', 'next-clue', 'pause', 'resume', 'end', 'ff-strike', 'ff-open-buzzers']) }),
   z.object({ type: z.literal('ff-reveal'), index: z.number().int().min(0).max(20) }),
   z.object({ type: z.literal('ff-give-control'), team: z.number().int().min(0).max(7) }),
 ]);
