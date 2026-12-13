@@ -97,4 +97,6 @@ export interface CatalogEntry {
   religious: boolean;
   counts: Record<Difficulty, number>;
   clues: number;
+  /** Affirmations du jeu « Vrai ou faux ». */
+  trueFalse: number;
 }

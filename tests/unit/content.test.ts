@@ -86,3 +86,28 @@ describe('sélection', () => {
     expect(qs.every(q => ['ramadan', 'religion'].includes(q.category))).toBe(true);
   });
 });
+
+describe('vrai ou faux et qui suis-je ?', () => {
+  it('vrai ou faux : uniquement des affirmations Vrai / Faux, jamais mêlées au quiz classique', () => {
+    const { questions, variants } = pickClassic(Q, { mode: 'classic', categories: ['islam'], difficulty: 'moyen', count: 8, format: 'vrai-faux' }, seeded());
+    expect(questions).toHaveLength(8);
+    expect(questions.every(q => q.type === 'true_false' && q.choices.join() === 'Vrai,Faux')).toBe(true);
+    expect(new Set(variants)).toEqual(new Set(['vrai-faux']));
+    const classic = pickClassic(Q, { mode: 'classic', categories: [], difficulty: 'moyen', count: 40, format: 'standard' }, seeded());
+    expect(classic.questions.some(q => q.type === 'true_false')).toBe(false);
+  });
+
+  it('qui suis-je ? : des énigmes à trois indices', () => {
+    const { questions, variants } = pickClassic(Q, { mode: 'classic', categories: ['prophetes', 'sira'], difficulty: 'moyen', count: 10, format: 'qui-suis-je' }, seeded());
+    expect(questions).toHaveLength(10);
+    expect(questions.every(q => q.clues?.length === 3 && ['prophetes', 'sira'].includes(q.category))).toBe(true);
+    expect(new Set(variants)).toEqual(new Set(['qui-suis-je']));
+  });
+
+  it('assez de contenu pour une soirée à chaque niveau', () => {
+    for (const d of DIFFICULTIES) {
+      expect(Q.questions.filter(q => q.type === 'true_false' && q.difficulty === d).length).toBeGreaterThanOrEqual(15);
+      expect(Q.questions.filter(q => q.clues?.length && q.difficulty === d).length).toBeGreaterThanOrEqual(10);
+    }
+  });
+});

@@ -28,6 +28,10 @@ export const GRACE_MS = 500;
 export const BUZZ_ANSWER_MS = 8000;
 export const RAPID_FACTOR = 0.4;
 export const RAPID_BONUS = 1.5;
+/** Vrai ou faux : moitié du temps d'une question classique (8 s au moins). */
+export const TRUE_FALSE_FACTOR = 0.5;
+/** Qui suis-je ? : un nouvel indice toutes les 10 secondes. */
+export const WHO_CLUE_MS = 10_000;
 
 /** Complète et borne les réglages (2 à 8 équipes en Famille en or, 0 ou 2 à 8 en quiz). */
 export function normalizeSettings(mode: 'classic' | 'family-feud', partial: Partial<Settings> = {}): Settings {
@@ -194,11 +198,17 @@ export function timeLimitMs(state: ClassicState, index = state.index): number {
   const variant = state.variants[index] ?? 'standard';
   if (variant === 'rapide') return Math.max(6, Math.round(seconds * RAPID_FACTOR)) * 1000;
   if (variant === 'indices') return Math.max(seconds, 24) * 1000;
+  if (variant === 'vrai-faux') return Math.max(8, Math.round(seconds * TRUE_FALSE_FACTOR)) * 1000;
+  if (variant === 'qui-suis-je') return Math.max(1, state.questions[index]?.clues?.length ?? 3) * WHO_CLUE_MS;
   return seconds * 1000;
 }
 
+const hasClues = (v: Variant | undefined) => v === 'indices' || v === 'qui-suis-je';
+/** Variantes où l'on buzze avant de répondre. */
+export const isBuzzVariant = (v: Variant | undefined) => v === 'buzzer' || v === 'qui-suis-je';
+
 function clueCount(state: ClassicState): number {
-  return state.variants[state.index] === 'indices' ? (state.questions[state.index]?.clues?.length ?? 0) : 0;
+  return hasClues(state.variants[state.index]) ? (state.questions[state.index]?.clues?.length ?? 0) : 0;
 }
 
 function clueStepAt(state: ClassicState, at: number): number {
@@ -219,9 +229,11 @@ export function pointsFor(state: ClassicState, at: number): number {
   const b = basePoints(state);
   const variant = state.variants[state.index];
   if (variant === 'buzzer') return b;
-  if (variant === 'indices') {
+  if (variant === 'indices' || variant === 'qui-suis-je') {
     const n = clueCount(state);
-    return Math.round((b * (n - clueStepAt(state, at))) / n);
+    // Qui suis-je ? : les points sont fixés au moment du buzz.
+    const when = variant === 'qui-suis-je' && state.buzz.at != null ? state.buzz.at : at;
+    return Math.round((b * (n - clueStepAt(state, when))) / n);
   }
   const p = computePoints(at - state.phaseStartedAt, timeLimitMs(state), b);
   return variant === 'rapide' ? Math.round(p * RAPID_BONUS) : p;
@@ -230,7 +242,7 @@ export function pointsFor(state: ClassicState, at: number): number {
 const eligible = (state: ClassicState, p: Player | undefined): p is Player => !!p && !p.kicked && !p.eliminated;
 
 function goIntro(state: ClassicState, index: number, now: number): ClassicState {
-  return { ...state, phase: 'intro', index, answers: {}, buzz: { current: null, deadline: null, locked: [] }, clueStep: 0, phaseStartedAt: now, phaseEndsAt: now + INTRO_MS, pausedRemaining: null, pausedAt: null };
+  return { ...state, phase: 'intro', index, answers: {}, buzz: { current: null, deadline: null, at: null, locked: [] }, clueStep: 0, phaseStartedAt: now, phaseEndsAt: now + INTRO_MS, pausedRemaining: null, pausedAt: null };
 }
 
 function goOpen(state: ClassicState, now: number): ClassicState {
@@ -256,8 +268,16 @@ function survivors(state: ClassicState): Player[] {
 
 function everyoneDone(state: ClassicState): boolean {
   const list = activePlayers(state).filter(p => !p.eliminated);
-  if (state.variants[state.index] === 'buzzer') return list.length > 0 && list.every(p => state.buzz.locked.includes(p.id));
+  if (isBuzzVariant(state.variants[state.index])) return list.length > 0 && list.every(p => state.buzz.locked.includes(p.id));
   return list.length > 0 && list.every(p => state.answers[p.id]);
+}
+
+/** Après une erreur au buzzer : le joueur ne peut plus buzzer ; en « Qui suis-je ? » par équipes, toute son équipe. */
+function lockAfterMiss(state: ClassicState, playerId: string): string[] {
+  const team = state.players[playerId]?.team;
+  const teamGame = state.variants[state.index] === 'qui-suis-je' && state.settings.teamCount > 0 && team !== null && team !== undefined;
+  const ids = teamGame ? activePlayers(state).filter(p => p.team === team).map(p => p.id) : [playerId];
+  return [...new Set([...state.buzz.locked, playerId, ...ids])];
 }
 
 function reduceClassic(state: ClassicState, e: GameEvent, now: number): ClassicState {
@@ -270,24 +290,24 @@ function reduceClassic(state: ClassicState, e: GameEvent, now: number): ClassicS
       if (state.phase === 'intro' && state.phaseEndsAt !== null && now >= state.phaseEndsAt) return goOpen(state, now);
       if (state.phase !== 'open') return state;
       let s = state;
-      if (variant === 'indices') {
+      if (hasClues(variant)) {
         const step = clueStepAt(s, now);
         if (step !== s.clueStep) s = { ...s, clueStep: step };
       }
-      if (variant === 'buzzer' && s.buzz.current && s.buzz.deadline !== null && now >= s.buzz.deadline) {
+      if (isBuzzVariant(variant) && s.buzz.current && s.buzz.deadline !== null && now >= s.buzz.deadline) {
         const id = s.buzz.current;
-        s = { ...s, answers: { ...s.answers, [id]: { choice: -1, at: now, correct: false, points: 0 } }, buzz: { current: null, deadline: null, locked: [...s.buzz.locked, id] } };
+        s = { ...s, answers: { ...s.answers, [id]: { choice: -1, at: now, correct: false, points: 0 } }, buzz: { current: null, deadline: null, at: null, locked: lockAfterMiss(s, id) } };
         if (everyoneDone(s)) return goReveal(s, now);
       }
       if (s.phaseEndsAt !== null && now >= s.phaseEndsAt && !s.buzz.current) return goReveal(s, now);
       return s;
     }
     case 'buzz': {
-      if (state.phase !== 'open' || variant !== 'buzzer' || state.buzz.current) return state;
+      if (state.phase !== 'open' || !isBuzzVariant(variant) || state.buzz.current) return state;
       const p = state.players[e.playerId];
       if (!eligible(state, p) || state.buzz.locked.includes(p.id)) return state;
       const deadline = now + BUZZ_ANSWER_MS;
-      return { ...state, buzz: { ...state.buzz, current: p.id, deadline }, phaseEndsAt: Math.max(state.phaseEndsAt ?? 0, deadline) };
+      return { ...state, buzz: { ...state.buzz, current: p.id, deadline, at: e.at ?? now }, phaseEndsAt: Math.max(state.phaseEndsAt ?? 0, deadline) };
     }
     case 'answer': {
       if (state.phase !== 'open' || state.phaseEndsAt === null) return state;
@@ -297,11 +317,11 @@ function reduceClassic(state: ClassicState, e: GameEvent, now: number): ClassicS
       if (!Number.isInteger(e.choice) || e.choice < 0 || e.choice >= q.choices.length) return state;
       const at = e.at ?? now;
       const correct = e.choice === q.correct;
-      if (variant === 'buzzer') {
+      if (isBuzzVariant(variant)) {
         if (state.buzz.current !== p.id) return state;
-        const answers = { ...state.answers, [p.id]: { choice: e.choice, at, ms: Math.max(0, at - state.phaseStartedAt), correct, points: correct ? pointsFor(state, at) : 0 } };
+        const answers = { ...state.answers, [p.id]: { choice: e.choice, at, ms: Math.max(0, (state.buzz.at ?? at) - state.phaseStartedAt), correct, points: correct ? pointsFor(state, at) : 0 } };
         if (correct) return goReveal({ ...state, answers }, now);
-        const s = { ...state, answers, buzz: { current: null, deadline: null, locked: [...state.buzz.locked, p.id] } };
+        const s = { ...state, answers, buzz: { current: null, deadline: null, at: null, locked: lockAfterMiss(state, p.id) } };
         return everyoneDone(s) ? goReveal(s, now) : s;
       }
       if (state.answers[p.id] || at > state.phaseEndsAt + GRACE_MS) return state;
@@ -475,6 +495,8 @@ function reduceFamily(state: FamilyState, e: GameEvent, now: number): FamilyStat
 export function teamTotals(state: GameState): number[] {
   if (state.mode === 'family-feud') return state.teamScores;
   // Quiz : moyenne par joueur, pour qu'une équipe nombreuse ne soit pas avantagée.
+  // Qui suis-je ? : un seul joueur répond pour son équipe, donc on additionne.
+  const add = state.settings.format === 'qui-suis-je';
   const sums = Array(state.settings.teamCount).fill(0);
   const counts = Array(state.settings.teamCount).fill(0);
   for (const p of activePlayers(state)) {
@@ -482,7 +504,7 @@ export function teamTotals(state: GameState): number[] {
     sums[p.team] += p.score;
     counts[p.team] += 1;
   }
-  return sums.map((sum, i) => (counts[i] ? Math.round(sum / counts[i]) : 0));
+  return sums.map((sum, i) => (add ? sum : counts[i] ? Math.round(sum / counts[i]) : 0));
 }
 
 export function toPublic(state: GameState): PublicState {
@@ -513,7 +535,10 @@ export function toPublic(state: GameState): PublicState {
     const variant = state.variants[state.index] ?? 'standard';
     const inQuestion = ['intro', 'open', 'reveal', 'leaderboard'].includes(state.phase);
     const revealing = state.phase === 'reveal' || state.phase === 'leaderboard';
-    const clues = variant === 'indices' && q?.clues ? (revealing ? q.clues : state.phase === 'open' ? q.clues.slice(0, state.clueStep + 1) : []) : [];
+    const withClues = variant === 'indices' || variant === 'qui-suis-je';
+    const clues = withClues && q?.clues ? (revealing ? q.clues : state.phase === 'open' ? q.clues.slice(0, state.clueStep + 1) : []) : [];
+    // Qui suis-je ? : les propositions ne sont montrées qu'à celui qui a buzzé, puis à la révélation.
+    const hideChoices = state.phase === 'intro' || (variant === 'qui-suis-je' && state.phase === 'open' && !state.buzz.current);
     const answeredIds = Object.keys(state.answers);
     return {
       ...common,
@@ -521,7 +546,7 @@ export function toPublic(state: GameState): PublicState {
         index: state.index,
         total: state.questions.length,
         variant,
-        question: inQuestion && q ? { prompt: q.prompt, choices: state.phase === 'intro' ? [] : q.choices, type: q.type, timeLimitMs: timeLimitMs(state), clues, clueCount: variant === 'indices' ? (q.clues?.length ?? 0) : 0 } : null,
+        question: inQuestion && q ? { prompt: q.prompt, choices: hideChoices ? [] : q.choices, type: q.type, timeLimitMs: timeLimitMs(state), clues, clueCount: withClues ? (q.clues?.length ?? 0) : 0 } : null,
         answeredCount: answeredIds.length,
         answeredIds,
         buzz: state.buzz,

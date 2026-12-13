@@ -104,7 +104,7 @@ describe('variantes de manches', () => {
     expect(s.buzz.current).toBe('b');
     expect(s.answers.a).toBeUndefined();
     s = reduce(s, { type: 'answer', playerId: 'b', choice: 3 }, OPEN + 300);
-    expect(s.buzz).toEqual({ current: null, deadline: null, locked: ['b'] });
+    expect(s.buzz).toMatchObject({ current: null, deadline: null, locked: ['b'] });
     s = run(s, [[{ type: 'buzz', playerId: 'b' }, OPEN + 400], [{ type: 'buzz', playerId: 'a' }, OPEN + 500]]);
     expect(s.buzz.current).toBe('a');
     s = reduce(s, { type: 'answer', playerId: 'a', choice: 1 }, OPEN + 600);
@@ -243,5 +243,72 @@ describe('Famille en or', () => {
     const json = JSON.stringify(toPublic(reduce(ff(), { type: 'buzz', playerId: 'a' }, T0 + 1)));
     expect(json).not.toContain('Fraise');
     expect(json).toContain('Sondage s1');
+  });
+});
+
+describe('vrai ou faux', () => {
+  const tf = (id: string, correct: number): ClassicQuestion => ({ id, category: 'test', difficulty: 'moyen', type: 'true_false', prompt: `Affirmation ${id}`, choices: ['Vrai', 'Faux'], correct, review });
+  it('moitié du temps, barème selon la rapidité', () => {
+    let s = open(classic(['vrai-faux', 'vrai-faux'], {}, [tf('t1', 0), tf('t2', 1)]));
+    expect(timeLimitMs(s)).toBe(10_000);
+    s = run(s, [
+      [{ type: 'answer', playerId: 'a', choice: 0, at: OPEN }, OPEN],
+      [{ type: 'answer', playerId: 'b', choice: 1, at: OPEN + 5000 }, OPEN + 5000],
+    ]);
+    expect(s.phase).toBe('reveal');
+    expect([s.players.a.score, s.players.b.score]).toEqual([1000, 0]);
+  });
+});
+
+describe('qui suis-je ?', () => {
+  const who = (id: string): ClassicQuestion => mcq(id, 2, { prompt: 'Qui suis-je ?', clues: ['Indice 1', 'Indice 2', 'Indice 3'] });
+
+  function game(teamCount = 2) {
+    const base = createClassicState({ roomId: 'r', pin: '123456', title: 'T', questions: [who('w1'), who('w2')], variants: ['qui-suis-je', 'qui-suis-je'], settings: { teamCount, format: 'qui-suis-je' }, now: T0 });
+    let s = run(base, [join('a', 'Anas'), join('c', 'Chakib'), join('b', 'Bilal')]);
+    if (teamCount) s = run(s, [[{ type: 'set-team', playerId: 'a', team: 0 }, T0], [{ type: 'set-team', playerId: 'c', team: 0 }, T0], [{ type: 'set-team', playerId: 'b', team: 1 }, T0]]);
+    return open(reduce(s, { type: 'start' }, T0));
+  }
+
+  it('propositions cachées tant que personne n’a buzzé ; indices dévoilés toutes les 10 s', () => {
+    let s = game();
+    expect(timeLimitMs(s)).toBe(30_000);
+    expect(toPublic(s).classic?.question?.choices).toEqual([]);
+    expect(toPublic(s).classic?.question?.clues).toEqual(['Indice 1']);
+    s = reduce(s, { type: 'tick' }, OPEN + 10_500);
+    expect(toPublic(s).classic?.question?.clues).toHaveLength(2);
+    s = reduce(s, { type: 'buzz', playerId: 'b', at: OPEN + 11_000 }, OPEN + 11_000);
+    expect(toPublic(s).classic?.question?.choices).toHaveLength(4);
+  });
+
+  it('plus on buzze tôt, plus on gagne ; une erreur bloque toute l’équipe ; scores d’équipe additionnés', () => {
+    let s = game();
+    s = run(s, [
+      [{ type: 'buzz', playerId: 'a', at: OPEN + 1000 }, OPEN + 1000],
+      [{ type: 'answer', playerId: 'a', choice: 0, at: OPEN + 3000 }, OPEN + 3000],
+    ]);
+    expect(s.buzz.locked.sort()).toEqual(['a', 'c']);
+    expect(reduce(s, { type: 'buzz', playerId: 'c' }, OPEN + 4000).buzz.current).toBeNull();
+    s = run(s, [
+      [{ type: 'tick' }, OPEN + 12_000],
+      [{ type: 'buzz', playerId: 'b', at: OPEN + 18_000 }, OPEN + 18_000],
+      [{ type: 'tick' }, OPEN + 21_000],
+      [{ type: 'answer', playerId: 'b', choice: 2, at: OPEN + 21_000 }, OPEN + 21_000],
+    ]);
+    expect(s.phase).toBe('reveal');
+    // Buzz pendant le 2e indice : 2/3 du barème, même si le 3e indice est sorti pendant la réponse.
+    expect(s.players.b.score).toBe(667);
+    expect(toPublic(s).teams.map(t => t.score)).toEqual([0, 667]);
+  });
+
+  it('chacun pour soi : une erreur ne bloque que le joueur', () => {
+    let s = game(0);
+    s = run(s, [
+      [{ type: 'buzz', playerId: 'a', at: OPEN }, OPEN],
+      [{ type: 'answer', playerId: 'a', choice: 0, at: OPEN + 1000 }, OPEN + 1000],
+    ]);
+    expect(s.buzz.locked).toEqual(['a']);
+    s = run(s, [[{ type: 'buzz', playerId: 'c', at: OPEN + 2000 }, OPEN + 2000], [{ type: 'answer', playerId: 'c', choice: 2, at: OPEN + 3000 }, OPEN + 3000]]);
+    expect(s.players.c.score).toBe(1000);
   });
 });

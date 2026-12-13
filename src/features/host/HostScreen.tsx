@@ -2,17 +2,17 @@
 import Link from 'next/link';
 import { QRCodeSVG } from 'qrcode.react';
 import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { ANSWER_COLORS, Button, Card, Countdown, cx, Avatar, Kbd, Logo, PausedOverlay, Pin, Shape, SoundToggle, Spinner, teamColor, useNow } from '@/components/ui';
+import { ANSWER_COLORS, Avatar, Button, Card, Countdown, cx, TRUE_FALSE_COLORS, TrueFalseMark, Kbd, Logo, PausedOverlay, Pin, Shape, SoundToggle, Spinner, teamColor, useNow } from '@/components/ui';
 import { getBackend } from '@/features/backend';
-import { BUZZ_ANSWER_MS, INTRO_MS, pointsFor, ranking, remainingMs, teamRanking, toPublic } from '@/features/game/engine';
-import { DIFFICULTY_RULES, type ClassicState, type FamilyState, type GameState, type HostCommand, type PublicPlayer, type PublicState } from '@/features/game/types';
+import { BUZZ_ANSWER_MS, INTRO_MS, isBuzzVariant, pointsFor, ranking, remainingMs, teamRanking, toPublic } from '@/features/game/engine';
+import { DIFFICULTY_RULES, type ClassicState, type FamilyState, type GameState, type HostCommand, type PublicPlayer, type PublicState, type Variant } from '@/features/game/types';
 import { isMuted, setMuted, unlockAudio } from '@/features/sound/sfx';
 import { useGameSounds } from '@/features/sound/useGameSounds';
 import { canJudge, hostHint, mainAction } from './controls';
 import { useHostGame } from './useHostGame';
 
 const noopSubscribe = () => () => {};
-const VARIANT_LABEL = { standard: null, rapide: 'Manche rapide : points × 1,5', buzzer: 'Duel de buzzers', indices: 'Indices progressifs' } as const;
+const VARIANT_LABEL: Record<Variant, string | null> = { standard: null, rapide: 'Manche rapide : points × 1,5', buzzer: 'Duel de buzzers', indices: 'Indices progressifs', 'vrai-faux': null, 'qui-suis-je': null };
 const fr = (n: number) => n.toLocaleString('fr-FR');
 
 export function HostScreen({ roomId }: { roomId: string }) {
@@ -259,6 +259,7 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
   const buzzer = c.buzz.current ? pub.players.find(p => p.id === c.buzz.current) : null;
 
   if (state.phase === 'leaderboard') return <Leaderboard pub={pub} title={`Classement après ${state.index + 1} question${state.index ? 's' : ''} sur ${state.questions.length}`} />;
+  if (variant === 'qui-suis-je' && state.phase !== 'intro') return <WhoStage state={state} pub={pub} now={now} />;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-[clamp(0.5rem,2vh,1.25rem)]">
@@ -269,7 +270,7 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
         <span className="flex flex-wrap items-center gap-2">
           {VARIANT_LABEL[variant] && <Tag tone="gold">{VARIANT_LABEL[variant]}</Tag>}
           {state.settings.format === 'mort-subite' && <Tag tone="red">Mort subite : {contenders} en jeu</Tag>}
-          {state.phase === 'open' && variant !== 'buzzer' && (
+          {state.phase === 'open' && !isBuzzVariant(variant) && (
             <Tag>
               <span data-testid="answered-count">
                 {c.answeredCount} / {contenders}
@@ -327,6 +328,20 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
               </p>
             )}
           </div>
+          {variant === 'vrai-faux' ? (
+            <div className="grid grid-cols-2 gap-5">
+              {q.choices.map((choice, i) => {
+                const isCorrect = reveal && i === reveal.correct;
+                return (
+                  <div key={i} className={cx('flex min-h-[clamp(6rem,24vh,12rem)] flex-col items-center justify-center gap-2 rounded-3xl font-display text-[clamp(2.5rem,min(5vw,9vh),4.5rem)] font-bold text-white transition duration-500', reveal && !isCorrect && 'opacity-25 grayscale', isCorrect && 'ring-[6px] ring-or-clair ring-offset-4 ring-offset-fond')} style={{ background: TRUE_FALSE_COLORS[i] }}>
+                    <TrueFalseMark index={i} className="h-[clamp(2.5rem,8vh,4rem)] w-[clamp(2.5rem,8vh,4rem)]" />
+                    <span className="leading-none">{choice}</span>
+                    {reveal && <span className="rounded-lg bg-black/25 px-3 py-0.5 font-sans text-xl tabular-nums">{reveal.counts[i]} réponse{reveal.counts[i] > 1 ? 's' : ''}</span>}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
           <div className="grid grid-cols-2 gap-4">
             {q.choices.map((choice, i) => {
               const isCorrect = reveal && i === reveal.correct;
@@ -340,6 +355,7 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
               );
             })}
           </div>
+          )}
         </div>
       )}
 
@@ -371,6 +387,78 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+/** Qui suis-je ? : les indices au centre, puis qui a la parole ou la réponse. */
+function WhoStage({ state, pub, now }: { state: ClassicState; pub: PublicState; now: number }) {
+  const c = pub.classic!;
+  const q = state.questions[state.index];
+  const reveal = c.reveal;
+  const winner = reveal ? pub.players.find(p => reveal.results[p.id]?.correct) : null;
+  const total = c.question?.clueCount ?? q.clues?.length ?? 3;
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-[clamp(0.5rem,2vh,1.25rem)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-lg">
+        <span className="font-display text-xl font-semibold text-or">
+          Énigme {state.index + 1} sur {state.questions.length}
+        </span>
+        {state.phase === 'open' && <Tag>Vaut {fr(pointsFor(state, now))} points</Tag>}
+      </div>
+      <h2 className="text-center font-display text-[clamp(2rem,min(4vw,7vh),3.5rem)] font-bold text-or-clair" data-testid="question-prompt">
+        {q.prompt}
+      </h2>
+      <ol className="mx-auto grid w-full max-w-5xl gap-[clamp(0.4rem,1.2vh,0.75rem)]" data-testid="clues">
+        {Array.from({ length: total }, (_, i) => {
+          const text = reveal ? q.clues?.[i] : c.question?.clues[i];
+          return (
+            <li key={i} className={cx('flex items-center gap-4 rounded-2xl px-5 py-[clamp(0.5rem,1.8vh,1rem)] text-[clamp(1.3rem,min(2.5vw,4.2vh),2.25rem)]', text ? 'animate-in bg-surface font-semibold ring-1 ring-ligne' : 'bg-white/5 text-encre-3')}>
+              <span className="grid h-[clamp(2rem,5vh,2.75rem)] w-[clamp(2rem,5vh,2.75rem)] shrink-0 place-items-center rounded-full or-brosse font-display text-lg font-bold text-sombre">{i + 1}</span>
+              <span>{text ?? '…'}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="mx-auto mt-auto grid w-full max-w-5xl grid-cols-[auto_1fr] items-center gap-6">
+        <div className="w-[clamp(90px,16vh,130px)]">{state.phase === 'open' && <Countdown remaining={remainingMs(pub, now) ?? 0} total={c.question?.timeLimitMs ?? 1} size={Math.round(Math.min(130, Math.max(90, (typeof window === 'undefined' ? 900 : window.innerHeight) * 0.15)))} />}</div>
+        {reveal ? (
+          <div className="cadre-or flex min-h-[clamp(5rem,16vh,9rem)] animate-in flex-col items-center justify-center gap-1 rounded-3xl bg-emeraude-nuit px-6 text-center" data-testid="who-answer">
+            <span className="text-lg text-encre-2">La réponse</span>
+            <span className="font-display text-[clamp(2rem,min(4.5vw,8vh),4rem)] font-bold leading-tight text-or-clair">{q.choices[reveal.correct]}</span>
+            <span className="text-lg text-encre-2">{winner ? `Trouvé par ${winner.nickname}, +${fr(reveal.results[winner.id].points)} points` : 'Personne n’a trouvé.'}</span>
+          </div>
+        ) : (
+          <WhoBuzzPanel pub={pub} state={state} />
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Qui suis-je ? : qui a la parole, et qui ne peut plus buzzer. */
+function WhoBuzzPanel({ pub, state }: { pub: PublicState; state: ClassicState }) {
+  const c = pub.classic!;
+  const buzzer = c.buzz.current ? pub.players.find(p => p.id === c.buzz.current) : null;
+  const teamName = (t: number | null) => (t === null ? null : (pub.teams[t]?.name ?? null));
+  const teamGame = state.settings.teamCount > 0;
+  const lockedTeams = teamGame ? pub.teams.map((t, i) => ({ ...t, i })).filter(t => t.members > 0 && pub.players.filter(p => p.team === t.i && !p.kicked).every(p => c.buzz.locked.includes(p.id))) : [];
+  const lockedPlayers = teamGame ? [] : pub.players.filter(p => c.buzz.locked.includes(p.id));
+  const locked = [...lockedTeams.map(t => t.name), ...lockedPlayers.map(p => p.nickname)];
+  return (
+    <div className="cadre-or flex min-h-[clamp(5rem,16vh,9rem)] flex-col items-center justify-center gap-2 rounded-3xl bg-emeraude-nuit px-6 py-3 text-center" data-testid="who-panel">
+      {buzzer ? (
+        <>
+          <span className="flex items-center gap-3">
+            <Avatar avatar={buzzer.avatar} team={buzzer.team} size={56} />
+            <span className="font-display text-[clamp(1.75rem,min(3.6vw,6vh),3rem)] font-bold text-or-clair">{buzzer.nickname} répond</span>
+          </span>
+          {teamName(buzzer.team) && <span className="text-xl text-encre-2">pour {teamName(buzzer.team)}</span>}
+        </>
+      ) : (
+        <span className="font-display text-[clamp(1.75rem,min(3.6vw,6vh),3rem)] font-bold text-or-clair">Buzzez dès que vous avez trouvé !</span>
+      )}
+      {locked.length > 0 && <span className="text-lg text-rouge">Ne peut plus buzzer : {locked.join(', ')}</span>}
     </div>
   );
 }
@@ -701,7 +789,7 @@ function RemoteDialog({ url, onClose }: { url: string; onClose: () => void }) {
 }
 
 function subtitle(state: GameState): string {
-  const mode = state.mode === 'classic' ? 'Quiz' : 'Une famille en or';
+  const mode = state.mode === 'family-feud' ? 'Une famille en or' : state.settings.format === 'vrai-faux' ? 'Vrai ou faux' : state.settings.format === 'qui-suis-je' ? 'Qui suis-je ?' : 'Quiz';
   const level = DIFFICULTY_RULES[state.settings.difficulty].label.toLowerCase();
   return state.title === mode ? `Niveau ${level}` : `${mode}, niveau ${level}`;
 }

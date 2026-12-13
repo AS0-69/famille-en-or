@@ -68,6 +68,19 @@ const ICONS: Record<string, ReactNode> = {
       d="M8 6h32a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zm3 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 21h32a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3zm3 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 36h32a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3z"
     />
   ),
+  vraifaux: (
+    <>
+      <rect x="3" y="8" width="20" height="32" rx="5" />
+      <rect x="25" y="8" width="20" height="32" rx="5" />
+      <path d="m7.5 24.5 3.5 3.5 7-8" fill="none" stroke="var(--icon-bg, #0b2920)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="m30.5 19.5 9 9m0-9-9 9" fill="none" stroke="var(--icon-bg, #0b2920)" strokeWidth="3" strokeLinecap="round" />
+    </>
+  ),
+  enigme: (
+    <>
+      <path fillRule="evenodd" d="M24 3c9.4 0 17 6.7 17 15 0 6.3-4.4 11.7-10.6 13.9L24 45l-6.4-13.1C11.4 29.7 7 24.3 7 18 7 9.7 14.6 3 24 3zm.2 6.5c-3.8 0-6.5 2.2-6.9 5.6l3.4.5c.3-1.8 1.6-2.9 3.4-2.9 1.9 0 3.2 1.1 3.2 2.7 0 1.3-.7 2.1-2.5 3.3-2 1.3-3 2.6-3 4.9v.7h3.5v-.5c0-1.4.5-2.1 2.3-3.3 2-1.3 3.3-2.8 3.3-5.2 0-3.5-2.8-5.8-6.7-5.8zM22 25.5v3.7h3.7v-3.7z" />
+    </>
+  ),
   formes: (
     <>
       <path d="M13 4 22 20H4z" />
@@ -105,6 +118,8 @@ const THEME_ICON: Record<string, string> = {
   mine: 'plume',
   'family-feud': 'sondage',
   classic: 'formes',
+  'vrai-faux': 'vraifaux',
+  'qui-suis-je': 'enigme',
 };
 
 export function ThemeIcon({ id, className = 'h-full w-full' }: { id: string; className?: string }) {

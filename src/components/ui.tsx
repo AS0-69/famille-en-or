@@ -78,6 +78,16 @@ export function Shape({ index, className = 'h-7 w-7' }: { index: number; classNa
   }
 }
 
+/** Vrai ou faux : vert avec une coche, rouge avec une croix. */
+export const TRUE_FALSE_COLORS = ['var(--color-rep-0)', 'var(--color-rep-3)'];
+export function TrueFalseMark({ index, className = 'h-8 w-8' }: { index: number; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {index === 0 ? <path d="m4.5 12.5 5 5 10-11" /> : <path d="M6 6l12 12M18 6 6 18" />}
+    </svg>
+  );
+}
+
 /* --------------------------------- Joueurs --------------------------------- */
 
 export function Avatar({ avatar, team, size = 36, className }: { avatar: string; team: number | null; size?: number; className?: string }) {

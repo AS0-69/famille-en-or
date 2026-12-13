@@ -46,6 +46,8 @@ export function hostHint(pub: PublicState): string {
     if (pub.phase === 'intro') return 'Lisez la question à voix haute. Les réponses s’affichent automatiquement.';
     if (pub.phase === 'open') {
       if (c.variant === 'buzzer') return c.buzz.current ? `${player(c.buzz.current)?.nickname ?? 'Un joueur'} répond sur son téléphone.` : 'Buzzers ouverts : le premier qui appuie répond seul.';
+      if (c.variant === 'qui-suis-je') return c.buzz.current ? `${player(c.buzz.current)?.nickname ?? 'Un joueur'} choisit sa réponse sur son téléphone.` : 'Un nouvel indice toutes les 10 secondes. Le premier qui buzze répond ; une erreur bloque son équipe.';
+      if (c.variant === 'vrai-faux') return 'Lisez l’affirmation à voix haute. Les joueurs répondent vrai ou faux sur leur téléphone.';
       return 'Les joueurs répondent sur leur téléphone. La réponse se révèle à la fin du temps.';
     }
     if (pub.phase === 'reveal') return 'Commentez la réponse, puis affichez le classement.';

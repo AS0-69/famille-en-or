@@ -24,6 +24,7 @@ export function useGameSounds(pub: PublicState | null, now: number) {
       if (pub.phase === 'reveal' && before.phase !== 'reveal') return sfx.reveal();
       if (c.buzz.current && c.buzz.current !== before.classic.buzz.current) return sfx.buzz();
       if (c.buzz.locked.length > before.classic.buzz.locked.length) return sfx.wrong();
+      if (pub.phase === 'open' && (c.question?.clues.length ?? 0) > (before.classic.question?.clues.length ?? 0)) return sfx.join();
     }
 
     if (pub.family && before.family) {

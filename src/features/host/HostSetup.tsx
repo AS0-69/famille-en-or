@@ -14,10 +14,16 @@ import { ThemeIcon } from '@/components/theme-icons';
 import { CustomEditor } from './CustomEditor';
 
 type Mode = 'classic' | 'family-feud';
+/** Les jeux proposés ; « Vrai ou faux » et « Qui suis-je ? » sont des déroulés du quiz. */
+type Game = 'family-feud' | 'classic' | 'vrai-faux' | 'qui-suis-je';
+const GAMES: Game[] = ['family-feud', 'classic', 'vrai-faux', 'qui-suis-je'];
+const byGame = <T,>(make: (g: Game) => T) => Object.fromEntries(GAMES.map(g => [g, make(g)])) as Record<Game, T>;
 
-const MODES: Array<{ id: Mode; title: string; text: string }> = [
+const MODES: Array<{ id: Game; title: string; text: string }> = [
   { id: 'family-feud', title: 'Une famille en or', text: 'Les équipes retrouvent les réponses d’un sondage, à l’oral.' },
   { id: 'classic', title: 'Quiz', text: 'Questions à choix sur les téléphones, classement en direct.' },
+  { id: 'vrai-faux', title: 'Vrai ou faux', text: 'Une affirmation, deux boutons. Rapide, idéal pour lancer la soirée.' },
+  { id: 'qui-suis-je', title: 'Qui suis-je ?', text: 'Les indices tombent un à un : buzzez dès que vous avez trouvé.' },
 ];
 
 const FORMATS: Array<{ id: Format; title: string }> = [
@@ -31,9 +37,22 @@ const FORMATS: Array<{ id: Format; title: string }> = [
 
 const fr = (n: number) => n.toLocaleString('fr-FR');
 
-function scoringText(mode: Mode, difficulty: Difficulty, format: Format, teams: number, strikes: number, finalDouble: boolean): string[] {
+function scoringText(game: Game, difficulty: Difficulty, format: Format, teams: number, strikes: number, finalDouble: boolean): string[] {
   const r = DIFFICULTY_RULES[difficulty];
-  if (mode === 'family-feud') {
+  if (game === 'vrai-faux') {
+    return [
+      `Bonne réponse : ${fr(r.base)} points en répondant tout de suite, ${fr(r.base / 2)} à la dernière seconde. ${Math.max(8, Math.round(r.seconds / 2))} secondes par affirmation.`,
+      ...(teams > 0 ? ['Score d’équipe : moyenne des joueurs, pour qu’une équipe nombreuse ne soit pas avantagée.'] : []),
+    ];
+  }
+  if (game === 'qui-suis-je') {
+    return [
+      'Un nouvel indice toutes les 10 secondes. Le premier qui buzze choisit la réponse sur son téléphone.',
+      `Buzz au 1er indice : ${fr(r.base)} points, au 2e : ${fr(Math.round((r.base * 2) / 3))}, au 3e : ${fr(Math.round(r.base / 3))}.`,
+      teams > 0 ? 'Une erreur bloque toute l’équipe pour cette question. Les points des joueurs s’additionnent dans l’équipe.' : 'Une erreur et on ne peut plus buzzer sur cette question.',
+    ];
+  }
+  if (game === 'family-feud') {
     return [
       'Chaque réponse trouvée ajoute ses points du sondage à la cagnotte de la manche (100 points en tout).',
       strikes > 0 ? `Après ${strikes} erreur${strikes > 1 ? 's' : ''}, une autre équipe peut voler la cagnotte en une seule réponse.` : 'Erreurs illimitées : pas de vol.',
@@ -55,18 +74,19 @@ export function HostSetup() {
   const [access, setAccess] = useState<HostAccess | null>(null);
   const [catalog, setCatalog] = useState<CatalogEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [mode, setMode] = useState<Mode>('family-feud');
+  const [game, setGame] = useState<Game>('family-feud');
+  const mode: Mode = game === 'family-feud' ? 'family-feud' : 'classic';
   const [difficulty, setDifficulty] = useState<Difficulty>('moyen');
   const [format, setFormat] = useState<Format>('standard');
   const [count, setCount] = useState(10);
   const [rounds, setRounds] = useState(5);
-  const [teamCount, setTeamCount] = useState<Record<Mode, number>>({ 'family-feud': 2, classic: 0 });
+  const [teamCount, setTeamCount] = useState<Record<Game, number>>({ 'family-feud': 2, classic: 0, 'vrai-faux': 0, 'qui-suis-je': 2 });
   const [teamNames, setTeamNames] = useState<string[]>(DEFAULT_TEAM_NAMES);
   const [strikes, setStrikes] = useState<number | null>(null);
   const [finalDouble, setFinalDouble] = useState(true);
-  const [picked, setPicked] = useState<Record<Mode, string[]>>({ 'family-feud': [], classic: [] });
-  const [allThemes, setAllThemes] = useState<Record<Mode, boolean>>({ 'family-feud': true, classic: true });
-  const [withMine, setWithMine] = useState<Record<Mode, boolean>>({ 'family-feud': false, classic: false });
+  const [picked, setPicked] = useState<Record<Game, string[]>>(() => byGame(() => []));
+  const [allThemes, setAllThemes] = useState<Record<Game, boolean>>(() => byGame(() => true));
+  const [withMine, setWithMine] = useState<Record<Game, boolean>>(() => byGame(() => false));
   const [mine, setMine] = useState<{ classic: CustomQuiz[]; 'family-feud': CustomSurvey[] }>(() => ({ classic: loadCustom('classic'), 'family-feud': loadCustom('family-feud') }));
   const [editing, setEditing] = useState(false);
   const [creating, setCreating] = useState(false);
@@ -84,34 +104,36 @@ export function HostSetup() {
   }, [backend, access?.allowed]);
 
   const categories = useMemo(() => catalog?.filter(c => c.mode === mode) ?? [], [catalog, mode]);
-  const teams = teamCount[mode];
+  const teams = teamCount[game];
   const effectiveStrikes = strikes ?? DIFFICULTY_RULES[difficulty].strikes;
 
   if (!access) return <Spinner label="Chargement…" />;
   if (!access.serverReady) return <SetupNeeded />;
   if (!access.allowed) return <Unlock onDone={() => backend.getHostAccess().then(setAccess)} />;
 
-  const unit = mode === 'family-feud' ? 'sondages' : 'questions';
-  const available = (c: CatalogEntry) => (mode === 'classic' && format === 'indices' ? c.clues : DIFFICULTIES.reduce((n, d) => n + c.counts[d], 0));
-  const all = allThemes[mode];
-  const chosen = all ? categories : categories.filter(c => picked[mode].includes(c.id));
-  const myItems = mine[mode];
-  const useMine = withMine[mode] && myItems.length > 0;
+  const unit = mode === 'family-feud' ? 'sondages' : game === 'vrai-faux' ? 'affirmations' : game === 'qui-suis-je' ? 'énigmes' : 'questions';
+  const playFormat: Format = game === 'vrai-faux' || game === 'qui-suis-je' ? game : format;
+  const available = (c: CatalogEntry) => (game === 'vrai-faux' ? c.trueFalse : playFormat === 'indices' || game === 'qui-suis-je' ? c.clues : DIFFICULTIES.reduce((n, d) => n + c.counts[d], 0));
+  const canWrite = game === 'family-feud' || game === 'classic';
+  const all = allThemes[game];
+  const chosen = all ? categories : categories.filter(c => picked[game].includes(c.id));
+  const myItems = canWrite ? mine[mode] : [];
+  const useMine = withMine[game] && myItems.length > 0;
   const fromCatalog = chosen.reduce((s, c) => s + available(c), 0);
   const ready = fromCatalog + (useMine ? myItems.length : 0) > 0;
   const length = mode === 'classic' ? count : rounds;
 
   function toggleTheme(id: string) {
-    const current = allThemes[mode] ? [] : picked[mode];
+    const current = allThemes[game] ? [] : picked[game];
     const next = current.includes(id) ? current.filter(x => x !== id) : [...current, id];
-    setPicked({ ...picked, [mode]: next });
-    setAllThemes({ ...allThemes, [mode]: false });
+    setPicked({ ...picked, [game]: next });
+    setAllThemes({ ...allThemes, [game]: false });
   }
 
   function saveMine(items: CustomQuiz[] | CustomSurvey[]) {
     saveCustom(mode, items as never);
     setMine({ ...mine, [mode]: items });
-    if (items.length && !withMine[mode]) setWithMine({ ...withMine, [mode]: true });
+    if (items.length && !withMine[game]) setWithMine({ ...withMine, [game]: true });
   }
 
   async function launch() {
@@ -119,7 +141,7 @@ export function HostSetup() {
     setError(null);
     setCreating(true);
     const categoryIds = all ? [] : chosen.map(c => c.id);
-    const selection: ContentSelection = mode === 'classic' ? { mode, categories: categoryIds, difficulty, count, format } : { mode, categories: categoryIds, difficulty, rounds };
+    const selection: ContentSelection = mode === 'classic' ? { mode, categories: categoryIds, difficulty, count, format: playFormat } : { mode, categories: categoryIds, difficulty, rounds };
     const custom = useMine
       ? { questions: mode === 'classic' ? mine.classic.map(q => customToClassic(q, difficulty)) : mine['family-feud'].map(q => customToSurvey(q, difficulty)), only: !all && chosen.length === 0 }
       : undefined;
@@ -129,7 +151,7 @@ export function HostSetup() {
         custom,
         settings: {
           difficulty,
-          format: mode === 'classic' ? format : 'standard',
+          format: mode === 'classic' ? playFormat : 'standard',
           teamCount: teams,
           teamNames: teamNames.slice(0, teams).map((n, i) => n.trim() || DEFAULT_TEAM_NAMES[i]),
           finalDouble,
@@ -148,23 +170,23 @@ export function HostSetup() {
   return (
     <Shell>
       <div className="mx-auto grid max-w-6xl gap-8 pb-28">
-        <div className="grid gap-3 sm:grid-cols-2" role="tablist" aria-label="Choix du jeu">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" role="tablist" aria-label="Choix du jeu">
           {MODES.map(m => (
             <button
               key={m.id}
               type="button"
               role="tab"
-              aria-selected={mode === m.id}
-              onClick={() => setMode(m.id)}
-              className={cx('flex items-center gap-5 rounded-2xl p-5 text-left transition', mode === m.id ? 'cadre-or bg-emeraude-nuit' : 'bg-surface/70 ring-1 ring-ligne hover:ring-or/50')}
+              aria-selected={game === m.id}
+              onClick={() => setGame(m.id)}
+              className={cx('flex items-center gap-4 rounded-2xl p-4 text-left transition', game === m.id ? 'cadre-or bg-emeraude-nuit' : 'bg-surface/70 ring-1 ring-ligne hover:ring-or/50')}
               data-testid={`mode-${m.id}`}
             >
-              <span className={cx('grid h-16 w-16 shrink-0 place-items-center rounded-2xl p-3.5', mode === m.id ? 'or-brosse text-sombre' : 'bg-surface-2 text-or-clair ring-1 ring-ligne')}>
+              <span className={cx('grid h-14 w-14 shrink-0 place-items-center rounded-2xl p-3', game === m.id ? 'or-brosse text-sombre' : 'bg-surface-2 text-or-clair ring-1 ring-ligne')}>
                 <ThemeIcon id={m.id} />
               </span>
               <span className="min-w-0">
-                <span className={cx('block font-display text-3xl font-bold', mode === m.id ? 'text-or-clair' : 'text-encre')}>{m.title}</span>
-                <span className="mt-1 block text-encre-2">{m.text}</span>
+                <span className={cx('block font-display text-[1.4rem] font-bold leading-tight', game === m.id ? 'text-or-clair' : 'text-encre')}>{m.title}</span>
+                <span className="mt-1 block text-sm leading-snug text-encre-2">{m.text}</span>
               </span>
             </button>
           ))}
@@ -178,7 +200,7 @@ export function HostSetup() {
             <Field label="Équipes">
               <Segmented
                 value={teams}
-                onChange={n => setTeamCount({ ...teamCount, [mode]: n })}
+                onChange={n => setTeamCount({ ...teamCount, [game]: n })}
                 options={[...(mode === 'classic' ? [{ value: 0, label: 'Chacun pour soi' }] : []), ...Array.from({ length: MAX_TEAMS - 1 }, (_, i) => ({ value: i + 2, label: String(i + 2) }))]}
                 testId="teams"
               />
@@ -192,7 +214,7 @@ export function HostSetup() {
             </Field>
           </div>
 
-          {mode === 'classic' && (
+          {game === 'classic' && (
             <Field label="Déroulé">
               <Segmented value={format} onChange={setFormat} options={FORMATS.map(f => ({ value: f.id, label: f.title }))} testId="format" />
             </Field>
@@ -202,7 +224,7 @@ export function HostSetup() {
             <div>
               <p className="text-sm font-semibold text-or-clair">Barème</p>
               <ul className="mt-1.5 grid gap-1 text-sm text-encre-2" data-testid="scoring">
-                {scoringText(mode, difficulty, format, teams, effectiveStrikes, finalDouble).map(l => (
+                {scoringText(game, difficulty, playFormat, teams, effectiveStrikes, finalDouble).map(l => (
                   <li key={l}>{l}</li>
                 ))}
               </ul>
@@ -261,32 +283,34 @@ export function HostSetup() {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <ThemeCard
                 title="Tous les thèmes"
-                detail={`${fr(categories.reduce((s, c) => s + available(c), 0))} ${unit} mélangés`}
+                detail={`${fr(categories.reduce((s, c) => s + available(c), 0))} ${unit} mélangé${unit === 'affirmations' || unit === 'énigmes' ? 'e' : ''}s`}
                 selected={all}
                 onClick={() => {
-                  setAllThemes({ ...allThemes, [mode]: !all });
-                  setPicked({ ...picked, [mode]: [] });
+                  setAllThemes({ ...allThemes, [game]: !all });
+                  setPicked({ ...picked, [game]: [] });
                 }}
                 icon="all"
                 testId="theme-all"
               />
+              {canWrite && (
               <ThemeCard
                 title="Mes questions"
                 detail={myItems.length ? `${myItems.length} ${mode === 'family-feud' ? 'sondage' : 'question'}${myItems.length > 1 ? 's' : ''} ${mode === 'family-feud' ? 'écrit' : 'écrite'}${myItems.length > 1 ? 's' : ''} par toi` : 'Écris tes propres questions'}
                 selected={useMine}
-                onClick={() => (myItems.length ? setWithMine({ ...withMine, [mode]: !withMine[mode] }) : setEditing(true))}
+                onClick={() => (myItems.length ? setWithMine({ ...withMine, [game]: !withMine[game] }) : setEditing(true))}
                 action={{ label: myItems.length ? 'Modifier' : 'Créer', onClick: () => setEditing(true) }}
                 icon="mine"
                 testId="theme-mine"
               />
+              )}
               {categories.map(c => {
                 const n = available(c);
                 return (
                   <ThemeCard
                     key={c.id}
                     title={c.title}
-                    detail={mode === 'classic' && format === 'indices' ? `${n} questions à indices` : `${n} ${unit}, dont ${c.counts[difficulty]} en ${DIFFICULTY_RULES[difficulty].label.toLowerCase()}`}
-                    selected={!all && picked[mode].includes(c.id)}
+                    detail={game === 'classic' && format !== 'indices' || game === 'family-feud' ? `${n} ${unit}, dont ${c.counts[difficulty]} en ${DIFFICULTY_RULES[difficulty].label.toLowerCase()}` : `${n} ${n > 1 ? unit : unit.slice(0, -1)}${game === 'classic' ? ' à indices' : ''}`}
+                    selected={!all && picked[game].includes(c.id)}
                     disabled={n === 0}
                     onClick={() => toggleTheme(c.id)}
                     icon={c.id}
@@ -304,10 +328,10 @@ export function HostSetup() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
           <div className="min-w-0">
             <p className="font-display text-xl font-bold text-or-clair" data-testid="launch-summary">
-              {MODES.find(m => m.id === mode)!.title} : {summary || 'aucun thème choisi'}
+              {MODES.find(m => m.id === game)!.title} : {summary || 'aucun thème choisi'}
             </p>
             <p className="text-sm text-encre-2">
-              {length} {mode === 'family-feud' ? 'manches' : 'questions'}, niveau {DIFFICULTY_RULES[difficulty].label.toLowerCase()}, {teams ? `${teams} équipes` : 'chacun pour soi'}
+              {length} {mode === 'family-feud' ? 'manches' : unit}, niveau {DIFFICULTY_RULES[difficulty].label.toLowerCase()}, {teams ? `${teams} équipes` : 'chacun pour soi'}
             </p>
           </div>
           {error && (

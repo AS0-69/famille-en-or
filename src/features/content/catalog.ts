@@ -6,11 +6,11 @@ export function buildCatalog(survey: SurveyPack, quiz: QuizPack): CatalogEntry[]
   const counts = (qs: Array<{ difficulty: Difficulty }>) => Object.fromEntries(DIFFICULTIES.map(d => [d, qs.filter(q => q.difficulty === d).length])) as Record<Difficulty, number>;
   const classic: CatalogEntry[] = quiz.categories.map(c => {
     const qs = quiz.questions.filter(q => q.category === c.id && isPlayable(q));
-    return { id: c.id, mode: 'classic', title: c.name, emoji: c.emoji, religious: c.religious, counts: counts(qs.filter(q => !q.clues)), clues: qs.filter(q => q.clues?.length).length };
+    return { id: c.id, mode: 'classic', title: c.name, emoji: c.emoji, religious: c.religious, counts: counts(qs.filter(q => !q.clues && q.type !== 'true_false')), clues: qs.filter(q => q.clues?.length).length, trueFalse: qs.filter(q => q.type === 'true_false').length };
   });
   const ff: CatalogEntry[] = survey.categories.map(c => {
     const qs = survey.questions.filter(q => q.category === c.id && isPlayable(q));
-    return { id: c.id, mode: 'family-feud', title: c.name, emoji: c.emoji, religious: c.religious, counts: counts(qs), clues: 0 };
+    return { id: c.id, mode: 'family-feud', title: c.name, emoji: c.emoji, religious: c.religious, counts: counts(qs), clues: 0, trueFalse: 0 };
   });
   return [...classic, ...ff];
 }
@@ -51,14 +51,21 @@ const MIX: Variant[] = ['standard', 'rapide', 'standard', 'buzzer', 'standard', 
 export function pickClassic(pack: QuizPack, sel: Extract<ContentSelection, { mode: 'classic' }>, random: () => number = Math.random): { questions: ClassicQuestion[]; variants: Variant[] } {
   const cats = sel.categories.length ? sel.categories : pack.categories.map(c => c.id);
   const playable = pack.questions.filter(isPlayable);
-  const regular = playable.filter(q => cats.includes(q.category) && !q.clues?.length);
+  const regular = playable.filter(q => cats.includes(q.category) && !q.clues?.length && q.type !== 'true_false');
   const clueInCats = playable.filter(q => cats.includes(q.category) && q.clues?.length);
   const cluePool = clueInCats.length ? clueInCats : playable.filter(q => q.clues?.length);
   const count = Math.max(1, Math.min(sel.count, 50));
 
-  if (sel.format === 'indices') {
+  if (sel.format === 'indices' || sel.format === 'qui-suis-je') {
     const questions = byDifficulty(cluePool, sel.difficulty, count, random);
-    return { questions, variants: questions.map(() => 'indices') };
+    const variant: Variant = sel.format;
+    return { questions, variants: questions.map(() => variant) };
+  }
+  if (sel.format === 'vrai-faux') {
+    const tfInCats = playable.filter(q => cats.includes(q.category) && q.type === 'true_false');
+    const pool = tfInCats.length ? tfInCats : playable.filter(q => q.type === 'true_false');
+    const questions = byDifficulty(pool, sel.difficulty, count, random);
+    return { questions, variants: questions.map(() => 'vrai-faux') };
   }
   if (sel.format === 'mixte') {
     const variants = Array.from({ length: count }, (_, i) => MIX[i % MIX.length]);

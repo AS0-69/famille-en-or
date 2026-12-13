@@ -2,10 +2,10 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { AVATAR_ART, AvatarArt } from '@/components/avatars';
-import { ANSWER_COLORS, Avatar, Button, Countdown, cx, DemoBanner, formatSeconds, ordinal, PausedOverlay, Pin, Shape, SHAPE_NAMES, Spinner, teamColor, useNow } from '@/components/ui';
+import { ANSWER_COLORS, Avatar, Button, Countdown, cx, DemoBanner, formatSeconds, ordinal, PausedOverlay, Pin, Shape, SHAPE_NAMES, Spinner, teamColor, TRUE_FALSE_COLORS, TrueFalseMark, useNow } from '@/components/ui';
 import type { PlayerSession } from '@/features/backend';
 import { getBackend } from '@/features/backend';
-import { BUZZ_ANSWER_MS, ranking, remainingMs, teamRanking } from '@/features/game/engine';
+import { BUZZ_ANSWER_MS, isBuzzVariant, ranking, remainingMs, teamRanking } from '@/features/game/engine';
 import { AVATARS, checkNickname, NICKNAME_MAX } from '@/features/game/nickname';
 import { DIFFICULTY_RULES, type PublicPlayer, type PublicState } from '@/features/game/types';
 import { usePlayerGame } from './usePlayerGame';
@@ -187,7 +187,18 @@ function BuzzButton({ onBuzz, label = 'Buzzer' }: { onBuzz: () => void; label?: 
   );
 }
 
-function ChoiceGrid({ choices, onChoose }: { choices: string[]; onChoose: (i: number) => void }) {
+function ChoiceGrid({ choices, onChoose, trueFalse }: { choices: string[]; onChoose: (i: number) => void; trueFalse?: boolean }) {
+  if (trueFalse)
+    return (
+      <div className="grid flex-1 grid-rows-2 gap-3">
+        {choices.map((choice, i) => (
+          <button key={i} type="button" onClick={() => onChoose(i)} className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-3xl font-display text-4xl font-bold text-white transition active:scale-[0.98]" style={{ background: TRUE_FALSE_COLORS[i] }} data-testid={`choice-${i}`}>
+            <TrueFalseMark index={i} className="h-12 w-12" />
+            {choice}
+          </button>
+        ))}
+      </div>
+    );
   return (
     <div className={cx('grid flex-1 gap-3', choices.length === 2 ? 'grid-rows-2' : choices.length === 3 ? 'grid-rows-3' : 'grid-cols-2 grid-rows-2')}>
       {choices.map((choice, i) => (
@@ -211,7 +222,7 @@ function ClassicPlayer({ pub, session, me }: { pub: PublicState; session: Player
   const myTurn = c.buzz.current === me.id;
 
   async function choose(choice: number) {
-    if (c.variant !== 'buzzer' && answered) return;
+    if (!isBuzzVariant(c.variant) && answered) return;
     setSent({ index: c.index, choice });
     navigator.vibrate?.(30);
     try {
@@ -253,27 +264,40 @@ function ClassicPlayer({ pub, session, me }: { pub: PublicState; session: Player
           Question {c.index + 1} sur {c.total}
         </p>
         <p className="text-2xl font-bold leading-snug tracking-tight">{q.prompt}</p>
-        <p className="text-encre-3">Les réponses arrivent…</p>
+        <p className="text-encre-3">{c.variant === 'qui-suis-je' ? 'Le premier indice arrive…' : c.variant === 'vrai-faux' ? 'Vrai ou faux ? Prépare-toi.' : 'Les réponses arrivent…'}</p>
       </div>
     );
 
   if (pub.phase === 'open') {
     if (me.eliminated) return <Centered title="Éliminé" text="Tu ne joues plus, mais tu peux suivre la partie sur l’écran." />;
-    if (c.variant === 'buzzer') {
+    if (isBuzzVariant(c.variant)) {
       const current = c.buzz.current ? pub.players.find(p => p.id === c.buzz.current) : null;
+      const who = c.variant === 'qui-suis-je';
+      const teammate = current && current.team !== null && current.team === me.team && current.id !== me.id;
+      const blockedByTeam = who && me.team !== null && !c.answeredIds.includes(me.id);
       return (
         <div className="flex flex-1 flex-col gap-3">
           {header}
           <p className="text-xl font-semibold leading-snug">{q.prompt}</p>
+          {who && (
+            <ol className="grid gap-1.5" data-testid="phone-clues">
+              {q.clues.map((clue, i) => (
+                <li key={i} className="animate-in rounded-lg bg-surface px-3 py-2 font-semibold ring-1 ring-ligne">
+                  <span className="text-or">{i + 1}.</span> {clue}
+                </li>
+              ))}
+              {!myTurn && q.clues.length < q.clueCount && <li className="text-sm text-encre-2">Plus tu buzzes tôt, plus tu gagnes de points.</li>}
+            </ol>
+          )}
           {myTurn ? (
             <>
               <p className="text-center text-xl font-bold text-or-clair">À toi ! Choisis vite.</p>
               <ChoiceGrid choices={q.choices} onChoose={choose} />
             </>
           ) : c.buzz.locked.includes(me.id) ? (
-            <Centered title="Raté pour cette fois" text="Les autres joueurs peuvent encore buzzer." />
+            <Centered title="Raté pour cette fois" text={blockedByTeam ? 'Ton équipe s’est trompée : elle ne peut plus buzzer sur cette question.' : 'Les autres peuvent encore buzzer.'} />
           ) : current ? (
-            <Centered title={`${current.nickname} répond`} text="Si c’est faux, les buzzers se rouvrent." />
+            <Centered title={teammate ? `${current.nickname} répond pour ton équipe` : `${current.nickname} répond`} text="Si c’est faux, les buzzers se rouvrent." />
           ) : (
             <BuzzButton onBuzz={buzz} />
           )}
@@ -298,7 +322,7 @@ function ClassicPlayer({ pub, session, me }: { pub: PublicState; session: Player
             </li>
           </ol>
         )}
-        <ChoiceGrid choices={q.choices} onChoose={choose} />
+        <ChoiceGrid choices={q.choices} onChoose={choose} trueFalse={c.variant === 'vrai-faux'} />
         {err}
       </div>
     );
@@ -315,7 +339,8 @@ function ClassicPlayer({ pub, session, me }: { pub: PublicState; session: Player
           {result.correct ? (
             <>
               <p className="font-display text-7xl font-bold tabular-nums">+{fr(result.points)}</p>
-              {c.variant !== 'buzzer' && <p className="text-lg text-white/85">Répondu en {formatSeconds(result.ms)}</p>}
+              {!isBuzzVariant(c.variant) && <p className="text-lg text-white/85">Répondu en {formatSeconds(result.ms)}</p>}
+              {c.variant === 'qui-suis-je' && <p className="text-lg text-white/85">Buzz après {formatSeconds(result.ms)}</p>}
             </>
           ) : (
             <p className="text-xl">La réponse était : {correctText}</p>
@@ -323,7 +348,7 @@ function ClassicPlayer({ pub, session, me }: { pub: PublicState; session: Player
           {nowOut && <p className="mt-2 rounded-full bg-white/20 px-4 py-1.5 font-semibold">Tu es éliminé</p>}
         </div>
       );
-    return <Centered title={c.variant === 'buzzer' ? 'Question terminée' : 'Temps écoulé'} text={`La réponse était : ${correctText}`} />;
+    return <Centered title={isBuzzVariant(c.variant) ? 'Question terminée' : 'Temps écoulé'} text={`La réponse était : ${correctText}`} />;
   }
 
   const list = ranking(pub.players);

@@ -62,9 +62,10 @@ export async function buildContent(input: CreateRoomInput, hostToken?: string | 
   const mine = custom?.questions ?? [];
   const limit = selection.mode === 'classic' ? selection.count : selection.rounds;
   const fetched = custom?.only ? null : await fetchContent(selection, hostToken);
+  const gameTitle = selection.mode === 'classic' && selection.format === 'vrai-faux' ? 'Vrai ou faux' : selection.mode === 'classic' && selection.format === 'qui-suis-je' ? 'Qui suis-je ?' : null;
   if (!mine.length) {
     if (!fetched) throw new Error('Aucune question personnalisée.');
-    return fetched;
+    return gameTitle ? { ...fetched, title: gameTitle } : fetched;
   }
   const base = fetched ? (fetched.questions as Array<ClassicQuestion | SurveyQuestion>).map((question, i) => ({ question, variant: fetched.variants?.[i] })) : [];
   const variant = selection.mode === 'classic' ? customVariant(selection.format) : undefined;

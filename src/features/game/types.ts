@@ -3,9 +3,9 @@ import type { ClassicQuestion, Difficulty, HadithRef, SourceRef, SurveyQuestion 
 export type Mode = 'classic' | 'family-feud';
 
 /** Variante d'une manche du quiz classique. */
-export type Variant = 'standard' | 'rapide' | 'buzzer' | 'indices';
+export type Variant = 'standard' | 'rapide' | 'buzzer' | 'indices' | 'vrai-faux' | 'qui-suis-je';
 /** Format choisi avant la partie (quiz classique). */
-export type Format = 'standard' | 'rapide' | 'mort-subite' | 'buzzer' | 'indices' | 'mixte';
+export type Format = 'standard' | 'rapide' | 'mort-subite' | 'buzzer' | 'indices' | 'mixte' | 'vrai-faux' | 'qui-suis-je';
 
 export type ClassicPhase = 'lobby' | 'intro' | 'open' | 'reveal' | 'leaderboard' | 'podium';
 export type FamilyPhase = 'lobby' | 'ff-faceoff' | 'ff-play' | 'ff-steal' | 'ff-round-end' | 'podium';
@@ -102,6 +102,8 @@ export interface BuzzState {
   current: string | null;
   deadline: number | null;
   locked: string[];
+  /** Qui suis-je ? : moment du buzz, qui fixe les points (indices déjà dévoilés). */
+  at?: number | null;
 }
 
 export interface ClassicState extends BaseState {

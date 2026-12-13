@@ -3912,6 +3912,1458 @@
         "status": "proposed",
         "religious": true
       }
+    },
+    {
+      "id": "islam-047",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Le Coran a été révélé au Prophète Muhammad ﷺ.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-048",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "On accomplit cinq prières obligatoires par jour.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-049",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Le jeûne du Ramadan dure deux mois.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Il dure un mois lunaire, 29 ou 30 jours.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-050",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "La prière du vendredi s’appelle la Jumu‘a.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-051",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Les musulmans prient en direction de Médine.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Ils prient en direction de la Kaaba, à La Mecque.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-052",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Le Coran compte 114 sourates.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-053",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "La zakat est l’un des cinq piliers de l’islam.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-054",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Al-Fatiha est la plus longue sourate du Coran.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "La plus longue est Al-Baqara ; Al-Fatiha est la première.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-055",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "La prière du Maghrib compte quatre rak‘as.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Elle en compte trois.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-056",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Le hajj a lieu pendant le mois de Dhul-Hijja.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-057",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Selon un hadith, la propreté est la moitié de la foi.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "explanation": "Hadith rapporté par Muslim.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-058",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Selon un hadith, le vrai fort est celui qui gagne à la lutte.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Le vrai fort est celui qui se maîtrise dans la colère (al-Bukhari et Muslim).",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-059",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "La sourate At-Tawba ne commence pas par la basmala.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-060",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "Le tayammum permet de se purifier sans eau.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-061",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "Laylat al-Qadr est citée dans le Coran.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "explanation": "Une sourate entière lui est consacrée : Al-Qadr.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-062",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "La mosquée de Quba est la première bâtie par le Prophète ﷺ.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-020",
+      "category": "prophetes",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Nuh (AS) a construit une arche.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-021",
+      "category": "prophetes",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Musa (AS) a été avalé par un grand poisson.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "C’est Yunus (AS).",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-022",
+      "category": "prophetes",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Yusuf (AS) est devenu ministre en Égypte.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-023",
+      "category": "prophetes",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Dawud (AS) a reçu l’Injil.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Dawud (AS) a reçu le Zabur ; l’Injil a été révélé à Isa (AS).",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-024",
+      "category": "prophetes",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Harun (AS) était le frère de Musa (AS).",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-025",
+      "category": "prophetes",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "Hud (AS) fut envoyé au peuple de ‘Ad.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-026",
+      "category": "prophetes",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "Salih (AS) fut envoyé au peuple de Madyan.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Salih (AS) fut envoyé aux Thamud ; Shu‘ayb (AS) au peuple de Madyan.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-016",
+      "category": "sira",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Le Prophète ﷺ est né à La Mecque.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-017",
+      "category": "sira",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "L’Hégire a eu lieu en 622.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-018",
+      "category": "sira",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Abu Bakr (RA) fut le premier calife.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-019",
+      "category": "sira",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "La bataille de Badr a eu lieu après la conquête de La Mecque.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Badr (an 2 de l’Hégire) a eu lieu bien avant la conquête de La Mecque (an 8).",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-020",
+      "category": "sira",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "Le Prophète ﷺ avait 40 ans lors de la première révélation.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-021",
+      "category": "sira",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "Le traité d’Al-Hudaybiya fut conclu en l’an 10 de l’Hégire.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Il fut conclu en l’an 6.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "culture-generale-019",
+      "category": "culture-generale",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Une année bissextile compte 366 jours.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-020",
+      "category": "culture-generale",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Le drapeau du Japon est un disque rouge sur fond blanc.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-021",
+      "category": "culture-generale",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Le mont Blanc est le plus haut sommet des Alpes.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-022",
+      "category": "culture-generale",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "Le mot « algèbre » vient de l’arabe.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "explanation": "De « al-jabr », tiré du titre d’un ouvrage d’al-Khwarizmi.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "culture-generale-023",
+      "category": "culture-generale",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "Le mot « chiffre » vient du latin.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Il vient de l’arabe « sifr », le zéro.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-020",
+      "category": "histoire",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Napoléon Ier fut empereur des Français.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-021",
+      "category": "histoire",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "La tour Eiffel a été inaugurée en 1889.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-022",
+      "category": "histoire",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "La Seconde Guerre mondiale s’est terminée en 1945.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-023",
+      "category": "histoire",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Les Ottomans ont pris Constantinople en 1453.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-024",
+      "category": "histoire",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "Salah ad-Din a repris Jérusalem en 1187.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-025",
+      "category": "histoire",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "La Maison de la sagesse (Bayt al-Hikma) était au Caire.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Elle se trouvait à Bagdad.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-023",
+      "category": "geographie",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Le Nil est un fleuve d’Afrique.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-024",
+      "category": "geographie",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "La Turquie s’étend sur deux continents.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "explanation": "L’Europe et l’Asie.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-025",
+      "category": "geographie",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Le Sahara est le plus grand désert chaud du monde.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-026",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Ankara est la capitale de la Turquie.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-027",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Le Rhône traverse Lyon.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-028",
+      "category": "geographie",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Le Maroc a une frontière avec l’Égypte.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "L’Algérie et la Libye les séparent.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-029",
+      "category": "geographie",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "Villefranche-sur-Saône est la préfecture du Rhône.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "La préfecture du Rhône est Lyon ; Villefranche est sous-préfecture.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "geographie-030",
+      "category": "geographie",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "L’Indonésie est le pays qui compte le plus de musulmans.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-021",
+      "category": "sciences",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "L’eau bout à 100 °C au niveau de la mer.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-022",
+      "category": "sciences",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "La Lune produit sa propre lumière.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Elle renvoie la lumière du Soleil.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-023",
+      "category": "sciences",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Le cœur humain compte quatre cavités.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-024",
+      "category": "sciences",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Mars est la planète la plus proche du Soleil.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "C’est Mercure.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-025",
+      "category": "sciences",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "La lumière du Soleil met environ 8 minutes à nous parvenir.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sciences-026",
+      "category": "sciences",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "Ibn Sina a écrit le Canon de la médecine.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-018",
+      "category": "sport",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Une équipe de football aligne onze joueurs sur le terrain.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-019",
+      "category": "sport",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Un marathon mesure environ 42 kilomètres.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-020",
+      "category": "sport",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Au tennis, un set se gagne en cinq jeux.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Il faut en général six jeux, avec deux jeux d’écart.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "sport-021",
+      "category": "sport",
+      "difficulty": "difficile",
+      "type": "true_false",
+      "prompt": "Les premiers Jeux olympiques modernes ont eu lieu à Athènes.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "explanation": "En 1896.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-018",
+      "category": "vie-quotidienne",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Le miel est fabriqué par les abeilles.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-019",
+      "category": "vie-quotidienne",
+      "difficulty": "facile",
+      "type": "true_false",
+      "prompt": "Les dattes poussent sur des palmiers.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-020",
+      "category": "vie-quotidienne",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Un litre d’eau pèse environ un kilogramme.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-021",
+      "category": "vie-quotidienne",
+      "difficulty": "moyen",
+      "type": "true_false",
+      "prompt": "Le thé turc se sert dans des tasses à anse.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correct": 1,
+      "explanation": "Il se sert traditionnellement dans de petits verres en forme de tulipe.",
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "prophetes-027",
+      "category": "prophetes",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Idris (AS)",
+        "Shith (AS)",
+        "Nuh (AS)",
+        "Adam (AS)"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis un prophète.",
+        "Allah m’a créé d’argile.",
+        "Je suis le père de l’humanité."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-028",
+      "category": "prophetes",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Yahya (AS)",
+        "Zakariya (AS)",
+        "Musa (AS)",
+        "Isa (AS)"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis un prophète.",
+        "Ma mère s’appelle Maryam (AS).",
+        "J’ai parlé alors que j’étais au berceau."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-029",
+      "category": "prophetes",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Ilyas (AS)",
+        "Yunus (AS)",
+        "Ayyub (AS)",
+        "Lut (AS)"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je suis un prophète.",
+        "J’ai quitté mon peuple avant l’heure.",
+        "J’ai invoqué Allah dans le ventre d’un grand poisson."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-030",
+      "category": "prophetes",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Yaqub (AS)",
+        "Harun (AS)",
+        "Ismail (AS)",
+        "Ishaq (AS)"
+      ],
+      "correct": 2,
+      "clues": [
+        "Je suis un prophète.",
+        "Mon père est Ibrahim (AS).",
+        "J’ai aidé mon père à élever la Kaaba."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-031",
+      "category": "prophetes",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Hud (AS)",
+        "Shu‘ayb (AS)",
+        "Yunus (AS)",
+        "Ayyub (AS)"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis un prophète.",
+        "J’ai perdu mes biens, ma santé et mes enfants.",
+        "Je suis l’exemple de la patience."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-032",
+      "category": "prophetes",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Musa (AS)",
+        "Dawud (AS)",
+        "Sulayman (AS)",
+        "Yusha (AS)"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je suis un prophète et un roi.",
+        "Jeune, j’ai vaincu Jalut.",
+        "J’ai reçu le Zabur."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-022",
+      "category": "sira",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Ali (RA)",
+        "Umar (RA)",
+        "Uthman (RA)",
+        "Abu Bakr (RA)"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis un compagnon du Prophète ﷺ.",
+        "J’étais avec lui dans la grotte de Thawr.",
+        "Je suis devenu le premier calife."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-023",
+      "category": "sira",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Ali (RA)",
+        "Umar (RA)",
+        "Abu Bakr (RA)",
+        "Uthman (RA)"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je suis un compagnon du Prophète ﷺ.",
+        "On m’appelle al-Faruq.",
+        "J’ai été le deuxième calife."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-024",
+      "category": "sira",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Zayd (RA)",
+        "Ali (RA)",
+        "Ja‘far (RA)",
+        "Uthman (RA)"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je suis un cousin du Prophète ﷺ.",
+        "J’ai épousé Fatima (RA).",
+        "J’ai été le quatrième calife."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-025",
+      "category": "sira",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Hafsa (RA)",
+        "Fatima (RA)",
+        "Aïcha (RA)",
+        "Khadija (RA)"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je faisais du commerce à La Mecque.",
+        "J’ai été la première à croire au message.",
+        "Je suis la première épouse du Prophète ﷺ."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-026",
+      "category": "sira",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Ja‘far (RA)",
+        "Abu Talib",
+        "Al-Abbas (RA)",
+        "Hamza (RA)"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis un oncle du Prophète ﷺ.",
+        "On m’appelait le lion d’Allah.",
+        "Je suis tombé en martyr à Uhud."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-027",
+      "category": "sira",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Abu Ubayda (RA)",
+        "Amr ibn al-As (RA)",
+        "Khalid ibn al-Walid (RA)",
+        "Sa‘d ibn Abi Waqqas (RA)"
+      ],
+      "correct": 2,
+      "clues": [
+        "Je suis un compagnon du Prophète ﷺ.",
+        "J’ai combattu contre les musulmans à Uhud.",
+        "On m’a surnommé l’épée d’Allah."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-063",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quelle est cette ville ?",
+      "choices": [
+        "Taïf",
+        "La Mecque",
+        "Médine",
+        "Jérusalem"
+      ],
+      "correct": 2,
+      "clues": [
+        "J’ai accueilli des émigrés.",
+        "Mon ancien nom est Yathrib.",
+        "On y trouve la mosquée du Prophète ﷺ."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-064",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel est ce lieu ?",
+      "choices": [
+        "Thawr",
+        "Uhud",
+        "Hira",
+        "Arafat"
+      ],
+      "correct": 3,
+      "clues": [
+        "Je suis près de La Mecque.",
+        "Les pèlerins s’y tiennent le 9 Dhul-Hijja.",
+        "Le Prophète ﷺ y a fait son sermon d’adieu."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-065",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qu’est-ce que c’est ?",
+      "choices": [
+        "La source de Quba",
+        "Le Nil",
+        "Le puits de Zamzam",
+        "Le Jourdain"
+      ],
+      "correct": 2,
+      "clues": [
+        "Je suis apparu en plein désert.",
+        "J’ai jailli pour Hajar et Ismail (AS).",
+        "Les pèlerins boivent mon eau à La Mecque."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-066",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel est ce mois ?",
+      "choices": [
+        "Ramadan",
+        "Muharram",
+        "Rajab",
+        "Chawwal"
+      ],
+      "correct": 0,
+      "clues": [
+        "Je suis un mois du calendrier hégirien.",
+        "La révélation du Coran a commencé pendant moi.",
+        "On jeûne du lever au coucher du soleil."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "geographie-031",
+      "category": "geographie",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel est ce pays ?",
+      "choices": [
+        "La Grèce",
+        "La Turquie",
+        "L’Iran",
+        "L’Égypte"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je relie l’Europe et l’Asie.",
+        "Le Bosphore traverse ma plus grande ville.",
+        "Ma capitale est Ankara."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "histoire-026",
+      "category": "histoire",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Selim Ier",
+        "Mehmed II",
+        "Osman Ier",
+        "Soliman le Magnifique"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je suis un sultan ottoman.",
+        "On m’appelle le Conquérant.",
+        "J’ai pris Constantinople en 1453."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
+    },
+    {
+      "id": "vie-quotidienne-022",
+      "category": "vie-quotidienne",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Qu’est-ce que c’est ?",
+      "choices": [
+        "La figue",
+        "La datte",
+        "L’olive",
+        "La noix de coco"
+      ],
+      "correct": 1,
+      "clues": [
+        "Je pousse sur un palmier.",
+        "Je suis sucrée et riche en énergie.",
+        "On me mange souvent pour rompre le jeûne."
+      ],
+      "review": {
+        "status": "approved",
+        "religious": false
+      }
     }
   ]
 }

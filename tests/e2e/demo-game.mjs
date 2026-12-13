@@ -271,6 +271,55 @@ await shot(host, 'ff8-02-plateau');
 await shot(eight[4], 'ff8-03-tel');
 ok(true, '8 équipes : tableau des scores et buzz');
 
+/* -------------------- Vrai ou faux -------------------- */
+console.log('Vrai ou faux : chacun pour soi');
+await setup(host, { mode: 'vrai-faux', teams: 0, difficulty: 'Moyen', length: 5 });
+const vf = await create(host, 'vf');
+const vfGood = await answers(host, vf.roomId);
+const [p1, p2] = [await phone(vf.pin, 'Hamza'), await phone(vf.pin, 'Bilal')];
+await main(host).click();
+await p1.getByTestId('choice-0').waitFor();
+ok((await p1.locator('[data-testid^="choice-"]').allTextContents()).map(t => t.trim()).join() === 'Vrai,Faux', 'téléphone : deux gros boutons Vrai / Faux');
+await shot(p1, 'vf-01-tel');
+await p1.getByTestId(`choice-${vfGood[0] === 'Vrai' ? 0 : 1}`).click();
+await p2.getByTestId(`choice-${vfGood[0] === 'Vrai' ? 1 : 0}`).click();
+await p1.getByTestId('player-result').waitFor();
+await shot(host, 'vf-02-revelation');
+ok((await p1.getByTestId('player-result').textContent()).includes('Bonne réponse'), 'bonne réponse comptée');
+ok((await p2.getByTestId('player-result').textContent()).includes('Raté'), 'mauvaise réponse comptée');
+await Promise.all([p1.close(), p2.close()]);
+
+/* -------------------- Qui suis-je ? en équipes -------------------- */
+console.log('Qui suis-je ? : 2 équipes');
+await setup(host, { mode: 'qui-suis-je', teams: 2, difficulty: 'Moyen', length: 5 });
+const qs = await create(host, 'qsj');
+const snap = await host.evaluate(id => JSON.parse(localStorage.getItem(`cimg-quiz:room:${id}`)), qs.roomId);
+const [w1, w2, w3] = [await phone(qs.pin, 'Hamza'), await phone(qs.pin, 'Bilal'), await phone(qs.pin, 'Youssef')];
+await host.getByText('3 joueurs dans la salle').waitFor();
+await main(host).click();
+await host.getByTestId('who-panel').waitFor();
+await w1.getByTestId('phone-clues').waitFor();
+ok((await w1.locator('[data-testid^="choice-"]').count()) === 0, 'les propositions restent cachées tant que personne n’a buzzé');
+await shot(host, 'qsj-01-indice');
+await shot(w1, 'qsj-02-tel');
+const q0 = snap.questions[0];
+await w1.getByTestId('buzz').click();
+await w1.getByTestId('choice-0').waitFor();
+await host.getByTestId('who-panel').filter({ hasText: 'Hamza répond' }).waitFor();
+await w1.getByTestId(`choice-${(q0.correct + 1) % q0.choices.length}`).click();
+await w3.getByText('Ton équipe s’est trompée').waitFor();
+ok(true, 'une erreur bloque toute l’équipe (Hamza et Youssef)');
+await w2.getByTestId('buzz').click();
+await w2.getByTestId(`choice-${q0.correct}`).click();
+await w2.getByTestId('player-result').waitFor();
+const won = Number((await w2.getByTestId('player-result').textContent()).match(/\+([\d\s\u202f]+)/)[1].replace(/\D/g, ''));
+ok(won === 1000, `buzz au premier indice : barème plein (${won})`);
+await shot(host, 'qsj-03-revelation');
+await main(host).filter({ hasText: 'Voir le classement' }).click();
+const teamScore = Number((await host.getByTestId('team-score-1').locator('[data-score]').textContent()).replace(/\D/g, ''));
+ok(teamScore === won, 'score d’équipe = somme des points de ses joueurs');
+await Promise.all([w1.close(), w2.close(), w3.close()]);
+
 await browser.close();
 ok(errors.length === 0, `aucune erreur dans la console${errors.length ? ' : ' + errors.join(' | ') : ''}`);
 console.log('\nToutes les parties de démonstration : OK');
