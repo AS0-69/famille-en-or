@@ -348,7 +348,7 @@ function ClassicStage({ state, pub, now, command }: { state: ClassicState; pub: 
               const isCorrect = reveal && i === reveal.correct;
               const dim = reveal && !isCorrect;
               return (
-                <div key={i} className={cx('relative flex min-h-[clamp(4rem,13vh,7rem)] items-center gap-5 rounded-2xl px-6 py-[clamp(0.5rem,2vh,1.25rem)] text-[clamp(1.4rem,min(2.6vw,4.6vh),2.25rem)] font-semibold text-white transition duration-500', dim && 'opacity-25 grayscale', isCorrect && 'ring-[6px] ring-or-clair ring-offset-4 ring-offset-fond')} style={{ background: ANSWER_COLORS[i] }}>
+                <div key={i} className={cx('relative flex items-center gap-5 rounded-2xl px-6 font-semibold text-white transition duration-500', reveal && (reveal.hadith || reveal.explanation) ? 'min-h-[clamp(2.75rem,8vh,4.5rem)] py-1.5 text-[clamp(1.2rem,min(2.2vw,3.6vh),1.875rem)]' : 'min-h-[clamp(4rem,13vh,7rem)] py-[clamp(0.5rem,2vh,1.25rem)] text-[clamp(1.4rem,min(2.6vw,4.6vh),2.25rem)]', dim && 'opacity-25 grayscale', isCorrect && 'ring-[6px] ring-or-clair ring-offset-4 ring-offset-fond')} style={{ background: ANSWER_COLORS[i] }}>
                   <Shape index={i} className="h-10 w-10 shrink-0 opacity-90" />
                   <span className="flex-1 leading-tight">{choice}</span>
                   {reveal && <span className="rounded-lg bg-black/25 px-3 py-1 text-2xl tabular-nums">{reveal.counts[i]}</span>}
@@ -363,16 +363,16 @@ function ClassicStage({ state, pub, now, command }: { state: ClassicState; pub: 
       {reveal && (reveal.hadith || reveal.source || reveal.explanation || state.settings.format === 'mort-subite') && (
         <div className="mx-auto grid w-full max-w-6xl animate-in gap-3">
           {(reveal.hadith || reveal.source || reveal.explanation) && (
-            <Card className="py-5">
+            <Card className="py-[clamp(0.5rem,1.8vh,1.25rem)]">
               {reveal.hadith && (
                 <>
-                  <p className="line-clamp-2 font-arabic text-3xl leading-loose text-or-clair" dir="rtl" lang="ar">
+                  <p className="line-clamp-1 font-arabic text-[clamp(1.2rem,3.4vh,1.875rem)] leading-loose text-or-clair" dir="rtl" lang="ar">
                     {reveal.hadith.textAr}
                   </p>
-                  <p className="mt-2 line-clamp-3 text-2xl leading-relaxed">{reveal.hadith.textFr}</p>
+                  <p className="mt-1 line-clamp-2 text-[clamp(1rem,2.7vh,1.5rem)] leading-snug">{reveal.hadith.textFr}</p>
                 </>
               )}
-              {reveal.explanation && <p className="text-2xl leading-relaxed">{reveal.explanation}</p>}
+              {reveal.explanation && <p className="line-clamp-3 text-[clamp(1rem,2.9vh,1.5rem)] leading-snug">{reveal.explanation}</p>}
               {reveal.source && <p className="mt-2 text-lg font-semibold text-or">{reveal.source.label}</p>}
             </Card>
           )}
