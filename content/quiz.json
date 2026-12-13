@@ -45,6 +45,18 @@
       "religious": true
     },
     {
+      "id": "prophetes",
+      "name": "Les prophètes (AS)",
+      "emoji": "📜",
+      "religious": true
+    },
+    {
+      "id": "sira",
+      "name": "Vie du Prophète ﷺ",
+      "emoji": "🕋",
+      "religious": true
+    },
+    {
       "id": "hadiths",
       "name": "Hadiths essentiels",
       "emoji": "📖",
@@ -2979,6 +2991,926 @@
         "religious": true,
         "reviewedBy": "CIMG",
         "reviewedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "prophetes-001",
+      "category": "prophetes",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Qui fut le premier homme et le premier prophète ?",
+      "choices": [
+        "Nuh (AS)",
+        "Ibrahim (AS)",
+        "Idris (AS)",
+        "Adam (AS)"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-002",
+      "category": "prophetes",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel prophète est appelé Khalil Allah, l’ami intime d’Allah ?",
+      "choices": [
+        "Isa (AS)",
+        "Musa (AS)",
+        "Nuh (AS)",
+        "Ibrahim (AS)"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-003",
+      "category": "prophetes",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel prophète a reçu la Tawrat ?",
+      "choices": [
+        "Musa (AS)",
+        "Ibrahim (AS)",
+        "Isa (AS)",
+        "Dawud (AS)"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-004",
+      "category": "prophetes",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel prophète a reçu le Zabur ?",
+      "choices": [
+        "Dawud (AS)",
+        "Sulayman (AS)",
+        "Yahya (AS)",
+        "Musa (AS)"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-005",
+      "category": "prophetes",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel prophète est le fils de Maryam (AS) ?",
+      "choices": [
+        "Yahya (AS)",
+        "Zakariya (AS)",
+        "Isa (AS)",
+        "Harun (AS)"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-006",
+      "category": "prophetes",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel prophète fut jeté dans un puits par ses frères ?",
+      "choices": [
+        "Yaqub (AS)",
+        "Yusuf (AS)",
+        "Yunus (AS)",
+        "Ismail (AS)"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-007",
+      "category": "prophetes",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui est le père de Yusuf (AS) ?",
+      "choices": [
+        "Yaqub (AS)",
+        "Ismail (AS)",
+        "Ishaq (AS)",
+        "Ibrahim (AS)"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-008",
+      "category": "prophetes",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel prophète fut sauvé du feu où son peuple l’avait jeté ?",
+      "choices": [
+        "Lut (AS)",
+        "Musa (AS)",
+        "Ibrahim (AS)",
+        "Nuh (AS)"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-009",
+      "category": "prophetes",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel prophète est connu pour sa patience dans la maladie ?",
+      "choices": [
+        "Ayyub (AS)",
+        "Yunus (AS)",
+        "Yusuf (AS)",
+        "Salih (AS)"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-010",
+      "category": "prophetes",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel prophète comprenait le langage des oiseaux et des fourmis ?",
+      "choices": [
+        "Sulayman (AS)",
+        "Dawud (AS)",
+        "Yusuf (AS)",
+        "Hud (AS)"
+      ],
+      "correct": 0,
+      "explanation": "La sourate An-Naml raconte que Sulayman (AS) comprit la parole d’une fourmi.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-011",
+      "category": "prophetes",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel prophète est le frère de Musa (AS) ?",
+      "choices": [
+        "Harun (AS)",
+        "Shu‘ayb (AS)",
+        "Ilyas (AS)",
+        "Yusha (AS)"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-012",
+      "category": "prophetes",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel prophète fut envoyé au peuple de ‘Ad ?",
+      "choices": [
+        "Lut (AS)",
+        "Shu‘ayb (AS)",
+        "Hud (AS)",
+        "Salih (AS)"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-013",
+      "category": "prophetes",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel prophète fut envoyé au peuple de Thamud ?",
+      "choices": [
+        "Shu‘ayb (AS)",
+        "Idris (AS)",
+        "Salih (AS)",
+        "Hud (AS)"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-014",
+      "category": "prophetes",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel prophète fut envoyé au peuple de Madyan ?",
+      "choices": [
+        "Shu‘ayb (AS)",
+        "Hud (AS)",
+        "Lut (AS)",
+        "Salih (AS)"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-015",
+      "category": "prophetes",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel prophète est le père de Yahya (AS) ?",
+      "choices": [
+        "Ishaq (AS)",
+        "Imran",
+        "Harun (AS)",
+        "Zakariya (AS)"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-016",
+      "category": "prophetes",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien de prophètes sont cités par leur nom dans le Coran ?",
+      "choices": [
+        "99",
+        "25",
+        "12",
+        "40"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-017",
+      "category": "prophetes",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Hud (AS)",
+        "Adam (AS)",
+        "Nuh (AS)",
+        "Lut (AS)"
+      ],
+      "correct": 2,
+      "clues": [
+        "Je suis un prophète.",
+        "J’ai appelé mon peuple pendant très longtemps.",
+        "J’ai construit une arche avant le déluge."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-018",
+      "category": "prophetes",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Yusuf (AS)",
+        "Musa (AS)",
+        "Sulayman (AS)",
+        "Yaqub (AS)"
+      ],
+      "correct": 0,
+      "clues": [
+        "Je suis un prophète.",
+        "Mes frères m’ont jeté dans un puits.",
+        "Je suis devenu ministre en Égypte."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "prophetes-019",
+      "category": "prophetes",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Qui suis-je ?",
+      "choices": [
+        "Dawud (AS)",
+        "Yusuf (AS)",
+        "Sulayman (AS)",
+        "Dhul-Qarnayn"
+      ],
+      "correct": 2,
+      "clues": [
+        "Je suis un prophète et un roi.",
+        "Mon père était aussi prophète et roi.",
+        "Le vent et les djinns m’obéissaient."
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-001",
+      "category": "sira",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Dans quelle ville est né le Prophète Muhammad ﷺ ?",
+      "choices": [
+        "Taïf",
+        "La Mecque",
+        "Jérusalem",
+        "Médine"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-002",
+      "category": "sira",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Comment s’appelle la migration de La Mecque à Médine ?",
+      "choices": [
+        "L’Hégire",
+        "Le Hajj",
+        "L’Isra",
+        "La Omra"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-003",
+      "category": "sira",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Qui fut la première épouse du Prophète ﷺ ?",
+      "choices": [
+        "Aïcha (RA)",
+        "Sawda (RA)",
+        "Hafsa (RA)",
+        "Khadija (RA)"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-004",
+      "category": "sira",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quel compagnon était dans la grotte de Thawr avec le Prophète ﷺ ?",
+      "choices": [
+        "Abu Bakr (RA)",
+        "Ali (RA)",
+        "Umar (RA)",
+        "Bilal (RA)"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-005",
+      "category": "sira",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel âge avait le Prophète ﷺ lors de la première révélation ?",
+      "choices": [
+        "40 ans",
+        "53 ans",
+        "25 ans",
+        "33 ans"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-006",
+      "category": "sira",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel oncle a protégé le Prophète ﷺ après son grand-père ?",
+      "choices": [
+        "Abu Talib",
+        "Hamza (RA)",
+        "Abu Lahab",
+        "Al-Abbas (RA)"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-007",
+      "category": "sira",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Comment s’appelait la nourrice du Prophète ﷺ dans le désert ?",
+      "choices": [
+        "Amina bint Wahb",
+        "Halima as-Sa‘diyya",
+        "Sumayya",
+        "Umm Ayman"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-008",
+      "category": "sira",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "En quelle année de l’ère chrétienne a eu lieu l’Hégire ?",
+      "choices": [
+        "622",
+        "630",
+        "632",
+        "610"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-009",
+      "category": "sira",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quel âge avait le Prophète ﷺ à son décès ?",
+      "choices": [
+        "57 ans",
+        "40 ans",
+        "63 ans",
+        "70 ans"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-010",
+      "category": "sira",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Comment s’appelle le voyage nocturne de La Mecque à Jérusalem ?",
+      "choices": [
+        "Al-Fath",
+        "Al-Badr",
+        "Al-Hijra",
+        "Al-Isra"
+      ],
+      "correct": 3,
+      "explanation": "Al-Isra est le voyage nocturne ; Al-Mi‘raj est l’ascension qui l’a suivi.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-011",
+      "category": "sira",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quelle bataille est aussi appelée la bataille du Fossé ?",
+      "choices": [
+        "Badr",
+        "Hunayn",
+        "Uhud",
+        "Al-Khandaq"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-012",
+      "category": "sira",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "En quelle année de l’Hégire eut lieu la conquête de La Mecque ?",
+      "choices": [
+        "An 2",
+        "An 10",
+        "An 8",
+        "An 5"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-013",
+      "category": "sira",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel traité fut conclu avec Quraych en l’an 6 de l’Hégire ?",
+      "choices": [
+        "Al-Yamama",
+        "Al-Aqaba",
+        "Al-Hudaybiya",
+        "Taïf"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-014",
+      "category": "sira",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quel oncle du Prophète ﷺ est appelé le maître des martyrs ?",
+      "choices": [
+        "Hamza (RA)",
+        "Al-Abbas (RA)",
+        "Abu Talib",
+        "Ja‘far (RA)"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "sira-015",
+      "category": "sira",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Près de quelle montagne eut lieu la deuxième grande bataille ?",
+      "choices": [
+        "Arafat",
+        "Uhud",
+        "Hira",
+        "Thawr"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-031",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Comment s’appelle l’appel à la prière ?",
+      "choices": [
+        "La iqama",
+        "Le dhikr",
+        "La du‘a",
+        "L’adhan"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-032",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Comment appelle-t-on l’aumône obligatoire ?",
+      "choices": [
+        "Le waqf",
+        "La fidya",
+        "La sadaqa",
+        "La zakat"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-033",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quelle fête marque la fin du Ramadan ?",
+      "choices": [
+        "Aïd al-Fitr",
+        "Le Mawlid",
+        "Aïd al-Adha",
+        "Achoura"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-034",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Comment s’appelle le puits sacré de La Mecque ?",
+      "choices": [
+        "Badr",
+        "Quba",
+        "Hira",
+        "Zamzam"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-035",
+      "category": "islam",
+      "difficulty": "facile",
+      "type": "mcq",
+      "prompt": "Quelle est la dernière sourate du Coran ?",
+      "choices": [
+        "Al-Fatiha",
+        "An-Nas",
+        "Al-Ikhlas",
+        "Al-Falaq"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-036",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Combien de rak‘as compte la prière de l’aube (Fajr) ?",
+      "choices": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "correct": 2,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-037",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Comment s’appelle la prière de nuit propre au Ramadan ?",
+      "choices": [
+        "Duha",
+        "Tarawih",
+        "Janaza",
+        "Istikhara"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-038",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Quelle nuit est meilleure que mille mois ?",
+      "choices": [
+        "La nuit de l’Aïd",
+        "La nuit de l’Isra",
+        "Laylat al-Qadr",
+        "La nuit d’Arafat"
+      ],
+      "correct": 2,
+      "explanation": "Sourate Al-Qadr, verset 3.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-039",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Entre quelles collines fait-on le sa‘i ?",
+      "choices": [
+        "Arafat et Mina",
+        "Safa et Marwa",
+        "Hira et Nour",
+        "Uhud et Thawr"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-040",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Comment s’appelle le pèlerinage possible toute l’année ?",
+      "choices": [
+        "L’i‘tikaf",
+        "Le hajj",
+        "La hijra",
+        "La omra"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-041",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Sur combien d’années environ le Coran a-t-il été révélé ?",
+      "choices": [
+        "63 ans",
+        "10 ans",
+        "40 ans",
+        "23 ans"
+      ],
+      "correct": 3,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-042",
+      "category": "islam",
+      "difficulty": "moyen",
+      "type": "mcq",
+      "prompt": "Comment s’appelle la retraite à la mosquée en fin de Ramadan ?",
+      "choices": [
+        "La qunut",
+        "L’i‘tikaf",
+        "Le tawaf",
+        "Le sa‘i"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-043",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quelle sourate équivaut au tiers du Coran selon un hadith ?",
+      "choices": [
+        "Al-Fatiha",
+        "Al-Mulk",
+        "Yasin",
+        "Al-Ikhlas"
+      ],
+      "correct": 3,
+      "explanation": "Hadith rapporté par al-Bukhari.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-044",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Combien de fois la basmala figure-t-elle dans le Coran ?",
+      "choices": [
+        "113",
+        "114",
+        "100",
+        "99"
+      ],
+      "correct": 1,
+      "explanation": "En tête de 113 sourates, plus une fois dans la sourate An-Naml.",
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-045",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Dans quelle sourate la basmala apparaît-elle deux fois ?",
+      "choices": [
+        "An-Naml",
+        "At-Tawba",
+        "Al-Baqara",
+        "Yasin"
+      ],
+      "correct": 0,
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "islam-046",
+      "category": "islam",
+      "difficulty": "difficile",
+      "type": "mcq",
+      "prompt": "Quelle fut la première qibla des musulmans ?",
+      "choices": [
+        "La Kaaba",
+        "Jérusalem (Al-Aqsa)",
+        "Médine",
+        "Quba"
+      ],
+      "correct": 1,
+      "review": {
+        "status": "proposed",
+        "religious": true
       }
     }
   ]

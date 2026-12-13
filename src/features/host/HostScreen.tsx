@@ -124,17 +124,17 @@ function Lobby({ state, pub, joinUrl, command }: { state: GameState; pub: Public
   const host = joinUrl.replace(/^https?:\/\//, '').replace(/\/jouer\/\d+$/, '');
   const teams = state.settings.teamCount;
   return (
-    <div className="grid flex-1 gap-8 xl:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
-      <div className="arche cadre-or flex flex-col items-center justify-center gap-5 bg-emeraude-nuit px-8 pb-8 pt-20 text-center">
-        <p className="text-2xl text-encre-2">
+    <div className="grid min-h-0 flex-1 gap-8 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+      <div className="arche cadre-or flex min-h-0 flex-col items-center justify-center gap-[clamp(0.5rem,2.2vh,1.25rem)] bg-emeraude-nuit px-8 pb-[clamp(1rem,3vh,2rem)] pt-[clamp(2.5rem,9vh,5rem)] text-center">
+        <p className="text-[clamp(1.1rem,3vh,1.5rem)] text-encre-2">
           Sur votre téléphone, allez sur
           <br />
           <span className="font-bold text-encre">{host}</span>
         </p>
         <div data-testid="room-pin">
-          <Pin pin={state.pin} className="whitespace-nowrap text-[clamp(3.5rem,5.8vw,6.5rem)] leading-none text-or-clair" />
+          <Pin pin={state.pin} className="whitespace-nowrap text-[clamp(3rem,min(5.8vw,11vh),6.5rem)] leading-none text-or-clair" />
         </div>
-        <div className="rounded-2xl bg-white p-3">{joinUrl && <QRCodeSVG value={joinUrl} size={190} marginSize={0} fgColor="#061b15" />}</div>
+        <div className="rounded-2xl bg-white p-3">{joinUrl && <QRCodeSVG value={joinUrl} size={190} marginSize={0} fgColor="#061b15" style={{ width: 'min(190px, 24vh)', height: 'auto' }} />}</div>
         <p className="text-encre-2">ou scannez le QR code</p>
       </div>
 
@@ -261,7 +261,7 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
   if (state.phase === 'leaderboard') return <Leaderboard pub={pub} title={`Classement après ${state.index + 1} question${state.index ? 's' : ''} sur ${state.questions.length}`} />;
 
   return (
-    <div className="flex flex-1 flex-col gap-5">
+    <div className="flex min-h-0 flex-1 flex-col gap-[clamp(0.5rem,2vh,1.25rem)]">
       <div className="flex flex-wrap items-center justify-between gap-3 text-lg">
         <span className="font-display text-xl font-semibold text-or">
           Question {state.index + 1} sur {state.questions.length}
@@ -281,8 +281,8 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
         </span>
       </div>
 
-      <Card className="flex min-h-36 animate-in items-center justify-center px-10 text-center">
-        <h2 className="text-5xl font-bold leading-tight tracking-tight text-balance xl:text-6xl" data-testid="question-prompt">
+      <Card className="flex min-h-[clamp(5rem,16vh,9rem)] animate-in items-center justify-center px-10 py-[clamp(0.75rem,2.5vh,1.5rem)] text-center">
+        <h2 className="text-[clamp(1.75rem,min(4.2vw,7vh),3.75rem)] font-bold leading-tight tracking-tight text-balance" data-testid="question-prompt">
           {q.prompt}
         </h2>
       </Card>
@@ -310,8 +310,8 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
 
       {state.phase !== 'intro' && (
         <div className="grid flex-1 grid-cols-[auto_1fr] items-center gap-8">
-          <div className="flex w-[160px] flex-col items-center gap-3">
-            {state.phase === 'open' && <Countdown remaining={remaining} total={c.question?.timeLimitMs ?? 1} size={150} />}
+          <div className="flex w-[clamp(100px,20vh,160px)] flex-col items-center gap-3">
+            {state.phase === 'open' && <Countdown remaining={remaining} total={c.question?.timeLimitMs ?? 1} size={Math.round(Math.min(150, Math.max(96, (typeof window === 'undefined' ? 900 : window.innerHeight) * 0.18)))} />}
             {state.phase === 'open' && variant === 'buzzer' && (
               <p className="text-center text-lg font-semibold" data-testid="buzz-status">
                 {buzzer ? (
@@ -332,7 +332,7 @@ function ClassicStage({ state, pub, now }: { state: ClassicState; pub: PublicSta
               const isCorrect = reveal && i === reveal.correct;
               const dim = reveal && !isCorrect;
               return (
-                <div key={i} className={cx('relative flex min-h-28 items-center gap-5 rounded-2xl px-6 py-5 text-3xl font-semibold text-white transition duration-500 xl:text-4xl', dim && 'opacity-25 grayscale', isCorrect && 'ring-[6px] ring-or-clair ring-offset-4 ring-offset-fond')} style={{ background: ANSWER_COLORS[i] }}>
+                <div key={i} className={cx('relative flex min-h-[clamp(4rem,13vh,7rem)] items-center gap-5 rounded-2xl px-6 py-[clamp(0.5rem,2vh,1.25rem)] text-[clamp(1.4rem,min(2.6vw,4.6vh),2.25rem)] font-semibold text-white transition duration-500', dim && 'opacity-25 grayscale', isCorrect && 'ring-[6px] ring-or-clair ring-offset-4 ring-offset-fond')} style={{ background: ANSWER_COLORS[i] }}>
                   <Shape index={i} className="h-10 w-10 shrink-0 opacity-90" />
                   <span className="flex-1 leading-tight">{choice}</span>
                   {reveal && <span className="rounded-lg bg-black/25 px-3 py-1 text-2xl tabular-nums">{reveal.counts[i]}</span>}
@@ -422,11 +422,12 @@ function FamilyStage({ state, pub, command }: { state: FamilyState; pub: PublicS
   const f = pub.family!;
   const q = state.questions[state.index];
   const judge = canJudge(pub);
-  const twoCols = q.answers.length > 5;
+  const twoCols = q.answers.length > 4;
+  const rows = twoCols ? Math.ceil(q.answers.length / 2) : q.answers.length;
   const showPot = state.phase !== 'ff-round-end';
 
   return (
-    <div className="flex flex-1 flex-col gap-5">
+    <div className="flex min-h-0 flex-1 flex-col gap-[clamp(0.5rem,2vh,1.25rem)]">
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-lg">
         <span className="font-display text-xl font-semibold text-or">
           Manche {state.index + 1} sur {state.questions.length}
@@ -440,28 +441,28 @@ function FamilyStage({ state, pub, command }: { state: FamilyState; pub: PublicS
         </span>
       </div>
 
-      <h2 className="text-center text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-tight tracking-tight text-balance" data-testid="question-prompt">
+      <h2 className="text-center text-[clamp(1.75rem,min(4.2vw,7vh),3.5rem)] font-bold leading-tight tracking-tight text-balance" data-testid="question-prompt">
         {q.prompt}
       </h2>
 
-      <div className="cadre-or mx-auto mb-2 w-full max-w-6xl rounded-3xl bg-emeraude-nuit p-4 sm:p-5">
-        <ol className={cx('grid gap-2.5', twoCols && 'grid-cols-2')}>
+      <div className="cadre-or mx-auto mb-2 flex min-h-0 w-full max-w-6xl flex-1 flex-col rounded-3xl bg-emeraude-nuit p-[clamp(0.75rem,2vh,1.25rem)]" style={{ maxHeight: `${rows * 5 + 5}rem` }}>
+        <ol className={cx('grid min-h-0 flex-1 gap-[clamp(0.4rem,1.2vh,0.65rem)]', twoCols && 'grid-cols-2')} style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>
           {f.slots.map((slot, i) => {
             const shown = slot.text !== null;
             return (
-              <li key={i} style={{ perspective: 900, ['--flip-delay' as string]: state.phase === 'ff-round-end' && !slot.earned ? `${i * 110}ms` : '0ms' }}>
+              <li key={i} className="min-h-0" style={{ perspective: 900, ['--flip-delay' as string]: state.phase === 'ff-round-end' && !slot.earned ? `${i * 110}ms` : '0ms' }}>
                 <button
                   type="button"
                   onClick={() => command({ type: 'ff-reveal', index: i })}
                   disabled={shown || !(judge || state.phase === 'ff-round-end')}
                   title={shown ? undefined : `Valider la réponse ${i + 1} (touche ${i + 1})`}
                   className={cx(
-                    'flex h-[clamp(3rem,7vh,4.5rem)] w-full items-center gap-4 rounded-xl px-4 text-left text-[clamp(1.5rem,3.4vh,2rem)] font-semibold transition',
+                    'flex h-full min-h-10 w-full items-center gap-4 rounded-xl px-4 text-left text-[clamp(1.25rem,3.6vh,2rem)] font-semibold transition',
                     shown ? cx('animate-flip [animation-delay:var(--flip-delay)]', slot.earned ? 'bg-ivoire text-sombre' : 'bg-white/5 text-encre-2') : 'bg-gradient-to-b from-emeraude to-[#0a3a2c] text-white ring-1 ring-inset ring-or/15 enabled:hover:ring-or/60',
                   )}
                   data-testid={`slot-${i}`}
                 >
-                  <span className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-full text-xl font-bold', shown ? (slot.earned ? 'bg-sombre/10 text-sombre' : 'bg-white/10') : 'or-brosse text-sombre')}>{i + 1}</span>
+                  <span className={cx('grid aspect-square h-[min(2.75rem,80%)] shrink-0 place-items-center rounded-full text-[clamp(1rem,2.4vh,1.25rem)] font-bold', shown ? (slot.earned ? 'bg-sombre/10 text-sombre' : 'bg-white/10') : 'or-brosse text-sombre')}>{i + 1}</span>
                   <span className="flex-1 truncate">{slot.text ?? ''}</span>
                   {slot.points !== null && <span className={cx('w-16 rounded-lg py-1 text-center text-2xl font-bold tabular-nums', slot.earned ? 'or-brosse font-display text-sombre' : 'font-display text-encre-2')}>{slot.points}</span>}
                 </button>
@@ -469,7 +470,7 @@ function FamilyStage({ state, pub, command }: { state: FamilyState; pub: PublicS
             );
           })}
         </ol>
-        <div className="mt-4 flex items-center justify-between px-1 text-white/80">
+        <div className="mt-[clamp(0.5rem,1.5vh,1rem)] flex shrink-0 items-center justify-between px-1 text-white/80">
           <span className="text-base">{judge ? 'Cliquez une réponse donnée à l’oral pour la valider.' : ' '}</span>
           <span className="text-lg" data-testid="pot">
             {showPot ? (
@@ -527,36 +528,84 @@ function Podium({ state, pub }: { state: GameState; pub: PublicState }) {
   const teams = teamRanking(pub.teams);
   const teamsFirst = state.settings.teamCount > 0;
   const top = teamsFirst
-    ? teams.slice(0, 3).map(t => ({ key: `t${t}`, label: pub.teams[t].name, score: pub.teams[t].score, color: teamColor(t) }))
-    : players.slice(0, 3).map(p => ({ key: p.id, label: p.nickname, score: p.score, color: teamColor(p.team) }));
+    ? teams.slice(0, 3).map(t => ({ key: `t${t}`, label: pub.teams[t].name, score: pub.teams[t].score, color: teamColor(t), avatars: players.filter(p => p.team === t).slice(0, 6) }))
+    : players.slice(0, 3).map(p => ({ key: p.id, label: p.nickname, score: p.score, color: teamColor(p.team), avatars: [p] }));
   const order = [top[1], top[0], top[2]];
-  const heights = ['h-40', 'h-56', 'h-28'];
+  const rank = [2, 1, 3];
+  // Mise en scène : 3e, puis 2e, puis 1er.
+  const delay = [1100, 2100, 300];
+  const heights = ['h-[clamp(4.5rem,16vh,11rem)]', 'h-[clamp(6rem,23vh,15rem)]', 'h-[clamp(3.5rem,11vh,8rem)]'];
+  const others = teamsFirst ? teams.slice(3).map(t => ({ key: `t${t}`, label: pub.teams[t].name, score: pub.teams[t].score })) : players.slice(3, 11).map(p => ({ key: p.id, label: p.nickname, score: p.score }));
+
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-8">
-      <h2 className="text-center font-display text-7xl font-bold text-or-clair">{top[0] ? `${top[0].label} l’emporte` : 'Fin de la partie'}</h2>
-      <div className="flex items-end gap-4">
+    <div className="relative flex flex-1 flex-col items-center justify-center gap-[clamp(0.5rem,2.2vh,1.75rem)] overflow-hidden">
+      <GoldDust />
+      <h2 className="animate-in text-center font-display text-[clamp(2.25rem,min(6vw,9vh),5.5rem)] font-bold leading-tight text-or-clair" style={{ animationDelay: '2.8s' }} data-testid="podium-title">
+        {top[0] ? `${top[0].label} l’emporte` : 'Bravo à tous'}
+      </h2>
+      <div className="flex items-end gap-[clamp(0.5rem,1.5vw,1.25rem)]">
         {order.map((p, i) =>
           p ? (
-            <div key={p.key} className="flex w-60 animate-in flex-col items-center gap-2" style={{ animationDelay: `${[200, 400, 0][i]}ms` }}>
-              <span className="max-w-full truncate font-display text-3xl font-bold">{p.label}</span>
-              <span className="text-lg tabular-nums text-encre-2">{fr(p.score)} points</span>
-              <div className={cx('arche grid w-full place-items-center pt-6 font-display text-7xl font-bold text-white shadow-[inset_0_2px_0_rgb(255_255_255/0.25)]', heights[i], i === 1 && 'ring-2 ring-or-clair')} style={{ background: p.color }}>
-                {[2, 1, 3][i]}
+            <div key={p.key} className="flex w-[clamp(11rem,19vw,16rem)] flex-col items-center gap-2">
+              <div className="flex animate-in flex-col items-center gap-1 text-center" style={{ animationDelay: `${delay[i] + 350}ms` }}>
+                <span className="flex -space-x-2">
+                  {p.avatars.map(a => (
+                    <Avatar key={a.id} avatar={a.avatar} team={a.team} size={teamsFirst ? 32 : i === 1 ? 60 : 48} className="ring-2 ring-fond" />
+                  ))}
+                </span>
+                <span className="max-w-full truncate font-display text-[clamp(1.25rem,min(2.4vw,4vh),2rem)] font-bold leading-tight">{p.label}</span>
+                <span className="font-display text-[clamp(1rem,2.6vh,1.25rem)] tabular-nums text-or-clair">{fr(p.score)} points</span>
+              </div>
+              <div
+                className={cx('arche grid w-full origin-bottom place-items-center pt-[2vh] font-display text-[clamp(2.25rem,min(6vw,9vh),5rem)] font-bold text-white shadow-[inset_0_2px_0_rgb(255_255_255/0.3),0_30px_60px_-30px_rgb(0_0_0/0.9)]', heights[i], i === 1 && 'ring-2 ring-or-clair')}
+                style={{ background: i === 1 ? `linear-gradient(180deg, color-mix(in srgb, ${p.color} 85%, white), ${p.color})` : p.color, animation: `podium-rise 0.7s cubic-bezier(0.2,0.9,0.3,1.15) ${delay[i]}ms both` }}
+              >
+                {rank[i]}
               </div>
             </div>
           ) : (
-            <div key={i} className="w-60" />
+            <div key={i} className="w-[clamp(11rem,19vw,16rem)]" />
           ),
         )}
       </div>
+      {others.length > 0 && (
+        <ol className="flex max-w-5xl animate-in flex-wrap justify-center gap-2" style={{ animationDelay: '3.2s' }}>
+          {others.map((o, i) => (
+            <li key={o.key} className="rounded-full bg-surface/90 px-4 py-1.5 text-lg ring-1 ring-ligne">
+              <span className="font-display text-or">{i + 4}e</span> <b>{o.label}</b> <span className="tabular-nums text-encre-2">{fr(o.score)}</span>
+            </li>
+          ))}
+        </ol>
+      )}
       {teamsFirst && players[0] && state.mode === 'classic' && (
-        <p className="text-xl text-encre-2">
+        <p className="animate-in text-xl text-encre-2" style={{ animationDelay: '3.2s' }}>
           Meilleur joueur : <b className="text-encre">{players[0].nickname}</b>, {fr(players[0].score)} points
         </p>
       )}
-      <p className="font-arabic text-5xl text-or" dir="rtl" lang="ar">
+      <p className="animate-in font-arabic text-[clamp(1.5rem,4.5vh,3rem)] leading-normal text-or" dir="rtl" lang="ar" style={{ animationDelay: '3.4s' }}>
         بَارَكَ اللَّهُ فِيكُمْ
       </p>
+      <style>{'@keyframes podium-rise{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}'}</style>
+    </div>
+  );
+}
+
+/** Paillettes dorées qui tombent doucement derrière le podium (désactivées si l'animation est réduite). */
+function GoldDust() {
+  const bits = Array.from({ length: 36 }, (_, i) => {
+    const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+    return { left: `${r(1) * 100}%`, size: 4 + r(2) * 7, delay: r(3) * 6, duration: 6 + r(4) * 6, round: r(5) > 0.5, gold: r(6) > 0.25 };
+  });
+  return (
+    <div className="pointer-events-none absolute inset-0 motion-reduce:hidden" aria-hidden>
+      {bits.map((b, i) => (
+        <span
+          key={i}
+          className={cx('absolute -top-4 block', b.round ? 'rounded-full' : 'rotate-45')}
+          style={{ left: b.left, width: b.size, height: b.size, background: b.gold ? 'var(--color-or-clair)' : 'var(--color-vert)', opacity: 0.75, animation: `dust-fall ${b.duration}s linear ${b.delay + 2}s infinite both` }}
+        />
+      ))}
+      <style>{'@keyframes dust-fall{from{transform:translateY(-2vh) rotate(0)}to{transform:translateY(105vh) rotate(540deg)}}'}</style>
     </div>
   );
 }

@@ -6400,6 +6400,679 @@
         "status": "proposed",
         "religious": true
       }
+    },
+    {
+      "id": "ff-religion-20",
+      "category": "religion",
+      "difficulty": "facile",
+      "prompt": "Citez un geste des ablutions",
+      "answers": [
+        {
+          "text": "Se laver les mains",
+          "points": 30,
+          "variants": [
+            "Mains",
+            "Laver les mains"
+          ]
+        },
+        {
+          "text": "Se rincer la bouche",
+          "points": 20,
+          "variants": [
+            "Bouche",
+            "Rincer la bouche"
+          ]
+        },
+        {
+          "text": "Se laver le visage",
+          "points": 18,
+          "variants": [
+            "Visage"
+          ]
+        },
+        {
+          "text": "Se laver les pieds",
+          "points": 17,
+          "variants": [
+            "Pieds"
+          ]
+        },
+        {
+          "text": "Passer les mains sur la tête",
+          "points": 15,
+          "variants": [
+            "Tête",
+            "Cheveux",
+            "Masah"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-religion-21",
+      "category": "religion",
+      "difficulty": "moyen",
+      "prompt": "Citez une chose qui annule les ablutions",
+      "answers": [
+        {
+          "text": "Aller aux toilettes",
+          "points": 40,
+          "variants": [
+            "Toilettes",
+            "Uriner",
+            "Pipi"
+          ]
+        },
+        {
+          "text": "Les gaz",
+          "points": 25,
+          "variants": [
+            "Gaz",
+            "Pet",
+            "Vent"
+          ]
+        },
+        {
+          "text": "Dormir profondément",
+          "points": 20,
+          "variants": [
+            "Dormir",
+            "Sommeil"
+          ]
+        },
+        {
+          "text": "Perdre connaissance",
+          "points": 15,
+          "variants": [
+            "S’évanouir",
+            "Évanouissement",
+            "Malaise"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-religion-22",
+      "category": "religion",
+      "difficulty": "facile",
+      "prompt": "Citez quelque chose qu’on trouve dans une mosquée",
+      "answers": [
+        {
+          "text": "Des tapis",
+          "points": 30,
+          "variants": [
+            "Tapis"
+          ]
+        },
+        {
+          "text": "Des Corans",
+          "points": 25,
+          "variants": [
+            "Coran",
+            "Corans",
+            "Mushaf"
+          ]
+        },
+        {
+          "text": "Le minbar",
+          "points": 15,
+          "variants": [
+            "Minbar",
+            "Chaire"
+          ]
+        },
+        {
+          "text": "Le mihrab",
+          "points": 15,
+          "variants": [
+            "Mihrab",
+            "Niche"
+          ]
+        },
+        {
+          "text": "L’horloge des prières",
+          "points": 10,
+          "variants": [
+            "Horloge",
+            "Horaires de prière",
+            "Pendule"
+          ]
+        },
+        {
+          "text": "Des étagères à chaussures",
+          "points": 5,
+          "variants": [
+            "Chaussures",
+            "Étagère",
+            "Meuble à chaussures"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-religion-23",
+      "category": "religion",
+      "difficulty": "moyen",
+      "prompt": "Citez un des beaux noms d’Allah",
+      "answers": [
+        {
+          "text": "Ar-Rahman",
+          "points": 30,
+          "variants": [
+            "Rahman",
+            "Le Tout Miséricordieux"
+          ]
+        },
+        {
+          "text": "Ar-Rahim",
+          "points": 25,
+          "variants": [
+            "Rahim",
+            "Le Très Miséricordieux"
+          ]
+        },
+        {
+          "text": "Al-Malik",
+          "points": 15,
+          "variants": [
+            "Malik",
+            "Le Roi"
+          ]
+        },
+        {
+          "text": "As-Salam",
+          "points": 12,
+          "variants": [
+            "Salam",
+            "La Paix"
+          ]
+        },
+        {
+          "text": "Al-Ghafur",
+          "points": 10,
+          "variants": [
+            "Ghafur",
+            "Ghafour",
+            "Celui qui pardonne"
+          ]
+        },
+        {
+          "text": "Al-Karim",
+          "points": 8,
+          "variants": [
+            "Karim",
+            "Le Généreux"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-religion-24",
+      "category": "religion",
+      "difficulty": "facile",
+      "prompt": "Citez une bonne action envers ses parents",
+      "answers": [
+        {
+          "text": "Les respecter",
+          "points": 30,
+          "variants": [
+            "Respect",
+            "Respecter"
+          ]
+        },
+        {
+          "text": "Les aider",
+          "points": 25,
+          "variants": [
+            "Aider",
+            "Aide",
+            "Rendre service"
+          ]
+        },
+        {
+          "text": "Leur rendre visite",
+          "points": 18,
+          "variants": [
+            "Visite",
+            "Visiter",
+            "Aller les voir"
+          ]
+        },
+        {
+          "text": "Prier pour eux",
+          "points": 15,
+          "variants": [
+            "Invocation",
+            "Du‘a",
+            "Doua"
+          ]
+        },
+        {
+          "text": "Leur obéir",
+          "points": 12,
+          "variants": [
+            "Obéir",
+            "Obéissance",
+            "Écouter"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-religion-25",
+      "category": "religion",
+      "difficulty": "facile",
+      "prompt": "Citez une sourate courte qu’on apprend enfant",
+      "answers": [
+        {
+          "text": "Al-Fatiha",
+          "points": 30,
+          "variants": [
+            "Fatiha",
+            "La Fatiha",
+            "L’Ouverture"
+          ]
+        },
+        {
+          "text": "Al-Ikhlas",
+          "points": 25,
+          "variants": [
+            "Ikhlas",
+            "Qul huwa Allahu ahad"
+          ]
+        },
+        {
+          "text": "An-Nas",
+          "points": 18,
+          "variants": [
+            "Nas",
+            "Les Hommes"
+          ]
+        },
+        {
+          "text": "Al-Falaq",
+          "points": 15,
+          "variants": [
+            "Falaq",
+            "L’Aube naissante"
+          ]
+        },
+        {
+          "text": "Al-Kawthar",
+          "points": 12,
+          "variants": [
+            "Kawthar",
+            "Kawsar"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-religion-26",
+      "category": "religion",
+      "difficulty": "moyen",
+      "prompt": "Citez une chose recommandée le vendredi",
+      "answers": [
+        {
+          "text": "La prière du vendredi",
+          "points": 40,
+          "variants": [
+            "Jumu‘a",
+            "Joumouaa",
+            "Prière",
+            "Jumua"
+          ]
+        },
+        {
+          "text": "La grande ablution",
+          "points": 20,
+          "variants": [
+            "Ghusl",
+            "Douche",
+            "Se laver"
+          ]
+        },
+        {
+          "text": "Lire la sourate Al-Kahf",
+          "points": 15,
+          "variants": [
+            "Al-Kahf",
+            "Kahf",
+            "Sourate de la caverne"
+          ]
+        },
+        {
+          "text": "Prier sur le Prophète ﷺ",
+          "points": 13,
+          "variants": [
+            "Salawat",
+            "Salat ala nabi"
+          ]
+        },
+        {
+          "text": "Se parfumer",
+          "points": 12,
+          "variants": [
+            "Parfum",
+            "Musc"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-religion-27",
+      "category": "religion",
+      "difficulty": "facile",
+      "prompt": "Citez un moment où l’on dit « Bismillah »",
+      "answers": [
+        {
+          "text": "Avant de manger",
+          "points": 40,
+          "variants": [
+            "Manger",
+            "Repas",
+            "Avant le repas"
+          ]
+        },
+        {
+          "text": "En entrant chez soi",
+          "points": 18,
+          "variants": [
+            "Entrer",
+            "Rentrer à la maison",
+            "Maison"
+          ]
+        },
+        {
+          "text": "Avant de lire le Coran",
+          "points": 17,
+          "variants": [
+            "Coran",
+            "Lecture du Coran"
+          ]
+        },
+        {
+          "text": "En montant en voiture",
+          "points": 15,
+          "variants": [
+            "Voiture",
+            "Voyage",
+            "Partir"
+          ]
+        },
+        {
+          "text": "Avant les ablutions",
+          "points": 10,
+          "variants": [
+            "Ablutions",
+            "Wudu"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-religion-28",
+      "category": "religion",
+      "difficulty": "difficile",
+      "prompt": "Citez un des dix compagnons promis au Paradis",
+      "answers": [
+        {
+          "text": "Abu Bakr (RA)",
+          "points": 25,
+          "variants": [
+            "Abou Bakr",
+            "Abu Bakr"
+          ]
+        },
+        {
+          "text": "Umar (RA)",
+          "points": 22,
+          "variants": [
+            "Omar",
+            "Umar"
+          ]
+        },
+        {
+          "text": "Uthman (RA)",
+          "points": 18,
+          "variants": [
+            "Othman",
+            "Uthman",
+            "Osman"
+          ]
+        },
+        {
+          "text": "Ali (RA)",
+          "points": 17,
+          "variants": [
+            "Ali"
+          ]
+        },
+        {
+          "text": "Talha (RA)",
+          "points": 6,
+          "variants": [
+            "Talha"
+          ]
+        },
+        {
+          "text": "Az-Zubayr (RA)",
+          "points": 5,
+          "variants": [
+            "Zubayr",
+            "Zoubeir"
+          ]
+        },
+        {
+          "text": "Abd ar-Rahman ibn Awf (RA)",
+          "points": 4,
+          "variants": [
+            "Abderrahmane ibn Awf",
+            "Ibn Awf"
+          ]
+        },
+        {
+          "text": "Sa‘d ibn Abi Waqqas (RA)",
+          "points": 3,
+          "variants": [
+            "Saad",
+            "Sa‘d"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-ramadan-06",
+      "category": "ramadan",
+      "difficulty": "facile",
+      "prompt": "Citez une chose qui rompt le jeûne",
+      "answers": [
+        {
+          "text": "Manger",
+          "points": 40,
+          "variants": [
+            "Nourriture",
+            "Manger exprès"
+          ]
+        },
+        {
+          "text": "Boire",
+          "points": 35,
+          "variants": [
+            "Eau",
+            "Boisson"
+          ]
+        },
+        {
+          "text": "Fumer",
+          "points": 15,
+          "variants": [
+            "Cigarette",
+            "Tabac"
+          ]
+        },
+        {
+          "text": "Vomir volontairement",
+          "points": 10,
+          "variants": [
+            "Vomir",
+            "Se faire vomir"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-ramadan-07",
+      "category": "ramadan",
+      "difficulty": "moyen",
+      "prompt": "Citez une chose qu’on fait pour l’Aïd al-Adha",
+      "answers": [
+        {
+          "text": "Le sacrifice du mouton",
+          "points": 40,
+          "variants": [
+            "Mouton",
+            "Sacrifice",
+            "Kurban",
+            "Qurban"
+          ]
+        },
+        {
+          "text": "La prière de l’Aïd",
+          "points": 20,
+          "variants": [
+            "Prière",
+            "Salat al-Aïd"
+          ]
+        },
+        {
+          "text": "Partager la viande",
+          "points": 15,
+          "variants": [
+            "Partage",
+            "Donner de la viande",
+            "Distribuer"
+          ]
+        },
+        {
+          "text": "Mettre de beaux habits",
+          "points": 15,
+          "variants": [
+            "Habits",
+            "Beaux vêtements",
+            "S’habiller"
+          ]
+        },
+        {
+          "text": "Rendre visite à la famille",
+          "points": 10,
+          "variants": [
+            "Famille",
+            "Visite"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
+    },
+    {
+      "id": "ff-ramadan-08",
+      "category": "ramadan",
+      "difficulty": "moyen",
+      "prompt": "Citez un temps fort des dix dernières nuits du Ramadan",
+      "answers": [
+        {
+          "text": "Laylat al-Qadr",
+          "points": 40,
+          "variants": [
+            "Nuit du destin",
+            "Leylet el Qadr",
+            "Kadir gecesi"
+          ]
+        },
+        {
+          "text": "Les prières de nuit",
+          "points": 25,
+          "variants": [
+            "Tahajjud",
+            "Qiyam",
+            "Prier la nuit"
+          ]
+        },
+        {
+          "text": "L’i‘tikaf",
+          "points": 15,
+          "variants": [
+            "I‘tikaf",
+            "Itikaf",
+            "Retraite"
+          ]
+        },
+        {
+          "text": "La zakat al-Fitr",
+          "points": 12,
+          "variants": [
+            "Zakat al-Fitr",
+            "Fitra",
+            "Aumône de fin de Ramadan"
+          ]
+        },
+        {
+          "text": "Finir la lecture du Coran",
+          "points": 8,
+          "variants": [
+            "Khatm",
+            "Hatim",
+            "Khatma"
+          ]
+        }
+      ],
+      "review": {
+        "status": "proposed",
+        "religious": true
+      }
     }
   ]
 }

@@ -8,7 +8,7 @@ Les quiz de la **CIMG Mosquée Bleue de Villefranche-sur-Saône** : l’écran d
 - **Quiz** : questions à choix sur les téléphones, chacun pour soi ou de 2 à 8 équipes, avec six déroulés : classique, parcours mixte, manche rapide, mort subite, duel de buzzers, indices progressifs.
 - **Trois niveaux** (facile, moyen, difficile) qui changent les questions posées, le temps de réponse, le barème et le nombre d’erreurs autorisées.
 - **Préparation en un écran** : on choisit le jeu, les réglages, un ou plusieurs thèmes, puis on lance.
-- **Mes questions** : l’animateur écrit ses propres questions (QCM ou sondages) dans l’écran de préparation. Elles restent enregistrées sur son ordinateur et peuvent être jouées seules ou mélangées aux thèmes.
+- **Mes questions** : l’animateur écrit ses propres questions (QCM ou sondages) dans l’écran de préparation. Elles restent enregistrées sur son ordinateur, se modifient à tout moment, s’exportent dans un fichier pour être reprises sur un autre ordinateur, et peuvent être jouées seules ou mélangées aux thèmes. Pour un sondage, il suffit de ranger les réponses de la plus citée à la moins citée : les points se répartissent tout seuls.
 - **Emblèmes** : chaque joueur choisit une illustration (lanterne, coupole, minaret, palmier, verre de thé…), affichée dans la couleur de son équipe.
 - **Télécommande** sur le téléphone de l’animateur (QR code depuis l’écran de la salle) : réponses attendues, validation, erreurs, buzzers, passage à la suite.
 - **Bruitages** synthétisés (buzzer, compte à rebours, bonne et mauvaise réponse, fin de manche), coupables à tout moment ; aucune musique.

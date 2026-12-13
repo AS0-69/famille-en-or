@@ -410,32 +410,41 @@ function FamilyPlayer({ pub, session, me }: { pub: PublicState; session: PlayerS
 function FinalRank({ pub, me }: { pub: PublicState; me: PublicPlayer }) {
   let title: string;
   let text: string;
-  let winner = false;
+  let place = 0;
   if (pub.teams.length > 0) {
     const order = teamRanking(pub.teams);
-    const myRank = me.team !== null ? order.indexOf(me.team) + 1 : 0;
-    winner = myRank === 1;
-    title = `${pub.teams[order[0]].name} gagne`;
-    text = myRank ? `Ton équipe termine ${ordinal(myRank, true)}.` : '';
+    place = me.team !== null ? order.indexOf(me.team) + 1 : 0;
+    title = place === 1 ? 'Ton équipe gagne !' : `${pub.teams[order[0]].name} gagne`;
+    text = place ? `Ton équipe termine ${ordinal(place, true)} sur ${order.length}.` : '';
   } else {
     const list = ranking(pub.players);
-    const rank = list.findIndex(p => p.id === me.id) + 1;
-    winner = rank === 1;
-    title = `${ordinal(rank)} sur ${list.length}`;
+    place = list.findIndex(p => p.id === me.id) + 1;
+    title = place === 1 ? 'Tu gagnes !' : `${ordinal(place)} sur ${list.length}`;
     text = `${fr(me.score)} points.`;
   }
+  const medal = place >= 1 && place <= 3;
   return (
-    <Centered tone={winner ? 'good' : undefined} title={title} text={text} testId="final-rank">
+    <div className="flex flex-1 animate-in flex-col items-center justify-center gap-4 text-center" data-testid="final-rank">
+      <div className={cx('arche relative grid place-items-center px-9 pb-6 pt-12', medal ? 'cadre-or bg-emeraude-nuit' : 'bg-surface ring-1 ring-ligne')}>
+        <Avatar avatar={me.avatar} team={me.team} size={96} />
+        {place > 0 && (
+          <span className={cx('absolute -bottom-4 grid h-12 min-w-12 place-items-center rounded-full px-3 font-display text-2xl font-bold', place === 1 ? 'or-brosse text-sombre' : place === 2 ? 'bg-[#d9dfe3] text-sombre' : place === 3 ? 'bg-[#c98a5a] text-sombre' : 'bg-surface-2 text-encre ring-1 ring-ligne')}>
+            {place}
+          </span>
+        )}
+      </div>
+      <p className={cx('mt-4 font-display text-4xl font-bold', place === 1 ? 'text-or-clair' : 'text-encre')}>{title}</p>
+      {text && <p className="text-lg text-encre-2">{text}</p>}
       <p className="font-arabic text-3xl text-or" lang="ar" dir="rtl">
         بَارَكَ اللَّهُ فِيكُمْ
       </p>
       <p className="text-encre-2">Merci d’avoir joué.</p>
-      <Link href="/" className="mt-4 w-full max-w-xs">
+      <Link href="/" className="mt-2 w-full max-w-xs">
         <Button size="lg" className="w-full" data-testid="back-home">
           Retour à l’accueil
         </Button>
       </Link>
-    </Centered>
+    </div>
   );
 }
 

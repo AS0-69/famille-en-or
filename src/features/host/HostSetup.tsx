@@ -10,6 +10,7 @@ import { DIFFICULTIES, type CatalogEntry, type Difficulty } from '@/features/con
 import { customToClassic, customToSurvey, loadCustom, saveCustom, type CustomQuiz, type CustomSurvey } from '@/features/content/custom';
 import { DEFAULT_TEAM_NAMES, DIFFICULTY_RULES, MAX_TEAMS, type Format } from '@/features/game/types';
 import { unlockAudio } from '@/features/sound/sfx';
+import { ThemeIcon } from '@/components/theme-icons';
 import { CustomEditor } from './CustomEditor';
 
 type Mode = 'classic' | 'family-feud';
@@ -155,11 +156,16 @@ export function HostSetup() {
               role="tab"
               aria-selected={mode === m.id}
               onClick={() => setMode(m.id)}
-              className={cx('rounded-2xl p-6 text-left transition', mode === m.id ? 'cadre-or bg-emeraude-nuit' : 'bg-surface/70 ring-1 ring-ligne hover:ring-or/50')}
+              className={cx('flex items-center gap-5 rounded-2xl p-5 text-left transition', mode === m.id ? 'cadre-or bg-emeraude-nuit' : 'bg-surface/70 ring-1 ring-ligne hover:ring-or/50')}
               data-testid={`mode-${m.id}`}
             >
-              <span className={cx('block font-display text-3xl font-bold', mode === m.id ? 'text-or-clair' : 'text-encre')}>{m.title}</span>
-              <span className="mt-1 block text-encre-2">{m.text}</span>
+              <span className={cx('grid h-16 w-16 shrink-0 place-items-center rounded-2xl p-3.5', mode === m.id ? 'or-brosse text-sombre' : 'bg-surface-2 text-or-clair ring-1 ring-ligne')}>
+                <ThemeIcon id={m.id} />
+              </span>
+              <span className="min-w-0">
+                <span className={cx('block font-display text-3xl font-bold', mode === m.id ? 'text-or-clair' : 'text-encre')}>{m.title}</span>
+                <span className="mt-1 block text-encre-2">{m.text}</span>
+              </span>
             </button>
           ))}
         </div>
@@ -261,6 +267,7 @@ export function HostSetup() {
                   setAllThemes({ ...allThemes, [mode]: !all });
                   setPicked({ ...picked, [mode]: [] });
                 }}
+                icon="all"
                 testId="theme-all"
               />
               <ThemeCard
@@ -269,6 +276,7 @@ export function HostSetup() {
                 selected={useMine}
                 onClick={() => (myItems.length ? setWithMine({ ...withMine, [mode]: !withMine[mode] }) : setEditing(true))}
                 action={{ label: myItems.length ? 'Modifier' : 'Créer', onClick: () => setEditing(true) }}
+                icon="mine"
                 testId="theme-mine"
               />
               {categories.map(c => {
@@ -281,6 +289,7 @@ export function HostSetup() {
                     selected={!all && picked[mode].includes(c.id)}
                     disabled={n === 0}
                     onClick={() => toggleTheme(c.id)}
+                    icon={c.id}
                     testId={`theme-${c.id}`}
                   />
                 );
@@ -317,11 +326,16 @@ export function HostSetup() {
   );
 }
 
-function ThemeCard({ title, detail, selected, disabled, onClick, action, testId }: { title: string; detail: string; selected: boolean; disabled?: boolean; onClick: () => void; action?: { label: string; onClick: () => void }; testId: string }) {
+function ThemeCard({ title, detail, selected, disabled, onClick, action, icon, testId }: { title: string; detail: string; selected: boolean; disabled?: boolean; onClick: () => void; action?: { label: string; onClick: () => void }; icon: string; testId: string }) {
   return (
     <div className={cx('relative flex min-h-28 flex-col rounded-2xl transition', selected ? 'bg-or-voile ring-2 ring-or' : 'bg-surface/80 ring-1 ring-ligne hover:ring-or/50', disabled && 'opacity-40')}>
       <button type="button" onClick={onClick} disabled={disabled} aria-pressed={selected} className="flex flex-1 flex-col justify-between rounded-2xl p-5 pr-12 text-left disabled:cursor-not-allowed" data-testid={testId}>
-        <span className="font-display text-xl font-bold leading-snug">{title}</span>
+        <span className="flex items-center gap-3">
+          <span className={cx('grid h-12 w-12 shrink-0 place-items-center rounded-xl p-2.5 transition', selected ? 'or-brosse text-sombre' : 'bg-surface-2 text-or-clair ring-1 ring-ligne')}>
+            <ThemeIcon id={icon} />
+          </span>
+          <span className="font-display text-xl font-bold leading-snug">{title}</span>
+        </span>
         <span className={cx('mt-3 text-sm text-encre-2', action && 'pr-16')}>{detail}</span>
       </button>
       <span className={cx('pointer-events-none absolute right-4 top-4 grid h-6 w-6 place-items-center rounded-full', selected ? 'or-brosse text-sombre' : 'ring-1 ring-ligne')} aria-hidden>

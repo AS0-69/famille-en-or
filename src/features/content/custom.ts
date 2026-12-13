@@ -111,3 +111,14 @@ export function mergeQuestions<Q>(custom: Q[], fetched: Array<{ question: Q; var
   const rest = fetched.slice(0, Math.max(0, limit - mine.length));
   return shuffle([...mine, ...rest], random);
 }
+
+/** Points d'un sondage saisi « de la plus citée à la moins citée » : décroissants, 100 au total. */
+export function autoPoints(n: number): number[] {
+  if (n <= 0) return [];
+  const weights = Array.from({ length: n }, (_, i) => n - i);
+  const sum = weights.reduce((s, w) => s + w, 0);
+  const pts = weights.map(w => Math.max(1, Math.floor((w * 100) / sum)));
+  let rest = 100 - pts.reduce((s, p) => s + p, 0);
+  for (let i = 0; rest > 0; i = (i + 1) % n, rest--) pts[i]++;
+  return pts;
+}

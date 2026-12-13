@@ -46,3 +46,16 @@ describe('questions personnalisées', () => {
     expect(customVariant('indices')).toBe('standard');
   });
 });
+
+describe('points automatiques', () => {
+  it('décroissants et 100 au total', async () => {
+    const { autoPoints } = await import('@/features/content/custom');
+    for (let n = 1; n <= 8; n++) {
+      const p = autoPoints(n);
+      expect(p).toHaveLength(n);
+      expect(p.reduce((s, x) => s + x, 0)).toBe(100);
+      for (let i = 1; i < n; i++) expect(p[i]).toBeLessThanOrEqual(p[i - 1]);
+    }
+    expect(autoPoints(5)).toEqual([34, 27, 20, 13, 6]);
+  });
+});
